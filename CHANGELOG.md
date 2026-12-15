@@ -2,6 +2,27 @@
 
 All notable changes to the ISO 80369-7 & ISO 80369-20 Navigation App will be documented in this file.
 
+## [v8.44.7] - 2026-12-15
+
+### 修正：條文橫向對照移除重複之「條文」欄；部署流程升級至 Node 24
+
+#### 症狀
+1. 「條文橫向對照」第一欄「條文」顯示每列內部 id，與「測試名稱 & 主題」標題、「ISO 80369-7 條文」欄重複；ISO 80369-20 專屬列更顯示內部前綴「ISO20 Annex I」。
+2. v8.44.6 推送後 GitHub Pages 部署連續失敗：`deploy-pages@v4` 找不到 `upload-pages-artifact@v3` 已上傳之 `github-pages` artifact；GitHub 狀態頁無事故。
+
+#### 根因
+1. 第一欄直接渲染列 id（供開啟規格、圖面預覽與篩選之內部鍵），非使用者資訊；手機卡片標籤與 Excel A 欄沿用同一欄位。
+2. 執行環境將 Node 20 之 Pages actions 強制改以 Node 24 執行，v3 / v4 組合無法取得 artifact；`checkout@v4`、`setup-node@v4` 亦觸發 Node 20 棄用警告；建置使用之 Node 20 已於 2026-04 停止維護。
+
+#### 修正
+- 電腦版表格刪除第一欄（10 → 9 欄，展開列 colSpan 同步調整）；手機卡片移除重複編號標籤；Excel 匯出 A 欄改為「測試名稱 & 主題」。內部 id 保留不顯示。
+- `.github/workflows/deploy.yml`：`upload-pages-artifact@v5`、`deploy-pages@v5`、`checkout@v7`、`setup-node@v7`，建置 `node-version: 24`。
+
+#### 驗收
+- `tsc --noEmit`：0 errors ✅；`vitest run`：84/84 PASS ✅；`vite build`：成功 ✅
+- 瀏覽器實測：表頭 9 欄、每列 9 格、無「ISO20 Annex」字樣；手機 23 張卡片無編號標籤；攔截實際匯出 Excel，23 列 A 欄皆為標題 ✅；Console 0 錯誤 ✅
+- CI：Node v24.22.3 建置，部署成功，無棄用警告 ✅
+
 ## [v8.44.6] - 2026-12-15
 
 ### 修正：Annex B~H 卡片數值逐一對照原文、改寫 ISO 80369-7 Annex D，並補齊 ISO 80369-7 Annex F~J
