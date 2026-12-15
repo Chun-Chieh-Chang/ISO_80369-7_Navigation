@@ -506,8 +506,8 @@ export const ClauseComparisonMatrix: React.FC = () => {
     const ws = wb.addWorksheet(wsName);
     ws.pageSetup = { paperSize: 9, orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0, margins: { left: 0.4, right: 0.4, top: 0.5, bottom: 0.5, header: 0.3, footer: 0.3 } };
     ws.columns = isEn
-      ? [{ key: 'id', width: 10 }, { key: 'iso7', width: 26 }, { key: 'iso20', width: 18 }, { key: 'type', width: 14 }, { key: 'asm', width: 30 }, { key: 'load', width: 22 }, { key: 'hold', width: 14 }, { key: 'fixture', width: 20 }, { key: 'criteria', width: 48 }]
-      : [{ key: 'id', width: 10 }, { key: 'iso7', width: 26 }, { key: 'iso20', width: 18 }, { key: 'type', width: 14 }, { key: 'asm', width: 32 }, { key: 'load', width: 24 }, { key: 'hold', width: 12 }, { key: 'fixture', width: 20 }, { key: 'criteria', width: 50 }];
+      ? [{ key: 'title', width: 40 }, { key: 'iso7', width: 26 }, { key: 'iso20', width: 18 }, { key: 'type', width: 14 }, { key: 'asm', width: 30 }, { key: 'load', width: 22 }, { key: 'hold', width: 14 }, { key: 'fixture', width: 20 }, { key: 'criteria', width: 48 }]
+      : [{ key: 'title', width: 40 }, { key: 'iso7', width: 26 }, { key: 'iso20', width: 18 }, { key: 'type', width: 14 }, { key: 'asm', width: 32 }, { key: 'load', width: 24 }, { key: 'hold', width: 12 }, { key: 'fixture', width: 20 }, { key: 'criteria', width: 50 }];
     const thinBorder: Partial<ExcelJS.Borders> = { top: { style: 'thin', color: { argb: 'E2E8F0' } }, left: { style: 'thin', color: { argb: 'E2E8F0' } }, bottom: { style: 'thin', color: { argb: 'E2E8F0' } }, right: { style: 'thin', color: { argb: 'E2E8F0' } } };
     ws.mergeCells('A1:I1');
     const t1 = ws.getCell('A1');
@@ -524,8 +524,8 @@ export const ClauseComparisonMatrix: React.FC = () => {
     t2.alignment = { vertical: 'middle', horizontal: 'left' };
     ws.getRow(2).height = 18;
     const hdrs = isEn
-      ? ['Clause', 'ISO 80369-7 Clause', 'ISO 80369-20 Annex', 'Type', 'Pre-assembly Condition', 'Test Load', 'Hold Time', 'Reference Fixture', 'PASS Criteria']
-      : ['條文號', 'ISO 80369-7 條文', 'ISO 80369-20 附錄', '適用類型', '預裝配條件', '定量加載考驗', '保持時間', '指定金屬夾具', '合格 PASS 標準'];
+      ? ['Test Name & Topic', 'ISO 80369-7 Clause', 'ISO 80369-20 Annex', 'Type', 'Pre-assembly Condition', 'Test Load', 'Hold Time', 'Reference Fixture', 'PASS Criteria']
+      : ['測試名稱 & 主題', 'ISO 80369-7 條文', 'ISO 80369-20 附錄', '適用類型', '預裝配條件', '定量加載考驗', '保持時間', '指定金屬夾具', '合格 PASS 標準'];
     const hRow = ws.getRow(3);
     hRow.height = 28;
     hdrs.forEach((text, i) => {
@@ -542,13 +542,13 @@ export const ClauseComparisonMatrix: React.FC = () => {
       row.height = 32;
       const bg = idx % 2 === 0 ? 'FFFFFF' : 'F8FAFC';
       const testLoad = c.testPressure !== '-' ? c.testPressure : (c.testTorque !== '-' ? c.testTorque : c.testForce);
-      [c.id, c.iso7, c.iso20, c.type, c.assemblyTorque, testLoad, c.holdTime, c.fixture, c.criteria].forEach((val, i) => {
+      [c.title, c.iso7, c.iso20, c.type, c.assemblyTorque, testLoad, c.holdTime, c.fixture, c.criteria].forEach((val, i) => {
         const cell = row.getCell(i + 1);
         cell.value = val;
         cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bg } };
         cell.alignment = { vertical: 'middle', wrapText: true };
         cell.border = thinBorder;
-        if (i === 0) { cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: '1E3A8A' } }; cell.alignment = { vertical: 'middle', horizontal: 'center' }; }
+        if (i === 0) { cell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: '1E3A8A' } }; cell.alignment = { vertical: 'middle', wrapText: true }; }
         else if (i === 8) { cell.font = { name: 'Segoe UI', size: 8.5, color: { argb: '334155' } }; }
         else { cell.font = { name: 'Segoe UI', size: 9, color: { argb: '1E293B' } }; }
       });
@@ -649,9 +649,6 @@ export const ClauseComparisonMatrix: React.FC = () => {
                 <div className="flex items-start justify-between gap-2 border-b border-[var(--neo-border)] pb-2.5">
                   <div>
                     <div className="flex items-center space-x-2">
-                      <span className="bg-blue-600 text-white font-mono font-bold text-xs px-2.5 py-0.5 rounded-md shadow-2xs">
-                        {clause.id}
-                      </span>
                       <span className="bg-[var(--neo-inset)] text-[var(--neo-text)] text-[12px] font-bold px-2 py-0.5 rounded-md">
                         {clause.categoryZh}
                       </span>
@@ -793,7 +790,6 @@ export const ClauseComparisonMatrix: React.FC = () => {
             <table className="w-full text-left border-collapse text-[13px]">
               <thead>
               <tr className="bg-[var(--neo-inset)] border-b border-[var(--neo-border)] text-[var(--neo-muted)] font-bold uppercase tracking-wider">
-                <th className="py-3 px-4 w-12 text-center">{t.comparisonMatrix.colClause}</th>
                 <th className="py-3 px-4 min-w-[160px]">{t.comparisonMatrix.colTestName}</th>
                 <th className="py-3 px-4">{t.comparisonMatrix.colIso7}</th>
                 <th className="py-3 px-4">{t.comparisonMatrix.colIso20}</th>
@@ -823,9 +819,6 @@ export const ClauseComparisonMatrix: React.FC = () => {
                       onClick={() => setExpandedClauseId(isExpanded ? null : clause.id)}
                       className={`cursor-pointer transition ${isExpanded ? 'bg-blue-50/70 border-l-4 border-l-blue-600' : 'hover:bg-[var(--neo-inset)]'}`}
                     >
-                      <td className="py-3 px-4 font-bold font-mono text-center text-blue-700 bg-[var(--neo-inset)]/50">
-                        {clause.id}
-                      </td>
                       <td className="py-3 px-4 font-bold text-slate-900">
                         <div>{clause.title}</div>
                         <span className="text-[11px] font-mono text-slate-400 font-normal block mt-0.5">
@@ -928,7 +921,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                     {/* Inline Embedded Figure Drawer */}
                     {isExpanded && (
                       <tr className="bg-[var(--neo-inset)]/90 border-b-2 border-blue-200">
-                        <td colSpan={10} className="p-4 sm:p-6">
+                        <td colSpan={9} className="p-4 sm:p-6">
                           <div className="neo-card rounded-2xl p-4 sm:p-5 space-y-4">
                             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                               <div className="flex items-center space-x-2">
