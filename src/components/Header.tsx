@@ -95,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               <h1 className="text-[14px] font-semibold text-white tracking-tight truncate">
                 {t.app.title}
               </h1>
-              <p className="text-[11px] text-slate-400 mt-0.5 hidden sm:block truncate">
+              <p className="text-[13px] text-slate-400 mt-0.5 hidden sm:block truncate">
                 ISO 80369-7:2021 · ISO 80369-20:2024
               </p>
             </div>
@@ -107,7 +107,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               href={`${import.meta.env.BASE_URL}slides/index.html`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12px] font-medium text-amber-300 hover:text-amber-200 bg-amber-400/10 hover:bg-amber-400/18 border border-amber-400/20 hover:border-amber-400/35 transition-all whitespace-nowrap"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium text-amber-300 hover:text-amber-200 bg-amber-400/10 hover:bg-amber-400/18 border border-amber-400/20 hover:border-amber-400/35 transition-all whitespace-nowrap"
             >
               <Presentation className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{t.nav.presentation}</span>
@@ -115,7 +115,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
 
             <button
               onClick={() => setLanguage(language === 'zh' ? 'en' : 'zh')}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12px] font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium text-slate-300 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all cursor-pointer"
               title={isEn ? '切換至繁體中文' : 'Switch to English'}
             >
               <Globe className="w-3.5 h-3.5" />
@@ -177,7 +177,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
                     key={sub.id}
                     ref={(el) => { subButtonRefs.current[idx] = el; }}
                     onClick={() => setActiveTab(sub.id)}
-                    className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium transition-colors cursor-pointer ${
+                    className={`relative z-10 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
                       isSubActive
                         ? 'text-[var(--neo-accent)] font-semibold'
                         : 'text-[var(--neo-muted)] hover:text-[var(--neo-text)]'

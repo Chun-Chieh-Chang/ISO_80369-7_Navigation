@@ -1,0 +1,61 @@
+import { STANDARD_CLAUSE_DETAILS } from '../data/isoTopicsData';
+import { QUANTITATIVE_SOURCES, QuantSourceKind } from '../data/quantitativeSources';
+import { APP_VERSION, DATA_VERIFIED_ON } from '../data/appMeta';
+
+/**
+ * Numbers in a displayed value, ignoring clause references such as "ISO 80369-7 6.1.2" or
+ * "B.2.1" so that only the quantities themselves are compared.
+ */
+export const quantityNumbers = (value: string): number[] =>
+  (value
+    .replace(/ISO 80369-\d+(:\d{4})?( \d+(\.\d+)*)?/g, '')
+    .replace(/\b[A-MX]\.\d+(\.\d+)?\b/g, '')
+    .match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+
+const KIND_LABEL: Record<QuantSourceKind, string> = {
+  requirement: '標準要求',
+  advisory: '工程建議',
+  'not-specified': '標準未規定'
+};
+
+const VERIFIED_BY: Record<QuantSourceKind, string> = {
+  requirement: 'TC-QS-GOLDEN（金值比對）',
+  advisory: 'TC-QS-SOURCE（來源存在）',
+  'not-specified': 'TC-QS-NOTSPEC（畫面標示未規定）'
+};
+
+const cell = (text: string) => text.replace(/\|/g, '\\|').replace(/\n/g, ' ');
+
+/**
+ * Markdown traceability matrix: every quantitative value shown on a clause card, its
+ * source clause, its kind, and the automated check that covers it. Written to
+ * docs/validation/03-traceability-matrix.md; a test fails if that file is out of date.
+ */
+export const buildTraceabilityMatrix = (): string => {
+  const rows = Object.entries(QUANTITATIVE_SOURCES).flatMap(([id, fields]) => {
+    const card = STANDARD_CLAUSE_DETAILS[id];
+    return Object.entries(fields).map(([key, src]) => {
+      const value = card.quantitativeConditions[key] ?? card.preAssembly?.[key as 'assemblyTorqueNm'] ?? '';
+      return `| ${card.standard} ${card.clauseNumber} | \`${key}\` | ${cell(value)} | ${cell(src.ref)} | ${KIND_LABEL[src.kind]} | ${VERIFIED_BY[src.kind]} |`;
+    });
+  });
+  const counts = (['requirement', 'advisory', 'not-specified'] as const)
+    .map(k => `${KIND_LABEL[k]} ${Object.values(QUANTITATIVE_SOURCES).flatMap(f => Object.values(f)).filter(s => s.kind === k).length}`)
+    .join('、');
+
+  return [
+    '# 03 追溯矩陣 (Traceability Matrix)',
+    '',
+    '> 本檔由 `src/utils/traceability.ts` 自動產生，請勿手動編輯。',
+    '> 更新：`UPDATE_TRACEABILITY=1 npx vitest run src/utils/traceability.test.ts`；資料變更而未更新本檔時，測試 TC-TM-SYNC 會失敗。',
+    '',
+    `- 工具版本：v${APP_VERSION}`,
+    `- 資料核對日：${DATA_VERIFIED_ON}`,
+    `- 定量數值共 ${rows.length} 筆（${counts}）`,
+    '',
+    '| 卡片 | 欄位 | 畫面顯示值 | 來源條次 | 類別 | 自動驗證 |',
+    '|---|---|---|---|---|---|',
+    ...rows,
+    ''
+  ].join('\n');
+};

@@ -898,6 +898,12 @@ export const translateQuantitativeCondition = (text?: string, isEn?: boolean): s
   if (!cjkRegex.test(trimmed)) return trimmed;
 
   // Specific common patterns
+  if (trimmed.includes('(Lock)') && trimmed.includes('微旋')) {
+    return '0.08–0.12 N·m (Lock) / ≤ 0.10 N·m (Slip, rotate ≤ 90°)';
+  }
+  if (trimmed.startsWith('標準未規定') && trimmed.includes('尺寸量測溫度')) {
+    return 'Not specified by the standard (measuring temperature per the laboratory procedure)';
+  }
   if (trimmed.includes('預處理') && trimmed.includes('20 ± 5') && trimmed.includes('15°C – 30°C')) {
     return 'Preconditioning: (20 ± 5)°C / Test: 15°C – 30°C (each annex X.2, e.g. B.2.1 / B.2.2)';
   }
@@ -928,9 +934,6 @@ export const translateQuantitativeCondition = (text?: string, isEn?: boolean): s
   }
   if (trimmed.includes('按產品規格上限')) {
     return 'Per the application part limit (ISO 80369-7:2021 sets none)';
-  }
-  if (trimmed.includes('20°C ± 2°C') && trimmed.includes('標準計量')) {
-    return '20°C ± 2°C (Standard Metrology Room)';
   }
   if (trimmed.includes('26.5 - 27.5 N') && trimmed.includes('軸向推力')) {
     return '26.5–27.5 N (Axial Push Force)';

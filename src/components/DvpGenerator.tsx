@@ -4,6 +4,7 @@ import { ConnectorGender, ConnectorType, TestConfigState, TestClauseId, ISOClaus
 import { ISOStandardFigureRenderer } from './ISOStandardFigureRenderer';
 import { getClauseSvgKey, getAnnexCFigure, getRequiredReferenceConnector, getReferenceConnectorLabel, getPreAssemblySpec } from '../utils/isoHelpers';
 import { exportMedicalGradeExcelReport } from '../utils/excelExporter';
+import { DISCLAIMER, versionLabel } from '../data/appMeta';
 import { useLanguage } from '../i18n/LanguageContext';
 import { FileSpreadsheet, Eye, Info, FileCheck, Calendar, ShieldCheck, Thermometer, FileText } from 'lucide-react';
 
@@ -40,7 +41,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
     const isSlip = p.connectorType === 'slip';
 
     const step = (n: number, label: string, value: string, accent: boolean) => (
-      <div className={accent ? 'text-[11px] text-blue-700 font-bold' : 'font-semibold text-slate-800'}>
+      <div className={accent ? 'text-[13px] text-blue-700 font-bold' : 'font-semibold text-slate-800'}>
         <span className="text-slate-400 font-normal mr-0.5">{n}.</span>
         <span className={`font-normal ${accent ? 'text-blue-600' : 'text-slate-500'}`}>{label}: </span>
         <span className="font-mono">{value}</span>
@@ -65,11 +66,11 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
             {step(2, t.dvp.preAsmStepAxial, axial, true)}
           </>
         )}
-        <div className="text-[10px] text-blue-900 font-semibold bg-blue-50 px-1.5 py-0.5 rounded mt-1 inline-block border border-blue-200">
+        <div className="text-[13px] text-blue-900 font-semibold bg-blue-50 px-1.5 py-0.5 rounded mt-1 inline-block border border-blue-200">
           {t.dvp.releaseBadge}
         </div>
         {isSlip && (
-          <div className="text-[10px] text-amber-700 mt-1 leading-snug">{t.dvp.preAsmOrderNote}</div>
+          <div className="text-[13px] text-amber-700 mt-1 leading-snug">{t.dvp.preAsmOrderNote}</div>
         )}
       </div>
     );
@@ -88,7 +89,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
         <div className="space-y-1">
           <div><span className="font-bold">{t.dvp.pressureDecay}</span>15–20 {t.dvp.seconds}</div>
           <div><span className="font-bold">{t.dvp.hydraulicPressure}</span>30–35 {t.dvp.seconds}</div>
-          <div className="text-[10px] text-blue-600 font-bold bg-blue-50/60 px-1 py-0.5 rounded border border-blue-100 inline-block">
+          <div className="text-[13px] text-blue-600 font-bold bg-blue-50/60 px-1 py-0.5 rounded border border-blue-100 inline-block">
             {t.dvp.chooseOne}
           </div>
         </div>
@@ -98,7 +99,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
       return (
         <div>
           <div className="font-bold text-slate-900">{t.dvp.airRest48h}</div>
-          <div className="text-[10px] text-slate-500">{t.dvp.airRest48hSub}</div>
+          <div className="text-[13px] text-slate-500">{t.dvp.airRest48hSub}</div>
         </div>
       );
     }
@@ -117,7 +118,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
       return (
         <div>
           <div className="font-bold text-slate-900">300–330 kPa</div>
-          <div className="text-[10px] text-slate-500">
+          <div className="text-[13px] text-slate-500">
             {language === 'en' ? 'Hydraulic or Pneumatic (Either/Or)' : '水壓或氣壓 (二選一)'}
           </div>
         </div>
@@ -127,7 +128,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
       return (
         <div>
           <div className="font-bold text-slate-900">80.0–88.0 kPa</div>
-          <div className="text-[10px] text-slate-500">{t.dvp.vacuumPressureLabel}</div>
+          <div className="text-[13px] text-slate-500">{t.dvp.vacuumPressureLabel}</div>
         </div>
       );
     }
@@ -135,7 +136,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
       return (
         <div>
           <div className="font-bold text-slate-900">N/A</div>
-          <div className="text-[10px] text-slate-500">{t.dvp.airRestLabel}</div>
+          <div className="text-[13px] text-slate-500">{t.dvp.airRestLabel}</div>
         </div>
       );
     }
@@ -143,12 +144,12 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
       return selectedType === 'slip' ? (
         <div>
           <div className="font-bold text-blue-700">23–25 N</div>
-          <div className="text-[10px] text-slate-500">{t.dvp.slipForceLabel}</div>
+          <div className="text-[13px] text-slate-500">{t.dvp.slipForceLabel}</div>
         </div>
       ) : (
         <div>
           <div className="font-bold text-indigo-700">32–35 N</div>
-          <div className="text-[10px] text-slate-500">{t.dvp.lockForceLabel}</div>
+          <div className="text-[13px] text-slate-500">{t.dvp.lockForceLabel}</div>
         </div>
       );
     }
@@ -156,7 +157,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
       return (
         <div>
           <div className="font-bold text-slate-900">0.018–0.020 N·m</div>
-          <div className="text-[10px] text-slate-500">{t.dvp.unscrewingTorqueLabel}</div>
+          <div className="text-[13px] text-slate-500">{t.dvp.unscrewingTorqueLabel}</div>
         </div>
       );
     }
@@ -164,7 +165,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
       return (
         <div>
           <div className="font-bold text-slate-900">0.15–0.17 N·m</div>
-          <div className="text-[10px] text-slate-500">{t.dvp.pureTorqueLabel}</div>
+          <div className="text-[13px] text-slate-500">{t.dvp.pureTorqueLabel}</div>
         </div>
       );
     }
@@ -282,11 +283,11 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
                   <th className="p-3 border border-slate-200">{t.dvp.colTestTitle}</th>
                   <th className="p-3 border border-slate-200">
                     <div>{t.dvp.colPreAssembly}</div>
-                    <span className="text-[10px] text-blue-600 font-normal block normal-case">{t.dvp.colPreAssemblySub}</span>
+                    <span className="text-[13px] text-blue-600 font-normal block normal-case">{t.dvp.colPreAssemblySub}</span>
                   </th>
                   <th className="p-3 border border-slate-200">
                     <div>{t.dvp.colTestLoad}</div>
-                    <span className="text-[10px] text-indigo-700 font-normal block normal-case">{t.dvp.colTestLoadSub}</span>
+                    <span className="text-[13px] text-indigo-700 font-normal block normal-case">{t.dvp.colTestLoadSub}</span>
                   </th>
                   <th className="p-3 border border-slate-200">{t.dvp.colHoldTime}</th>
                   <th className="p-3 border border-slate-200">{t.dvp.colReferenceFixture}</th>
@@ -385,7 +386,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
                 <span className="bg-indigo-600 text-white font-mono font-bold text-xs px-2.5 py-0.5 rounded-md">
                   ISO 80369-20:2024 B.5
                 </span>
-                <span className="bg-emerald-100 text-emerald-800 text-[12px] font-bold px-2 py-0.5 rounded-md border border-emerald-200">
+                <span className="bg-emerald-100 text-emerald-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-emerald-200">
                   {language === 'en' ? 'Annex B.5 Reporting Items (a ~ n)' : 'Annex B.5 報告要件 (a ~ n)'}
                 </span>
               </div>
@@ -399,28 +400,28 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
               {/* Dated normative reference: ISO 80369-7:2021 cites the 2015 edition */}
               <div className="mt-3 rounded-xl neo-tray p-3">
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="bg-slate-700 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">
+                  <span className="bg-slate-700 text-white font-mono text-[13px] font-bold px-2 py-0.5 rounded">
                     {ISO20_EDITION_NOTE.citedByIso7}
                   </span>
-                  <span className="text-slate-400 text-[10px]">→</span>
-                  <span className="bg-blue-600 text-white font-mono text-[10px] font-bold px-2 py-0.5 rounded">
+                  <span className="text-slate-400 text-[13px]">→</span>
+                  <span className="bg-blue-600 text-white font-mono text-[13px] font-bold px-2 py-0.5 rounded">
                     {ISO20_EDITION_NOTE.presentedHere}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-600 leading-snug">
+                <p className="text-[13px] text-slate-600 leading-snug">
                   {language === 'en' ? ISO20_EDITION_NOTE.noteEn : ISO20_EDITION_NOTE.noteZh}
                 </p>
               </div>
 
               {/* Per-annex element counts - the number of report items is NOT uniform */}
               <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/60 p-3">
-                <div className="text-[11px] font-bold text-amber-900 mb-1.5">
+                <div className="text-[13px] font-bold text-amber-900 mb-1.5">
                   {language === 'en'
                     ? 'Report elements required by each ISO 80369-20:2024 annex'
                     : 'ISO 80369-20:2024 各測試附錄實際要求之報告項數'}
                 </div>
                 <div className="overflow-x-auto">
-                  <table className="text-[11px] border-collapse">
+                  <table className="text-[13px] border-collapse">
                     <tbody>
                       <tr>
                         <td className="pr-2 py-0.5 font-bold text-amber-900 whitespace-nowrap">Annex</td>
@@ -479,7 +480,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
                   <span className="font-extrabold text-sm text-blue-950">
                     {language === 'en' ? 'Preconditioning & Environmental Test Conditions (X.2)' : ISO20_PRECONDITIONING.titleZh}
                   </span>
-                  <span className="bg-blue-600 text-white font-mono text-[11px] px-2 py-0.5 rounded font-bold">{ISO20_PRECONDITIONING.standard}</span>
+                  <span className="bg-blue-600 text-white font-mono text-[13px] px-2 py-0.5 rounded font-bold">{ISO20_PRECONDITIONING.standard}</span>
                 </div>
                 <p className="text-xs text-blue-900 mt-1 leading-relaxed">
                   {language === 'en' 
@@ -491,17 +492,17 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
 
             <div className="flex items-center gap-3 shrink-0 bg-white/90 p-3 rounded-xl border border-blue-200 text-xs font-mono font-bold text-slate-800 shadow-2xs">
               <div className="text-center px-2">
-                <span className="text-[10px] text-slate-500 block">{language === 'en' ? 'Standard Temp' : '標準溫度'}</span>
+                <span className="text-[13px] text-slate-500 block">{language === 'en' ? 'Standard Temp' : '標準溫度'}</span>
                 <span className="text-blue-700 font-extrabold text-sm">20 ± 5 °C</span>
               </div>
               <div className="h-6 w-px bg-slate-200"></div>
               <div className="text-center px-2">
-                <span className="text-[10px] text-slate-500 block">{language === 'en' ? 'Relative Humidity' : '標準相對濕度'}</span>
+                <span className="text-[13px] text-slate-500 block">{language === 'en' ? 'Relative Humidity' : '標準相對濕度'}</span>
                 <span className="text-indigo-700 font-extrabold text-sm">50 ± 10 % RH</span>
               </div>
               <div className="h-6 w-px bg-slate-200"></div>
               <div className="text-center px-2">
-                <span className="text-[10px] text-slate-500 block">{language === 'en' ? 'Conditioning Time' : '前置靜置時間'}</span>
+                <span className="text-[13px] text-slate-500 block">{language === 'en' ? 'Conditioning Time' : '前置靜置時間'}</span>
                 <span className="text-emerald-700 font-extrabold text-sm">≥ 24 Hours</span>
               </div>
             </div>
@@ -524,11 +525,11 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
                         {language === 'en' ? item.titleEn : item.titleZh}
                       </h4>
                       {language !== 'en' && (
-                        <span className="text-[11px] font-mono text-slate-400 font-semibold">{item.titleEn}</span>
+                        <span className="text-[13px] font-mono text-slate-400 font-semibold">{item.titleEn}</span>
                       )}
                     </div>
                   </div>
-                  <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 text-[13px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1">
                     <ShieldCheck className="w-3 h-3 text-emerald-600" />
                     {language === 'en' ? 'Section .5 Mandatory' : '必填 Section .5'}
                   </span>
@@ -539,7 +540,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
                 </p>
 
                 <div className="neo-tray p-2.5 rounded-xl text-xs">
-                  <span className="font-bold text-slate-700 block mb-0.5 text-[11px]">
+                  <span className="font-bold text-slate-700 block mb-0.5 text-[13px]">
                     {language === 'en' ? '📝 Example Value / Compliance Format:' : '📝 報告填寫實例 / 範例說明:'}
                   </span>
                   <span className="font-mono text-slate-800 font-semibold">
@@ -569,6 +570,12 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
           </div>
         </div>
       )}
+
+      {/* Shown on screen and in print: the printed DVP must carry the intended-use disclaimer. */}
+      <p className="neo-tray rounded-xl px-4 py-3 text-[13px] leading-relaxed text-[var(--neo-text)] print:border print:border-slate-300" data-testid="dvp-disclaimer">
+        <strong>{language === 'en' ? 'Disclaimer: ' : '免責聲明：'}</strong>{language === 'en' ? DISCLAIMER.en : DISCLAIMER.zh}
+        <span className="block mt-1 font-mono text-[var(--neo-muted)]">{versionLabel(language === 'en')}</span>
+      </p>
     </div>
   );
 };

@@ -773,7 +773,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     objectiveZh: '提供 Fig.B.1 至 B.6 公母魯爾鎖定與滑動接頭之完整 CAD 尺寸與公差矩陣。',
     appliesToZh: '模具設計與生產品管全尺寸檢驗',
     quantitativeConditions: {
-      temperatureC: '20°C - 30°C'
+      temperatureC: '標準未規定（尺寸量測溫度依實驗室量測程序）'
     },
     fixtureRequiredZh: '三次元 CMM 與光學投影儀',
     testProcedureStepsZh: [
@@ -1754,7 +1754,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     objectiveZh: '提供 6 種標準化金屬參考接頭之精確三維幾何尺寸與材質規範，作為全球統一測試基準。',
     appliesToZh: '所有 ISO 80369-7 物理與機械性能測試',
     quantitativeConditions: {
-      temperatureC: '20°C - 30°C'
+      temperatureC: '標準未規定（尺寸量測溫度依實驗室量測程序）'
     },
     fixtureRequiredZh: '硬化不鏽鋼精密夾具 (ISO: E > 3,433 MPa, Ra ≤ 0.8 µm / 實務: 17-4PH ≥45 HRC 或 316 氮化)',
     testProcedureStepsZh: [
@@ -1816,7 +1816,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     objectiveZh: '精確規範公母魯爾接頭之 6% 錐度 (1:16.667)、配合長度 (≥7.5mm) 與螺紋節距，保障全球產品互換性。',
     appliesToZh: '所有 ISO 80369-7 魯爾鎖定 (Lock) 與滑動 (Slip) 連接器',
     quantitativeConditions: {
-      temperatureC: '20°C - 30°C'
+      temperatureC: '標準未規定（尺寸量測溫度依實驗室量測程序）'
     },
     fixtureRequiredZh: '三次元 CMM / 6% 光學投影儀 / 通止規 (無附錄 C 夾具)',
     testProcedureStepsZh: [

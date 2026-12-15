@@ -81,9 +81,9 @@ export const PwaInstallPrompt: React.FC = () => {
                   <h4 className="text-xs font-extrabold text-white">
                     {isEn ? 'Install ISO 80369 Navigator App' : '安裝 ISO 80369 導航 App'}
                   </h4>
-                  <span className="bg-blue-500/30 text-blue-300 text-[10px] px-1.5 py-0.5 rounded font-mono font-bold">PWA</span>
+                  <span className="bg-blue-500/30 text-blue-300 text-[13px] px-1.5 py-0.5 rounded font-mono font-bold">PWA</span>
                 </div>
-                <p className="text-[11px] text-slate-300 mt-0.5">
+                <p className="text-[13px] text-slate-300 mt-0.5">
                   {isEn
                     ? 'Add to home screen for frameless full-screen operation and offline testing laboratory access!'
                     : '新增至手機主畫面，享全螢幕無框操作與實驗室斷網全離線檢視！'}

@@ -435,7 +435,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                 <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                 <span>{isEn ? 'Normative Selection Rationale & Role:' : '圖號入選此主題之法規關聯邏輯與角色定位：'}</span>
               </span>
-              <span className="bg-blue-100 text-blue-800 text-[11px] font-mono font-bold px-2 py-0.5 rounded-md border border-blue-300/80">
+              <span className="bg-blue-100 text-blue-800 text-[13px] font-mono font-bold px-2 py-0.5 rounded-md border border-blue-300/80">
                 ISO Selection Rationale
               </span>
             </div>
@@ -450,7 +450,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
           <div className="mt-4 w-full bg-slate-900 text-white p-4 rounded-2xl border border-blue-500/40 shadow-xl space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700/80 pb-2.5">
               <div className="flex items-center space-x-2">
-                <span className="px-2 py-0.5 rounded bg-blue-600 text-white font-mono font-bold text-[11px]">
+                <span className="px-2 py-0.5 rounded bg-blue-600 text-white font-mono font-bold text-[13px]">
                   ISO 80369-20:2024 §Annex B.4
                 </span>
                 <h4 className="text-xs font-bold text-blue-200 flex items-center gap-1.5">
@@ -458,7 +458,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                   {isEn ? 'Deconstructed 4-Stage Pressure Decay Cycle' : '氣壓衰減測試完整四階段時序解構'}
                 </h4>
               </div>
-              <span className="text-[11px] font-mono text-emerald-400 font-bold">
+              <span className="text-[13px] font-mono text-emerald-400 font-bold">
                 Q<sub>max</sub> ≤ 0.005 Pa·m³/s ｜ Target: 300~330 kPa
               </span>
             </div>
@@ -468,9 +468,9 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
               <div className="bg-slate-800/80 p-3 rounded-xl border border-blue-500/30 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-blue-300">1. 充氣 (Fill)</span>
-                  <span className="font-mono text-[11px] text-blue-400 font-bold">0 ~ 5 s</span>
+                  <span className="font-mono text-[13px] text-blue-400 font-bold">0 ~ 5 s</span>
                 </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-300 leading-relaxed">
                   {isEn 
                     ? 'Connect pressure source and rapid-fill test circuit to 300~330 kPa target window (Annex B.4 c).' 
                     : '氣源快速充氣至 300~330 kPa 目標壓力視窗，建立基礎測試應力 (對應 Annex B.4 c)。'}
@@ -481,9 +481,9 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
               <div className="bg-slate-800/80 p-3 rounded-xl border border-amber-500/30 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-amber-300">2. 穩定 (Stabilize)</span>
-                  <span className="font-mono text-[11px] text-amber-400 font-bold">5 ~ 15 s</span>
+                  <span className="font-mono text-[13px] text-amber-400 font-bold">5 ~ 15 s</span>
                 </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-300 leading-relaxed">
                   {isEn 
                     ? 'Isolate pressure source. Wait ~10s for adiabatic thermal equilibrium and polymer viscoelastic creep relaxation.' 
                     : '關閉截止閥 S1。靜置約 10 秒隔離絕熱壓縮熱效應，並待高分子錐面初生微蠕變應力平緩。'}
@@ -494,9 +494,9 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
               <div className="bg-slate-800/80 p-3 rounded-xl border border-emerald-500/30 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-emerald-300">3. 測試 (Test)</span>
-                  <span className="font-mono text-[11px] text-emerald-400 font-bold">15 ~ 35 s</span>
+                  <span className="font-mono text-[13px] text-emerald-400 font-bold">15 ~ 35 s</span>
                 </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-300 leading-relaxed">
                   {isEn 
                     ? 'Precision differential sensor (±0.3%) records ΔP over 15~20s hold period. Pass if leak decay rate ≤ 0.005 Pa·m³/s.' 
                     : '持壓 15~20 秒，高精度感測器 (±0.3%) 連續記錄壓降 ΔP (對應 Annex B.4 d/e)，判定合格性。'}
@@ -507,9 +507,9 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
               <div className="bg-slate-800/80 p-3 rounded-xl border border-purple-500/30 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-purple-300">4. 排氣 (Exhaust)</span>
-                  <span className="font-mono text-[11px] text-purple-400 font-bold">35 s+</span>
+                  <span className="font-mono text-[13px] text-purple-400 font-bold">35 s+</span>
                 </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
+                <p className="text-[13px] text-slate-300 leading-relaxed">
                   {isEn 
                     ? 'Open exhaust valve, vent pressurized air safely, and prepare system for next specimen cycle.' 
                     : '開啟排氣閥安全釋放管路內部壓縮氣體，卸除受測接頭，完成單次循環測試。'}
@@ -640,10 +640,10 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                   <div className="font-bold text-blue-700 flex items-center justify-between mb-0.5">
                     <span>🛠️ 1. {isEn ? 'Physical Test Apparatus (ISO 80369-20 Annex B ~ K)' : '物理測試架設藍圖 (ISO 80369-20 Annex B ~ Annex K)'}</span>
                     {(effectiveFigureType.includes('Testing Rig') || figureTypeZh.includes('測試裝置')) && (
-                      <span className="bg-blue-600 text-white text-[10px] px-1.5 py-0.2 rounded">{isEn ? 'Active' : '當前選擇'}</span>
+                      <span className="bg-blue-600 text-white text-[13px] px-1.5 py-0.2 rounded">{isEn ? 'Active' : '當前選擇'}</span>
                     )}
                   </div>
-                  <p className="leading-relaxed text-[11px] text-slate-600">
+                  <p className="leading-relaxed text-[13px] text-slate-600">
                     {isEn 
                       ? 'Specifies test benches, gas/liquid pathways, and sensors for leakage (B/D/K), pull force (F), and torque (H).' 
                       : '規範第三方實驗室執行洩漏 (B/D/K)、拉力 (F)、扭矩 (H) 等物理測試之機台架設、氣體/水流介質與傳感器連接。'}
@@ -654,10 +654,10 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                   <div className="font-bold text-blue-700 flex items-center justify-between mb-0.5">
                     <span>📐 2. {isEn ? 'Product CAD Geometry (ISO 80369-7 Fig.B.1 ~ Fig.B.6)' : '產品 CAD 幾何圖 (ISO 80369-7 Fig.B.1 ~ Fig.B.6)'}</span>
                     {(effectiveFigureType.includes('CAD') || figureTypeZh.includes('CAD') || figureTypeZh.includes('幾何')) && (
-                      <span className="bg-blue-600 text-white text-[10px] px-1.5 py-0.2 rounded">{isEn ? 'Active' : '當前選擇'}</span>
+                      <span className="bg-blue-600 text-white text-[13px] px-1.5 py-0.2 rounded">{isEn ? 'Active' : '當前選擇'}</span>
                     )}
                   </div>
-                  <p className="leading-relaxed text-[11px] text-slate-600">
+                  <p className="leading-relaxed text-[13px] text-slate-600">
                     {isEn 
                       ? 'Specifies 6% Luer taper, radii, and thread tolerances for commercial mass-produced devices (syringes, IV sets).' 
                       : '規範醫療器材製造商量產銷售之商業產品接頭（針筒、輸液管等）所需的 6% Luer 錐度、圓弧 R 角與螺紋公差。'}
@@ -668,10 +668,10 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                   <div className="font-bold text-amber-800 flex items-center justify-between mb-0.5">
                     <span>🔧 3. {isEn ? 'Metal Reference Fixtures (ISO 80369-7 Annex C / Fig.C.1 ~ Fig.C.6)' : '金屬參考夾具件 (ISO 80369-7 Annex C / Fig.C.1 ~ Fig.C.6)'}</span>
                     {(effectiveFigureType.includes('Reference Fixture') || figureTypeZh.includes('夾具') || figureTypeZh.includes('參考')) && (
-                      <span className="bg-amber-600 text-white text-[10px] px-1.5 py-0.2 rounded">{isEn ? 'Active' : '當前選擇'}</span>
+                      <span className="bg-amber-600 text-white text-[13px] px-1.5 py-0.2 rounded">{isEn ? 'Active' : '當前選擇'}</span>
                     )}
                   </div>
-                  <p className="leading-relaxed text-[11px] text-slate-600">
+                  <p className="leading-relaxed text-[13px] text-slate-600">
                     {isEn 
                       ? 'Hardened stainless steel reference gauges for laboratory testing, including nominal and worst-case limit fixtures.' 
                       : '實驗室進行物理洩漏、旋鬆與拉拔力測試時所使用之高硬度不鏽鋼規件，包含標稱件與最壞情況 (Worst-case) 限制件。'}
@@ -682,10 +682,10 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                   <div className="font-bold text-emerald-800 flex items-center justify-between mb-0.5">
                     <span>📘 4. {isEn ? 'Non-Interchangeability & Mechanics (ISO 80369 Series)' : '防誤插與物理機構圖 (ISO 80369 Series)'}</span>
                     {(effectiveFigureType.includes('Mechanism') || figureTypeZh.includes('機構') || figureTypeZh.includes('防誤插')) && (
-                      <span className="bg-emerald-600 text-white text-[10px] px-1.5 py-0.2 rounded">{isEn ? 'Active' : '當前選擇'}</span>
+                      <span className="bg-emerald-600 text-white text-[13px] px-1.5 py-0.2 rounded">{isEn ? 'Active' : '當前選擇'}</span>
                     )}
                   </div>
-                  <p className="leading-relaxed text-[11px] text-slate-600">
+                  <p className="leading-relaxed text-[13px] text-slate-600">
                     {isEn 
                       ? 'Governs non-interchangeable geometric lockout matrices across medical disciplines (vascular -7 vs enteral -3 vs neuraxial -6).' 
                       : '規範 ISO 80369 跨領域小孔徑接頭（血管 -7 vs 腸道 -3 vs 神經軸 -6）互不相容之防呆幾何矩陣與受力失效機構。'}

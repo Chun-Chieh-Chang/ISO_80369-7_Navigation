@@ -22,6 +22,38 @@ import {
   formatUnit
 } from '../utils/i18nHelpers';
 import { getAnnexCFigure } from '../utils/isoHelpers';
+import { APP_VERSION, DISCLAIMER } from '../data/appMeta';
+import { getQuantSource, QuantSource, QuantSourceKind } from '../data/quantitativeSources';
+
+const KIND_STYLE: Record<QuantSourceKind, { zh: string; en: string; cls: string }> = {
+  requirement: { zh: '標準要求', en: 'Requirement', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+  advisory: { zh: '工程建議', en: 'Engineering practice', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
+  'not-specified': { zh: '標準未規定', en: 'Not specified', cls: 'bg-slate-100 text-slate-700 border-slate-300' }
+};
+
+/** Shows where a value comes from and whether the standard requires it. */
+const SourceChip: React.FC<{ source?: QuantSource; isEn: boolean }> = ({ source, isEn }) => {
+  if (!source) return null;
+  const style = KIND_STYLE[source.kind];
+  return (
+    <span data-testid="quant-source" data-kind={source.kind} className={`mt-1 block w-fit rounded border px-1.5 py-0.5 font-sans font-semibold text-[13px] leading-snug ${style.cls}`}>
+      {isEn ? style.en : style.zh} · {source.ref}
+    </span>
+  );
+};
+
+/** Challenge-phase fields in display order; every quantitative key a card may carry. */
+const CHALLENGE_FIELDS: Array<{ key: string; zh: string; en: string; border: string; label: string; value: string; wide?: boolean }> = [
+  { key: 'testPressureKpa', zh: '測試壓力:', en: 'Pressure:', border: 'border-blue-200', label: 'text-blue-600', value: 'text-blue-900' },
+  { key: 'testTorqueNm', zh: '測試扭矩:', en: 'Torque:', border: 'border-amber-200', label: 'text-amber-700', value: 'text-amber-900' },
+  { key: 'testForceN', zh: '測試拉力:', en: 'Force:', border: 'border-emerald-200', label: 'text-emerald-700', value: 'text-emerald-900' },
+  { key: 'holdTimeSec', zh: '考驗時間:', en: 'Hold Time:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
+  { key: 'holdTimeHours', zh: '持續時間:', en: 'Duration:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
+  { key: 'restTimeMin', zh: '靜置時間:', en: 'Rest Time:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
+  { key: 'temperatureC', zh: '溫度:', en: 'Temp:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
+  { key: 'media', zh: '介質 / 環境:', en: 'Medium / Environment:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800', wide: true },
+  { key: 'maxAllowedUnscrewingTorque', zh: '扭矩上限:', en: 'Torque Limit:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800', wide: true }
+];
 
 interface ClauseDetailDrawerProps {
   isOpen: boolean;
@@ -67,6 +99,7 @@ export const ClauseDetailDrawer: React.FC<ClauseDetailDrawerProps> = ({
   if (!isOpen || !topic) return null;
 
   const activeClause = relatedClauses.find(c => c.id === activeClauseId) || relatedClauses[0];
+  const assemblySource = activeClause ? getQuantSource(activeClause.id, 'assemblyTorqueNm') : undefined;
   const effectiveFigureKey = selectedFigureKey || activeClause?.figureKey || topic?.figures?.[0]?.svgKey;
 
   const handleCopy = () => {
@@ -125,7 +158,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                 {renderIcon(topic.iconName, "w-5 h-5")}
               </div>
               <div className="truncate">
-                <span className="text-[11px] font-bold text-blue-600 uppercase tracking-wide flex items-center gap-1.5">
+                <span className="text-[13px] font-bold text-blue-600 uppercase tracking-wide flex items-center gap-1.5">
                   <span className="text-sm">📖</span>
                   {isEn ? `${topic.category} Deep-Dive Specification` : `${topic.categoryZh} 法規深度規格`}
                 </span>
@@ -246,7 +279,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                       {isEn ? 'Specified Metal Reference Fixture:' : '必要金屬參考夾具 (Specified Metal Reference Fixture):'}
                     </span>
                     {activeClause.type !== 'general_principle' && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                      <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
                         ISO 80369-7 Annex C
                       </span>
                     )}
@@ -272,28 +305,28 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                         {isEn ? 'Phase 1: Pre-assembly' : '階段一：前置預裝配條件'}
                       </span>
                       {activeClause.preAssembly?.status === 'direct_overload' && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
                           {isEn ? 'Direct Overload' : '免預裝配 / 直加過載'}
                         </span>
                       )}
                       {(activeClause.preAssembly?.status === 'standard_lock' || activeClause.preAssembly?.status === 'slip') && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
                           {isEn ? 'Standard' : '標準程序'}
                         </span>
                       )}
                       {activeClause.preAssembly?.status === 'not_applicable' && (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600 border border-slate-300">
+                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-slate-200 text-slate-600 border border-slate-300">
                           {isEn ? 'N/A' : '不適用'}
                         </span>
                       )}
                     </div>
 
                     {activeClause.preAssembly?.status === 'direct_overload' ? (
-                      <p className="text-[11px] text-amber-900 leading-relaxed bg-[var(--neo-pill)]/80 p-2.5 rounded-lg border border-amber-200">
+                      <p className="text-[13px] text-amber-900 leading-relaxed bg-[var(--neo-pill)]/80 p-2.5 rounded-lg border border-amber-200">
                         {isEn ? (activeClause.preAssembly.descriptionEn || 'Directly tighten to 0.15-0.17 N·m without 27.5 N pre-assembly push force.') : (activeClause.preAssembly.descriptionZh || '考核公套環極限抗滑牙能力，由未旋緊初始狀態直接連續旋緊至 0.15~0.17 N·m，不執行前置 27.5 N 軸向推力預裝配。')}
                       </p>
                     ) : activeClause.preAssembly?.status === 'not_applicable' ? (
-                      <p className="text-[11px] text-slate-500 leading-relaxed bg-[var(--neo-pill)]/70 p-2.5 rounded-lg border border-[var(--neo-border)] italic">
+                      <p className="text-[13px] text-slate-500 leading-relaxed bg-[var(--neo-pill)]/70 p-2.5 rounded-lg border border-[var(--neo-border)] italic">
                         {isEn ? (activeClause.preAssembly.descriptionEn || 'This clause covers scope, references, dimensions, fixtures, or administrative requirements — no physical connector pre-assembly is required.') : (activeClause.preAssembly.descriptionZh || '此條文為適用範圍、引用文件、尺寸公差、金屬夾具或行政規範等項目，無需執行實體接頭前置預裝配作業。')}
                       </p>
                     ) : (
@@ -301,28 +334,31 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 font-mono text-xs">
                           {(activeClause.preAssembly?.assemblyTorqueNm || activeClause.quantitativeConditions.assemblyTorqueNm) && (
                             <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-blue-200">
-                              <span className="text-[10px] text-slate-400 block font-sans">{isEn ? 'Torque:' : '裝配扭矩:'}</span>
+                              <span className="text-[13px] text-slate-400 block font-sans">{isEn ? 'Torque:' : '裝配扭矩:'}</span>
                               <span className="font-bold text-slate-800">
                                 {translateQuantitativeCondition(activeClause.preAssembly?.assemblyTorqueNm || activeClause.quantitativeConditions.assemblyTorqueNm, isEn)}
                               </span>
+                              <SourceChip source={assemblySource} isEn={isEn} />
                             </div>
                           )}
                           {(activeClause.preAssembly?.assemblyAxialForceN || activeClause.quantitativeConditions.assemblyAxialForceN) && (
                             <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-blue-200">
-                              <span className="text-[10px] text-slate-400 block font-sans">{isEn ? 'Axial Force:' : '軸向推力:'}</span>
+                              <span className="text-[13px] text-slate-400 block font-sans">{isEn ? 'Axial Force:' : '軸向推力:'}</span>
                               <span className="font-bold text-slate-800">
                                 {translateQuantitativeCondition(activeClause.preAssembly?.assemblyAxialForceN || activeClause.quantitativeConditions.assemblyAxialForceN, isEn)}
                               </span>
+                              <SourceChip source={assemblySource} isEn={isEn} />
                             </div>
                           )}
                           <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-blue-200">
-                            <span className="text-[10px] text-slate-400 block font-sans">{isEn ? 'Hold Time:' : '保持時間:'}</span>
+                            <span className="text-[13px] text-slate-400 block font-sans">{isEn ? 'Hold Time:' : '保持時間:'}</span>
                             <span className="font-bold text-slate-800">
                               {translateQuantitativeCondition(activeClause.preAssembly?.holdTimeSec || (isEn ? '5 - 6 s' : '5 - 6 秒'), isEn)}
                             </span>
+                            <SourceChip source={assemblySource} isEn={isEn} />
                           </div>
                         </div>
-                        <p className="text-[11px] text-blue-900/80 leading-relaxed">
+                        <p className="text-[13px] text-blue-900/80 leading-relaxed">
                           💡 {isEn ? (activeClause.preAssembly?.descriptionEn || 'Lock: collar torque 0.08–0.12 N·m first (to engage threads), then 26.5–27.5 N axial force while maintaining torque. Slip: 26.5–27.5 N axial force first, then rotate ≤90° at ≤0.10 N·m while maintaining axial force. Both loads held simultaneously for 5–6 s then fully released.') : (activeClause.preAssembly?.descriptionZh || '鎖定型：先旋至 0.08~0.12 N·m 扭矩（螺紋咬合），再於維持該扭矩下施加 26.5~27.5 N 推力。滑動型：先施加 26.5~27.5 N 推力，再於維持推力下以 ≤0.10 N·m 扭矩微旋 ≤90°。兩力同時維持 5~6 秒後完全釋放。')}
                         </p>
                       </div>
@@ -336,52 +372,21 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                         <Gauge className="w-3.5 h-3.5 text-indigo-600" />
                         {isEn ? 'Phase 2: Challenge Load' : '階段二：定量考驗負載'}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                      <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
                         {isEn ? 'Test Load' : '實測考驗'}
                       </span>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 font-mono text-xs">
-                      {activeClause.quantitativeConditions.testPressureKpa && (
-                        <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-blue-200">
-                          <span className="text-[10px] text-blue-600 block font-sans">{isEn ? 'Pressure:' : '測試壓力:'}</span>
-                          <span className="font-bold text-blue-900">
-                            {translateQuantitativeCondition(activeClause.quantitativeConditions.testPressureKpa, isEn)}
+                      {CHALLENGE_FIELDS.filter(f => activeClause.quantitativeConditions[f.key]).map(f => (
+                        <div key={f.key} className={`bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border ${f.border} ${f.wide ? 'col-span-full' : ''}`}>
+                          <span className={`text-[13px] block font-sans ${f.label}`}>{isEn ? f.en : f.zh}</span>
+                          <span className={`font-bold ${f.value}`}>
+                            {translateQuantitativeCondition(activeClause.quantitativeConditions[f.key], isEn)}
                           </span>
+                          <SourceChip source={getQuantSource(activeClause.id, f.key)} isEn={isEn} />
                         </div>
-                      )}
-                      {activeClause.quantitativeConditions.testTorqueNm && (
-                        <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-amber-200">
-                          <span className="text-[10px] text-amber-700 block font-sans">{isEn ? 'Torque:' : '測試扭矩:'}</span>
-                          <span className="font-bold text-amber-900">
-                            {translateQuantitativeCondition(activeClause.quantitativeConditions.testTorqueNm, isEn)}
-                          </span>
-                        </div>
-                      )}
-                      {activeClause.quantitativeConditions.testForceN && (
-                        <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-emerald-200">
-                          <span className="text-[10px] text-emerald-700 block font-sans">{isEn ? 'Force:' : '測試拉力:'}</span>
-                          <span className="font-bold text-emerald-900">
-                            {translateQuantitativeCondition(activeClause.quantitativeConditions.testForceN, isEn)}
-                          </span>
-                        </div>
-                      )}
-                      {activeClause.quantitativeConditions.holdTimeSec && (
-                        <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-[var(--neo-border)]">
-                          <span className="text-[10px] text-[var(--neo-muted)] block font-sans">{isEn ? 'Hold Time:' : '考驗時間:'}</span>
-                          <span className="font-bold text-slate-800">
-                            {translateQuantitativeCondition(activeClause.quantitativeConditions.holdTimeSec, isEn)}
-                          </span>
-                        </div>
-                      )}
-                      {activeClause.quantitativeConditions.temperatureC && (
-                        <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-[var(--neo-border)]">
-                          <span className="text-[10px] text-[var(--neo-muted)] block font-sans">{isEn ? 'Temp:' : '溫度:'}</span>
-                          <span className="font-bold text-slate-800">
-                            {translateQuantitativeCondition(activeClause.quantitativeConditions.temperatureC, isEn)}
-                          </span>
-                        </div>
-                      )}
+                      ))}
                     </div>
                   </div>
 
@@ -506,7 +511,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono">
                           {figInfo.svgHighlights.map((hl, idx) => (
                             <div key={idx} className="neo-tray p-2.5 rounded-xl">
-                              <span className="text-[11px] text-slate-400 block font-sans">{translateHighlightText(hl.title, isEn)}</span>
+                              <span className="text-[13px] text-slate-400 block font-sans">{translateHighlightText(hl.title, isEn)}</span>
                               <span className="font-bold text-slate-800 mt-0.5 block">{translateHighlightText(hl.value, isEn)}</span>
                             </div>
                           ))}
@@ -525,7 +530,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
             <div className="bg-gradient-to-br from-slate-900 via-slate-850 to-blue-950 rounded-2xl p-4 text-white space-y-3 shadow-lg border border-blue-800/50">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 border-b border-blue-800/50 pb-2">
                 <div className="flex items-center space-x-2">
-                  <span className="bg-blue-600 text-white font-mono font-bold text-[10px] px-2 py-0.5 rounded shadow-xs">
+                  <span className="bg-blue-600 text-white font-mono font-bold text-[13px] px-2 py-0.5 rounded shadow-xs">
                     ISO 80369-20:2024 Annex B.4 / D.4
                   </span>
                   <h4 className="text-xs font-bold text-blue-100 flex items-center gap-1.5">
@@ -533,7 +538,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                     {t.explorer.calculatorTitle}
                   </h4>
                 </div>
-                <span className="text-[11px] text-blue-300 font-mono">Q<sub>max</sub> = 0.005 Pa·m³/s</span>
+                <span className="text-[13px] text-blue-300 font-mono">Q<sub>max</sub> = 0.005 Pa·m³/s</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-xs">
@@ -563,29 +568,29 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                       className="w-24 px-2 py-1 bg-slate-900 border border-slate-600 rounded text-right font-mono font-bold text-blue-300 focus:outline-none focus:border-blue-400"
                     />
                   </div>
-                  <div className="text-[10px] text-slate-400 font-mono pt-1">
+                  <div className="text-[13px] text-slate-400 font-mono pt-1">
                     {isEn ? 'Formula: ΔP max (Pa) = (5000 × Δt) / V (mL)' : '換算公式: ΔP max (Pa) = (5000 × Δt) / V (mL)'}
                   </div>
                 </div>
 
                 {/* Output */}
                 <div className="md:col-span-6 bg-blue-900/40 p-3 rounded-xl border border-blue-700/50 flex flex-col justify-between space-y-2">
-                  <span className="text-[11px] text-blue-200 font-semibold">{t.explorer.calcAllowableDecay}</span>
+                  <span className="text-[13px] text-blue-200 font-semibold">{t.explorer.calcAllowableDecay}</span>
                   <div className="grid grid-cols-3 gap-2 text-center font-mono">
                     <div className="bg-slate-900/80 p-2 rounded-lg border border-blue-500/30">
-                      <span className="text-[10px] text-slate-400 block">Pa</span>
+                      <span className="text-[13px] text-slate-400 block">Pa</span>
                       <span className="text-xs font-black text-amber-300">{Math.round((5000 * calcTime) / calcVolume).toLocaleString()}</span>
                     </div>
                     <div className="bg-slate-900/80 p-2 rounded-lg border border-blue-500/30">
-                      <span className="text-[10px] text-slate-400 block">kPa</span>
+                      <span className="text-[13px] text-slate-400 block">kPa</span>
                       <span className="text-xs font-black text-emerald-300">{((5 * calcTime) / calcVolume).toFixed(2)}</span>
                     </div>
                     <div className="bg-slate-900/80 p-2 rounded-lg border border-blue-500/30">
-                      <span className="text-[10px] text-slate-400 block">mbar</span>
+                      <span className="text-[13px] text-slate-400 block">mbar</span>
                       <span className="text-xs font-black text-sky-300">{(((5000 * calcTime) / calcVolume) / 100).toFixed(1)}</span>
                     </div>
                   </div>
-                  <p className="text-[10px] text-blue-300/80 leading-tight">
+                  <p className="text-[13px] text-blue-300/80 leading-tight">
                     {isEn 
                       ? `Criteria: during hold time ${calcTime}s, measured decay ΔP ≤ ${((5 * calcTime) / calcVolume).toFixed(2)} kPa → Pass.` 
                       : `判定原則：持壓 ${calcTime}s 期間實測壓降 ΔP ≤ ${((5 * calcTime) / calcVolume).toFixed(2)} kPa → 合格 (Pass)。`}
@@ -601,7 +606,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
         {/* Drawer Footer */}
         <div className="bg-[var(--neo-inset)] border-t border-[var(--neo-border)] shrink-0">
           <div className="max-w-5xl mx-auto px-5 py-3 flex items-center justify-between text-xs text-slate-500">
-            <span>ISO 80369 Navigation Reference</span>
+            <span className="text-[13px] leading-snug pr-3">{isEn ? DISCLAIMER.shortEn : DISCLAIMER.shortZh} · v{APP_VERSION}</span>
             <button
               onClick={onClose}
               className="px-4 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold rounded-lg transition cursor-pointer min-h-[32px]"

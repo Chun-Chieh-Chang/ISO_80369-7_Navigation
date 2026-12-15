@@ -8,6 +8,7 @@ import { ClauseDetailDrawer } from './ClauseDetailDrawer';
 import { useClauseDetailDrawer, findTopicForClause, ISO20_ROW_PREFIX } from '../hooks/useClauseDetailDrawer';
 import { Table, Search, FileSpreadsheet, Filter, Info, CheckCircle2, AlertTriangle, ArrowUpDown, ChevronDown, ChevronUp, Eye, Sparkles, BookOpen } from 'lucide-react';
 import ExcelJS from 'exceljs';
+import { stampWorkbook } from '../utils/exportStamp';
 
 /** Shape of one derived comparison-matrix row (SSOT projection of ISO_CLAUSES). */
 interface MatrixClauseRow {
@@ -554,6 +555,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
       });
     });
     ws.autoFilter = `A3:I${3 + clausesList.length}`;
+    stampWorkbook(wb, isEn);
     const buffer = await wb.xlsx.writeBuffer();
     const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
     const url = URL.createObjectURL(blob);
@@ -649,7 +651,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                 <div className="flex items-start justify-between gap-2 border-b border-[var(--neo-border)] pb-2.5">
                   <div>
                     <div className="flex items-center space-x-2">
-                      <span className="bg-[var(--neo-inset)] text-[var(--neo-text)] text-[12px] font-bold px-2 py-0.5 rounded-md">
+                      <span className="bg-[var(--neo-inset)] text-[var(--neo-text)] text-[13px] font-bold px-2 py-0.5 rounded-md">
                         {clause.categoryZh}
                       </span>
                     </div>
@@ -683,11 +685,11 @@ export const ClauseComparisonMatrix: React.FC = () => {
                 {/* Standard Mapping Info */}
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono">
                   <div className="neo-tray p-2 rounded-xl">
-                    <span className="text-slate-400 block text-[11px]">{language === 'en' ? 'ISO 80369-7 Clause:' : 'ISO 80369-7 條文:'}</span>
+                    <span className="text-slate-400 block text-[13px]">{language === 'en' ? 'ISO 80369-7 Clause:' : 'ISO 80369-7 條文:'}</span>
                     <strong className="text-blue-900">{clause.iso7}</strong>
                   </div>
                   <div className="bg-indigo-50/50 p-2 rounded-xl border border-indigo-100">
-                    <span className="text-indigo-500 block text-[11px]">{language === 'en' ? 'ISO 80369-20 Annex:' : 'ISO 80369-20 附錄:'}</span>
+                    <span className="text-indigo-500 block text-[13px]">{language === 'en' ? 'ISO 80369-20 Annex:' : 'ISO 80369-20 附錄:'}</span>
                     <strong className="text-indigo-900">{clause.iso20}</strong>
                   </div>
                 </div>
@@ -695,19 +697,19 @@ export const ClauseComparisonMatrix: React.FC = () => {
                 {/* Parameter Details Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                   <div className="bg-blue-50/40 p-2.5 rounded-xl border border-blue-100/80">
-                    <span className="font-bold text-blue-900 block text-[11px] mb-0.5">{language === 'en' ? 'Pre-assembly Condition:' : '預裝配前置條件:'}</span>
+                    <span className="font-bold text-blue-900 block text-[13px] mb-0.5">{language === 'en' ? 'Pre-assembly Condition:' : '預裝配前置條件:'}</span>
                     <span className="font-mono text-slate-800">{clause.assemblyTorque}</span>
                   </div>
                   <div className="bg-indigo-50/40 p-2.5 rounded-xl border border-indigo-100/80">
-                    <span className="font-bold text-indigo-900 block text-[11px] mb-0.5">{language === 'en' ? 'Applied Test Load:' : '實測考驗負載:'}</span>
+                    <span className="font-bold text-indigo-900 block text-[13px] mb-0.5">{language === 'en' ? 'Applied Test Load:' : '實測考驗負載:'}</span>
                     {clause.isClause64 ? (
                       <div className="space-y-1.5">
-                        <span className="block text-[10px] font-semibold text-slate-500">{t.comparisonMatrix.testTypeToggleLabel}</span>
+                        <span className="block text-[13px] font-semibold text-slate-500">{t.comparisonMatrix.testTypeToggleLabel}</span>
                         <div className="flex gap-1">
                           <button
                             onClick={() => setSelectedType64('lock')}
                             aria-pressed={selectedType64 === 'lock'}
-                            className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                            className={`px-2 py-1 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
                               selectedType64 === 'lock' ? 'bg-blue-600 text-white shadow-xs' : 'neo-tray text-[var(--neo-muted)]'
                             }`}
                           >
@@ -716,7 +718,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                           <button
                             onClick={() => setSelectedType64('slip')}
                             aria-pressed={selectedType64 === 'slip'}
-                            className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                            className={`px-2 py-1 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
                               selectedType64 === 'slip' ? 'bg-cyan-600 text-white shadow-xs' : 'neo-tray text-[var(--neo-muted)]'
                             }`}
                           >
@@ -730,7 +732,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                     )}
                   </div>
                   <div className="bg-amber-50/40 p-2.5 rounded-xl border border-amber-100/80">
-                    <span className="font-bold text-amber-900 block text-[11px] mb-0.5">{language === 'en' ? 'Hold Time & Fixture:' : '持壓時間 & 金屬夾具:'}</span>
+                    <span className="font-bold text-amber-900 block text-[13px] mb-0.5">{language === 'en' ? 'Hold Time & Fixture:' : '持壓時間 & 金屬夾具:'}</span>
                     <span className="text-slate-800">{clause.holdTime !== '-' ? (language === 'en' ? `Hold ${clause.holdTime}` : `持壓 ${clause.holdTime}`) : ''} ({clause.fixture})</span>
                   </div>
                 </div>
@@ -762,7 +764,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                           <Sparkles className="w-4 h-4 text-indigo-700" />
                           <span>{clause.title} — {t.figureTier.quickHeading}</span>
                         </div>
-                        <p className="text-[10px] text-slate-500 leading-snug">{t.figureTier.quickHint}</p>
+                        <p className="text-[13px] text-slate-500 leading-snug">{t.figureTier.quickHint}</p>
                       </div>
                       <div className="border border-[var(--neo-border)] rounded-xl overflow-hidden bg-[var(--neo-surface)]">
                         <ISOStandardFigureRenderer
@@ -795,11 +797,11 @@ export const ClauseComparisonMatrix: React.FC = () => {
                 <th className="py-3 px-4">{t.comparisonMatrix.colIso20}</th>
                 <th className="py-3 px-4">
                   <div>{t.comparisonMatrix.colPreAssembly}</div>
-                  <span className="text-[10px] text-blue-600 font-normal block normal-case">{t.comparisonMatrix.colPreAssemblySub}</span>
+                  <span className="text-[13px] text-blue-600 font-normal block normal-case">{t.comparisonMatrix.colPreAssemblySub}</span>
                 </th>
                 <th className="py-3 px-4">
                   <div>{t.comparisonMatrix.colTestLoad}</div>
-                  <span className="text-[10px] text-indigo-700 font-normal block normal-case">{t.comparisonMatrix.colTestLoadSub}</span>
+                  <span className="text-[13px] text-indigo-700 font-normal block normal-case">{t.comparisonMatrix.colTestLoadSub}</span>
                 </th>
                 <th className="py-3 px-4">{t.comparisonMatrix.colHoldTime}</th>
                 <th className="py-3 px-4 min-w-[150px]">{t.comparisonMatrix.colFixture}</th>
@@ -821,7 +823,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                     >
                       <td className="py-3 px-4 font-bold text-slate-900">
                         <div>{clause.title}</div>
-                        <span className="text-[11px] font-mono text-slate-400 font-normal block mt-0.5">
+                        <span className="text-[13px] font-mono text-slate-400 font-normal block mt-0.5">
                           {clause.type}
                         </span>
                       </td>
@@ -844,7 +846,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                                   setSelectedType64('lock');
                                 }}
                                 aria-pressed={selectedType64 === 'lock'}
-                                className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                                className={`px-2 py-1 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
                                   selectedType64 === 'lock' ? 'bg-blue-600 text-white shadow-xs' : 'neo-tray text-[var(--neo-muted)]'
                                 }`}
                               >
@@ -856,7 +858,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                                   setSelectedType64('slip');
                                 }}
                                 aria-pressed={selectedType64 === 'slip'}
-                                className={`px-2 py-1 rounded-lg text-[10px] font-medium transition-all cursor-pointer ${
+                                className={`px-2 py-1 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
                                   selectedType64 === 'slip' ? 'bg-cyan-600 text-white shadow-xs' : 'neo-tray text-[var(--neo-muted)]'
                                 }`}
                               >
@@ -938,7 +940,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                               </span>
                             </div>
 
-                            <p className="text-[11px] text-slate-500 leading-snug -mt-1">{t.figureTier.quickHint}</p>
+                            <p className="text-[13px] text-slate-500 leading-snug -mt-1">{t.figureTier.quickHint}</p>
 
                             {/* Embedded ISO Figure Renderer */}
                             <div className="w-full flex justify-center py-2">

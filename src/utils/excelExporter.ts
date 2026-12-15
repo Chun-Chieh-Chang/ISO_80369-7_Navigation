@@ -2,6 +2,7 @@ import ExcelJS from 'exceljs';
 import { ISO20_MANDATORY_REPORT_ITEMS, ISO20_PRECONDITIONING, ISO_CLAUSES, MandatoryReportItem } from '../data/isoData';
 import { TestConfigState } from '../types';
 import { getRequiredReferenceConnector, formatPreAssembly } from './isoHelpers';
+import { stampWorkbook } from './exportStamp';
 
 /**
  * Configures A4 Landscape page setup, print margins, and single-page width scaling.
@@ -86,7 +87,7 @@ export const exportMedicalGradeExcelReport = async (config: TestConfigState, lan
   const subCell1 = ws1.getCell('A2');
   subCell1.value = isEn
     ? `  Standard Annexes B.5 ~ G.5 Compliance Requirements | Specimen: ${selectedGenderLabel} ${selectedTypeLabel} | Generated: ${currentDate}`
-    : `  依據法規附錄 B.5 ~ G.5 規範 | 受測規格: ${selectedGenderLabel} ${selectedTypeLabel} | 產出日期: ${currentDate} | 適用醫療器材 DHF 驗證檔案存檔`;
+    : `  依據法規附錄 B.5 ~ G.5 規範 | 受測規格: ${selectedGenderLabel} ${selectedTypeLabel} | 產出日期: ${currentDate} | 參考用工作底稿，依實驗室程序審核後使用`;
   subCell1.font = { name: 'Segoe UI', size: 9.5, italic: true, color: { argb: 'C7D2FE' } };
   subCell1.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: '312E81' } };
   subCell1.alignment = { vertical: 'middle', horizontal: 'left' };
@@ -494,6 +495,8 @@ export const exportMedicalGradeExcelReport = async (config: TestConfigState, lan
   });
 
   ws4.autoFilter = `A3:F${3 + ISO20_MANDATORY_REPORT_ITEMS.length}`;
+
+  stampWorkbook(workbook, isEn);
 
   // Download binary .xlsx file in browser
   if (typeof window !== 'undefined' && typeof document !== 'undefined') {

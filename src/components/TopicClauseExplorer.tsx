@@ -191,7 +191,7 @@ export const TopicClauseExplorer: React.FC = () => {
             >
               <BookOpen className={`w-4 h-4 ${viewMode === 'topics' ? 'text-blue-600' : 'text-[var(--neo-muted)]'}`} />
               <span>{t.explorer.tabTopics}</span>
-              <span className={`text-[11px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+              <span className={`text-[13px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
                 viewMode === 'topics' ? 'bg-blue-100/80 text-blue-700' : 'bg-[var(--neo-surface)]/60 text-[var(--neo-muted)]'
               }`}>
                 {filteredTopics.length}
@@ -209,7 +209,7 @@ export const TopicClauseExplorer: React.FC = () => {
             >
               <FolderTree className={`w-4 h-4 ${viewMode === 'annex_tree' ? 'text-indigo-500' : 'text-[var(--neo-muted)]'}`} />
               <span>{t.explorer.tabAnnexTree}</span>
-              <span className={`text-[11px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
+              <span className={`text-[13px] font-mono font-bold px-1.5 py-0.2 rounded-full ${
                 viewMode === 'annex_tree' ? 'bg-indigo-100/80 text-indigo-700' : 'bg-[var(--neo-surface)]/60 text-[var(--neo-muted)]'
               }`}>
                 {allStandardFigures.length}
@@ -295,7 +295,7 @@ export const TopicClauseExplorer: React.FC = () => {
                         {renderIcon(topic.iconName, "w-4 h-4 sm:w-5 sm:h-5")}
                       </div>
                       <div>
-                        <span className="text-[11px] font-bold text-blue-600 uppercase tracking-wide">
+                        <span className="text-[13px] font-bold text-blue-600 uppercase tracking-wide">
                           {isEn ? topic.category : topic.categoryZh}
                         </span>
                         <h3 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition leading-snug">
@@ -322,11 +322,11 @@ export const TopicClauseExplorer: React.FC = () => {
                         {shown.map((param, pIdx) => (
                           <div key={pIdx} className="neo-tray p-2 rounded-xl transition">
                             {/* Wrap instead of truncating so no value is cut off mid-text. */}
-                            <span className="text-[10px] text-slate-400 block font-sans break-words">
+                            <span className="text-[13px] text-slate-400 block font-sans break-words">
                               {isEn ? (param.labelEn || translateHighlightText(param.label, true)) : param.label}
                             </span>
                             <span className="font-bold text-slate-800 text-xs block break-words">
-                              {isEn ? (param.valueEn || translateHighlightText(param.value, true)) : param.value} <span className="font-normal text-[10px] text-slate-500">{formatUnit(param.unit, isEn)}</span>
+                              {isEn ? (param.valueEn || translateHighlightText(param.value, true)) : param.value} <span className="font-normal text-[13px] text-slate-500">{formatUnit(param.unit, isEn)}</span>
                             </span>
                           </div>
                         ))}
@@ -357,18 +357,18 @@ export const TopicClauseExplorer: React.FC = () => {
                 <div className="pt-3 border-t border-[var(--neo-border)] flex items-center justify-between text-xs gap-2">
                   <div className="flex flex-wrap items-center gap-1 overflow-hidden">
                     {topic.relatedISO7Clauses.map(c => (
-                      <span key={c} className="bg-blue-50 text-blue-800 border border-blue-200 font-mono px-1.5 py-0.5 rounded text-[11px] font-bold shrink-0">
+                      <span key={c} className="bg-blue-50 text-blue-800 border border-blue-200 font-mono px-1.5 py-0.5 rounded text-[13px] font-bold shrink-0">
                         §{c}
                       </span>
                     ))}
                     {/* Render every annex and fixture: truncating hides required test methods / reference connectors. */}
                     {topic.relatedISO20Annexes.map(a => (
-                      <span key={a} className="bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono px-1.5 py-0.5 rounded text-[11px] font-bold shrink-0">
+                      <span key={a} className="bg-indigo-50 text-indigo-800 border border-indigo-200 font-mono px-1.5 py-0.5 rounded text-[13px] font-bold shrink-0">
                         {a.replace('Annex ', 'Anx.')}
                       </span>
                     ))}
                     {topic.relatedRefConnectors.map(r => (
-                      <span key={r} className="bg-amber-50 text-amber-800 border border-amber-200 font-mono px-1.5 py-0.5 rounded text-[11px] font-bold shrink-0">
+                      <span key={r} className="bg-amber-50 text-amber-800 border border-amber-200 font-mono px-1.5 py-0.5 rounded text-[13px] font-bold shrink-0">
                         {r}
                       </span>
                     ))}
@@ -521,7 +521,7 @@ export const TopicClauseExplorer: React.FC = () => {
                                 <span className="truncate">{fig.nameZh || fig.name}</span>
                               </span>
                               {fig.isWorstCase && (
-                                <span className={`text-[10px] px-1.5 py-0.2 rounded font-bold shrink-0 ml-1 ${
+                                <span className={`text-[13px] px-1.5 py-0.2 rounded font-bold shrink-0 ml-1 ${
                                   isSelected ? 'bg-rose-400 text-slate-900' : 'bg-rose-100 text-rose-700'
                                 }`}>
                                   Worst-Case

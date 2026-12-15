@@ -212,7 +212,7 @@ export const TRANSLATIONS = {
       title: 'ISO 80369-7 & 20 Navigation System',
       subtitle: 'Medical Luer Connector Topic Explorer, Dual-Standard Clause Matrix, Test Protocol & Worst-Case Fixture Guide',
       standardInfo: 'ISO 80369-7:2021 | ISO 80369-20:2024',
-      footer: '© 2026 ISO 80369-7 & 20 Medical Small-Bore Connector Navigation System | Built in compliance with ISO 80369-7:2021 & ISO 80369-20:2024',
+      footer: '© 2026 ISO 80369-7 & 20 Medical Small-Bore Connector Navigation System | Based on ISO 80369-7:2021 & ISO 80369-20:2024',
     },
     nav: {
       hubExplorer: '📘 Standards Explorer',

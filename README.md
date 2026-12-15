@@ -22,7 +22,7 @@ ISO_80369-7_Navigation/
 │   ├── build_standalone.cjs    ← 靜態投影片離線打包工具（零 npm 依賴）
 │   └── generate_icons.cjs      ← PWA 圖示生成工具
 ├── .github/workflows/deploy.yml ← GitHub Pages 自動部署（Vite + PWA）
-├── package.json                ← v8.44.7
+├── package.json                ← v8.45.0
 ├── CHANGELOG.md                ← 完整版本歷程
 └── DEV_LOG.md                  ← 技術決策日誌
 ```
@@ -104,9 +104,13 @@ GitHub Pages 自動部署（每次推送 main 分支後觸發）：
 npm run test
 ```
 
-- **56/56 tests passing** ✅
+- **103/103 tests passing** ✅
 - `isoHelpers.test.ts` — Clause 6.1–6.6 數據校驗、i18n 字典完整性、Excel 匯出（zh/en）、預處理規格、SSOT 圖資完整性、MECE 13 主題覆蓋率、零丟失條文關聯
-- `isoConformance.test.ts` — 標準一致性防護：Annex C 六張參考接頭圖的性別／型式／適用條文逐字比對、夾具配對不得越出 ISO 80369-7 允許集合、鎖定型／滑動型預裝配雙序列、ISO 80369-20 各附錄報告項數、對照矩陣每列皆可開啟深度規格抽屜、6.1 / 6.2 條文與 Annex 對應、第 3 章不得列出未定義術語
+- `isoConformance.test.ts` — 標準一致性防護：Annex C 六張參考接頭圖的性別／型式／適用條文逐字比對、夾具配對不得越出 ISO 80369-7 允許集合、鎖定型／滑動型預裝配雙序列、ISO 80369-20 各附錄報告項數、對照矩陣每列皆可開啟深度規格抽屜、6.1 / 6.2 條文與 Annex 對應、第 3 章不得列出未定義術語；兩份標準條文 / 附錄涵蓋、自創數值掃描
+- `traceability.test.ts` — 每個「標準要求」數值與原文金值比對（TC-QS-GOLDEN）、追溯矩陣與資料同步（TC-TM-SYNC）
+- `quantitativeSources.test.ts` — 每個顯示數值皆有來源條次與類別、英文版數字不遺失
+- `appMeta.test.ts` — 版本號、免責聲明與 Excel 匯出標示
+- `readability.test.ts` — 所有文字 ≥ 13px
 
 ## 📖 使用指南
 
@@ -114,6 +118,15 @@ npm run test
 
 ➜ [docs/USER_GUIDE.md](docs/USER_GUIDE.md)
 
+## ✅ 工具確效 (ISO 13485 4.1.6)
+
+本工具定位為**參考工具**，判定以 ISO 原文為準。確效文件：
+
+1. [預期用途聲明](docs/validation/01-intended-use.md)
+2. [確效計畫](docs/validation/02-validation-plan.md)（風險評估、URS → 測試對應、變更管制）
+3. [追溯矩陣](docs/validation/03-traceability-matrix.md)（自動產生）
+4. [確效報告](docs/validation/04-validation-report.md)
+
 ---
 
-*Created by Wesley Chang, QC Dept. @Mouldex · v8.44.7 · 2026-12-15*
+*Created by Wesley Chang, QC Dept. @Mouldex · v8.45.0 · 2026-12-15*
