@@ -222,7 +222,7 @@ export const ANNEX_C_FIGURES: Record<string, AnnexCFigureInfo> = {
     svgHighlights: [
       { title: '耳翼樣態', value: 'Variant A 直角耳翼' },
       { title: '包絡直徑', value: 'Ø7.80 mm (最大外界)' },
-      { title: '用途', value: '3D CAD 防干涉評估 (Annex D)' }
+      { title: '用途', value: '包絡尺寸參考 (Annex B Fig.B.6)' }
     ],
     svgKey: 'ISO7-FIG-B6'
   },
@@ -442,7 +442,7 @@ export const ANNEX_C_FIGURES: Record<string, AnnexCFigureInfo> = {
     svgHighlights: [
       { title: '試驗條件', value: '15–30°C 空氣 48h (ISO標準)' },
       { title: '靜置時間', value: '≥ 48 小時' },
-      { title: '環境溫度', value: '15°C ~ 30°C (建議 23°C)' }
+      { title: '環境溫度', value: '15°C ~ 30°C (E.2.2)' }
     ],
     svgKey: 'ISO20-FIG-E1'
   },
@@ -497,7 +497,7 @@ export const ANNEX_C_FIGURES: Record<string, AnnexCFigureInfo> = {
     worstCaseReasonZh: '配合 Fig.C.3 縮窄耳翼極限考驗公套環抗過鎖滑牙強度。',
     svgHighlights: [
       { title: '過載扭矩', value: '0.15 ~ 0.17 N·m' },
-      { title: '伺服轉速', value: '3.0 ± 0.5 rpm' },
+      { title: '加載速率', value: '標準未規定（依實驗室 SOP）' },
       { title: '最壞夾具', value: 'Fig.C.3 (2.71mm 耳翼)' }
     ],
     svgKey: 'ISO20-FIG-H1'

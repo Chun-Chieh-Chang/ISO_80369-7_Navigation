@@ -261,7 +261,7 @@ export const exportMedicalGradeExcelReport = async (config: TestConfigState, lan
     const holdTimeStr = clause.id === '6.1'
       ? (isEn ? 'Pneumatic: 15–20 s / Hydraulic: 30–35 s (Choose one)' : '氣壓法 15–20 秒 / 水壓法 30–35 秒 (二選一)')
       : clause.id === '6.3'
-      ? (isEn ? '48 Hours (Air condition at 23°C)' : '48 小時 (23°C 空氣靜置)')
+      ? (isEn ? '≥ 48 h assembled at 15–30 °C (Annex E)' : '≥ 48 小時 15–30°C 組裝靜置 (Annex E)')
       : clause.holdTimeSec
       ? `${clause.holdTimeSec.min}–${clause.holdTimeSec.max} ${isEn ? 's' : '秒'}`
       : 'N/A';

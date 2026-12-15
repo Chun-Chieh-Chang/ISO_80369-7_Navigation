@@ -2,6 +2,31 @@
 
 All notable changes to the ISO 80369-7 & ISO 80369-20 Navigation App will be documented in this file.
 
+## [v8.44.6] - 2026-12-15
+
+### 修正：Annex B~H 卡片數值逐一對照原文、改寫 ISO 80369-7 Annex D，並補齊 ISO 80369-7 Annex F~J
+
+#### 症狀
+ISO 80369-20 Annex B~H 卡片含原文沒有的數值（3.0 rpm、0.1 rad/s、目標 0.16 N·m、建議 23 ± 2°C、≤ 10 N/s、0.001 N·m、扭矩驟降 > 30%）；ISO 80369-7 Annex D 卡片描述為「50 N 對撞推力、3D CAD 非互換性評估」；ISO 80369-7 Annex F~J 完全缺漏。
+
+#### 根因（逐條對照 `isodoc/ISO_80369-7_2021_en.pdf`、`isodoc/ISO_80369-20_2024_en.pdf`）
+1. **Annex B / D 判定**：2024 版以壓力變化絕對值與應用標準規定值比較 (B.4 g、D.4 g)；卡片卻寫成「對應 / 換算 ≤ 0.005 Pa·m³/s」。ISO 80369-7 6.1.2 / 6.2 的 0.005 Pa·m³/s 引用 2015 版，未給 2024 版所需之壓力變化門檻與測試容積。
+2. **自創數值**：Annex E 只規定 15~30 °C、RH 10~70% (E.2.2)，無 23 °C 建議；Annex F.4 b 為「約 10 N/s」非「≤ 10 N/s」；Annex G / H 未規定轉速或加載速率；6.6 無目標值；6.6 溫度誤植 20~30 °C；預處理英文誤植 (23 ± 2) °C / (50 ± 5)% RH。
+3. **Annex H 判定**：H.4 d 只判定螺紋 / 耳翼未完全越過及無歪斜；「扭矩曲線平穩」「無塑膠刮屑」「肉眼可見塑性裂痕」非原文。
+4. **ISO 80369-7 Annex D**：原文為 Table D.1 器材及其連接屬性評估（10 類器材，參考性）；CAD 非互接分析實屬 Annex G.2.1；「50 N」無原文依據。
+5. **涵蓋缺漏**：ISO 80369-7 Annex F（設計要求 Table F.1）、G（設計評估 Table G.1）、H（ISO 16142-1 基本原則）、I（EU MDR GSPR）、J（術語索引 31 項）無卡片、無對照列；Clause 4 未載 4.2 型式試驗；Clause 5 只列 Fig.B.1~B.6（原文 B.1~B.8）；`iso7-annex-b`、`iso20-clause-4` 無任何主題可開啟。
+
+#### 修正
+- 改寫 Annex B~H 卡片（中英文步驟與判定逐項標註 X.2 / X.4 條次及 ISO 80369-7 Clause 6 數值）；同步修正 6.3~6.6 卡片、主題圖說、DVP 畫面、Excel 匯出與英文模板中之自創數值。
+- 改寫 ISO 80369-7 Annex D 卡片為 Table D.1 內容；Clause 4 卡片改引 ISO 80369-1:2018 Annex B、4.1 NOTE 1~6、4.2 型式試驗與 Table G.1 已知誤接。
+- 新增 ISO 80369-7 Annex F / G / H / I / J 卡片（Table F.1 依原文頁面影像核對）與 5 個對照列；Annex B 掛至錐度尺寸主題，ISO 20 Clause 4 掛至 Clause 1~3 主題。
+
+#### 驗收
+- `tsc --noEmit`：0 errors ✅
+- `vitest run`：84/84 PASS ✅（新增 12 項；以舊資料執行時其中 13 項失敗，證明可攔截）
+- `vite build`：成功；唯一警告為既有 chunk size 提示 ✅
+- 瀏覽器實測：中英文 Annex D / F / H、ISO 7 Annex F~J 對照列正確，Console 0 錯誤 ✅
+
 ## [v8.44.5] - 2026-12-15
 
 ### 修正：ISO 80369-20:2024 Annex A~M 全面對齊原文，補齊 Annex L / M

@@ -36,6 +36,11 @@ export const getClauseSvgKey = (clauseId: string): string => {
       return 'ISO20-FIG-K1';
     // Informative annexes with no apparatus: no figure, so the matrix hides its preview.
     case 'Annex A/D/E':
+    case 'Annex F':
+    case 'Annex G':
+    case 'Annex H':
+    case 'Annex I':
+    case 'Annex J':
     case 'ISO20 Annex J':
     case 'ISO20 Annex L':
     case 'ISO20 Annex M':

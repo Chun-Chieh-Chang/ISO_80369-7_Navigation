@@ -446,8 +446,9 @@ describe('ISO 80369-20:2024 annex coverage A - M', () => {
     });
   });
 
-  it('every annex A - M opens from at least one topic in the drawer', () => {
+  it('every clause 1 - 4 and annex A - M opens from at least one topic in the drawer', () => {
     const reachable = new Set(ISO_TOPICS.flatMap(t => resolveTopicClauses(t).map(c => c.id)));
+    ['1', '2', '3', '4'].forEach(n => expect(reachable, `Clause ${n}`).toContain(`iso20-clause-${n}`));
     LETTERS.forEach(letter => expect(reachable, `Annex ${letter}`).toContain(`iso20-annex-${letter.toLowerCase()}`));
   });
 
@@ -506,7 +507,15 @@ describe('No source text misstates ISO 80369-20 annexes', () => {
     [/\(Annex J\)/, 'Annex J is the statistical annex, not the assembly step'],
     [/Fig(ure)?\.? ?J\.1/, 'ISO 80369-20 Annex J has no figure'],
     [/Annex I(?![\s/]*K)(?:(?!Annex)[^\n]){0,40}(2024 ?(版)?新增|new in 2024|added in the 2024)|2024 ?(版)?新增 ?Annex I|2024 adds Annex I/, 'Annex I is not new in 2024'],
-    [/測試要求矩陣|Summary of Testing Requirements|性能測試要求總覽/, 'ISO 80369-7 Annex E is the usability requirements summary']
+    [/測試要求矩陣|Summary of Testing Requirements|性能測試要求總覽/, 'ISO 80369-7 Annex E is the usability requirements summary'],
+    // Procedure numbers that appear in neither ISO 80369-7:2021 nor ISO 80369-20:2024.
+    [/rad\/s|\d\s*rpm|3\.0 ?± ?0\.5/, 'the standards set no rotation speed or loading rate for G / H'],
+    [/(建議|recommended|Recommended)\s*23|23 ?(±|\+\/-) ?2 ?(°C|deg)|23°C 空氣|at 23°C/, 'Annex E allows 15-30 °C; it recommends no 23 °C'],
+    [/目標 0\.16|[Tt]arget 0\.16/, 'ISO 80369-7 6.6 sets 0.15-0.17 N·m with no target value'],
+    [/(≤|<=|not exceeding) ?10 N\/s/, 'Annex F.4 b) loads at approximately 10 N/s, not "at most"'],
+    [/0\.001 N·m/, 'no torque resolution is specified'],
+    [/\b50 N\b/, 'neither standard text available here specifies a 50 N mating force'],
+    [/驟降 ?> ?30%|刮屑沾黏/, 'Annex H.4 d) judges overriding and cocking only']
   ];
 
   it('scans every non-test source file', () => {
@@ -515,5 +524,144 @@ describe('No source text misstates ISO 80369-20 annexes', () => {
       const text = readFileSync(file, 'utf-8');
       BANNED.forEach(([re, why]) => expect(re.test(text), `${file}: ${why}`).toBe(false));
     });
+  });
+});
+
+describe('ISO 80369-20:2024 Annex B - H cards carry the values of ISO 80369-7:2021 Clause 6', () => {
+  const card = (k: string) => STANDARD_CLAUSE_DETAILS[`iso20-annex-${k}`];
+  // Annex letter -> [quantitative field, expected value] from ISO 80369-7:2021 6.1 - 6.6.
+  const VALUES: Array<[string, string, string]> = [
+    ['b', 'testPressureKpa', '300 - 330 kPa'], ['b', 'holdTimeSec', '15 - 20'],
+    ['c', 'testPressureKpa', '300 - 330 kPa'], ['c', 'holdTimeSec', '30 - 35'],
+    ['d', 'testPressureKpa', '80.0 - 88.0 kPa'], ['d', 'holdTimeSec', '15 - 20'],
+    ['e', 'holdTimeHours', '≥ 48'],
+    ['f', 'testForceN', '32 N - 35 N (Lock) / 23 N - 25 N (Slip)'], ['f', 'holdTimeSec', '10 - 15'],
+    ['g', 'testTorqueNm', '0.018 - 0.020 N·m'], ['g', 'holdTimeSec', '10 - 15'],
+    ['h', 'testTorqueNm', '0.15 - 0.17 N·m'], ['h', 'holdTimeSec', '5 - 10']
+  ];
+
+  it('quantitative conditions match ISO 80369-7:2021 Clause 6', () => {
+    VALUES.forEach(([k, field, value]) => expect(card(k).quantitativeConditions[field], `Annex ${k} ${field}`).toContain(value));
+  });
+
+  it('every card cites its own X.4 procedure, preconditioning X.2.1 and has English steps and criteria', () => {
+    ['b', 'c', 'd', 'e', 'f', 'g', 'h'].forEach(k => {
+      const L = k.toUpperCase();
+      const d = card(k);
+      const zh = d.testProcedureStepsZh.join('\n');
+      expect(zh, L).toContain(`${L}.4`);
+      expect(zh, L).toContain(`${L}.2.1`);
+      expect(zh, L).toContain('(20 ± 5)°C');
+      expect(d.testProcedureStepsEn?.length, L).toBe(d.testProcedureStepsZh.length);
+      expect(d.acceptanceCriteriaEn?.length, L).toBe(d.acceptanceCriteriaZh.length);
+    });
+  });
+
+  it('Annexes B and D judge by pressure change and do not equate it with the 0.005 Pa·m³/s leakage rate', () => {
+    ['b', 'd'].forEach(k => {
+      const zh = card(k).acceptanceCriteriaZh.join('\n');
+      expect(zh).toContain('壓力變化絕對值');
+      expect(zh).not.toMatch(/對應 ≤ 0\.005|換算之洩漏率/);
+    });
+  });
+
+  it('Annex F loads at approximately 10 N/s and Annex H judges overriding and cocking (H.4 d)', () => {
+    expect(card('f').testProcedureStepsZh.join('\n')).toContain('約 10 N/s');
+    const h = card('h').acceptanceCriteriaZh.join('\n');
+    expect(h).toContain('H.4 d');
+    expect(h).toContain('歪斜');
+    expect(card('h').quantitativeConditions.testTorqueNm).toBe('0.15 - 0.17 N·m');
+  });
+});
+
+describe('ISO 80369-7:2021 Annex D is the Table D.1 assessment, not a test method', () => {
+  const d = STANDARD_CLAUSE_DETAILS['iso7-annex-d'];
+
+  it('carries the original title and no test force', () => {
+    expect(d.titleEn).toContain('Assessment of Medical Devices and Their Attributes with Connections');
+    expect(d.type).toBe('general_principle');
+    expect(d.quantitativeConditions).toEqual({});
+  });
+
+  it('lists the 10 Table D.1 connections and the 0 to 1 200 ml/min flowrate range', () => {
+    const en = getClauseTestProcedureSteps(d, true).join('\n');
+    ['syringe', 'needle', 'IV tubing set', 'IV tubing set port', 'retention mechanism', 'IV catheter',
+      'IV catheter port', 'stopcock', 'adaptor', 'medication compounding adaptor'].forEach(c => expect(en).toContain(c));
+    expect(en).toContain('0 to 1 200 ml/min');
+  });
+});
+
+describe('ISO 80369-7:2021 coverage: Clauses 1 - 6 and Annexes A - J', () => {
+  // Annex titles as printed in the table of contents of ISO 80369-7:2021.
+  const ANNEX_TITLES: Record<string, string> = {
+    A: 'Rationale and guidance',
+    B: 'Luer connectors',
+    C: 'Reference connectors',
+    D: 'Assessment of medical devices and their attributes with connections within this application',
+    E: 'Summary of the usability requirements for Luer connectors',
+    F: 'Summary of Luer connector design requirements for intravascular or hypodermic applications',
+    G: 'Summary of assessment of the design of the Luer connector for intravascular or hypodermic applications',
+    H: 'Reference to the essential principles',
+    I: 'Reference to the general safety and performance requirements',
+    J: 'Alphabetized index of defined terms'
+  };
+  const LETTERS = Object.keys(ANNEX_TITLES);
+  const CLAUSE_KEYS = ['clause-1', 'clause-2', 'clause-3', 'clause-4', 'clause-5', '6.1', '6.2', '6.3', '6.4', '6.5', '6.6'];
+  const reachable = () => new Set(ISO_TOPICS.flatMap(t => resolveTopicClauses(t).map(c => c.id)));
+
+  it('every clause 1 - 6.6 and annex A - J has a record that opens from a topic', () => {
+    expect(LETTERS).toHaveLength(10);
+    const ids = reachable();
+    CLAUSE_KEYS.forEach(k => {
+      expect(STANDARD_CLAUSE_DETAILS[`iso7-${k}`], k).toBeDefined();
+      expect(ids, k).toContain(`iso7-${k}`);
+    });
+    LETTERS.forEach(letter => {
+      const d = STANDARD_CLAUSE_DETAILS[`iso7-annex-${letter.toLowerCase()}`];
+      expect(d, `Annex ${letter} missing`).toBeDefined();
+      expect(d.standard).toBe('ISO 80369-7:2021');
+      expect(getClauseTitle(d, true).toLowerCase(), `Annex ${letter}`).toContain(ANNEX_TITLES[letter].toLowerCase());
+      expect(ids, `Annex ${letter}`).toContain(d.id);
+    });
+  });
+
+  it('comparison-matrix rows for annexes F - J open their own annex tab', () => {
+    ['F', 'G', 'H', 'I', 'J'].forEach(letter => {
+      const rowId = `Annex ${letter}`;
+      const topic = findTopicForClause(rowId);
+      expect(topic, rowId).toBeDefined();
+      expect(resolveMatrixRowTarget(rowId), rowId).toBe(`iso7-annex-${letter.toLowerCase()}`);
+      expect(resolveTopicClauses(topic!).map(c => c.id), rowId).toContain(`iso7-annex-${letter.toLowerCase()}`);
+    });
+  });
+
+  it('English text of annexes D - J and Clause 4 carries no untranslated Chinese', () => {
+    ['annex-d', 'annex-e', 'annex-f', 'annex-g', 'annex-h', 'annex-i', 'annex-j', 'clause-4'].forEach(k => {
+      const d = STANDARD_CLAUSE_DETAILS[`iso7-${k}`];
+      const en = [getClauseTitle(d, true), getClauseObjective(d, true), ...getClauseTestProcedureSteps(d, true), ...getClauseAcceptanceCriteria(d, true)].join('\n');
+      expect(en, k).not.toMatch(/[\u4e00-\u9fff]/);
+    });
+  });
+
+  it('Clause 4 cites type tests (4.2) and the Table G.1 misconnection; Clause 5 covers Figures B.1 - B.8', () => {
+    const c4 = getClauseTestProcedureSteps(STANDARD_CLAUSE_DETAILS['iso7-clause-4'], true).join('\n');
+    expect(c4).toContain('4.2: conformance with this document is determined by type tests');
+    expect(getClauseAcceptanceCriteria(STANDARD_CLAUSE_DETAILS['iso7-clause-4'], true).join('\n')).toContain('Table G.1');
+    expect(STANDARD_CLAUSE_DETAILS['iso7-clause-5'].acceptanceCriteriaZh.join('\n')).toContain('B.1~B.8');
+  });
+
+  it('Annex F carries the Table F.1 values and Annex J the 31 terms', () => {
+    const f = getClauseTestProcedureSteps(STANDARD_CLAUSE_DETAILS['iso7-annex-f'], true).join('\n');
+    ['300 kPa', '80 kPa', '0 to 1 200 ml/min', '0 to 2.9 mm', '−40 °C to 60 °C', '23 N (Luer slip)', '32 N (Luer lock)', '> 3 433 MPa', '700 MPa < modulus < 3 433 MPa', 'N1 male misconnection possible; see G.2.2']
+      .forEach(v => expect(f).toContain(v));
+    const j = getClauseTestProcedureSteps(STANDARD_CLAUSE_DETAILS['iso7-annex-j'], true).join('\n');
+    expect((j.match(/\b\d\.\d{1,2}\b/g) ?? []).length).toBe(31);
+  });
+});
+
+describe('Every clause record is reachable', () => {
+  it('no STANDARD_CLAUSE_DETAILS entry is orphaned from the topic drawer', () => {
+    const ids = new Set(ISO_TOPICS.flatMap(t => resolveTopicClauses(t).map(c => c.id)));
+    expect(Object.keys(STANDARD_CLAUSE_DETAILS).filter(k => !ids.has(k))).toEqual([]);
   });
 });

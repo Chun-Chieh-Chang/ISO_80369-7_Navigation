@@ -204,7 +204,7 @@ export const ISO_TOPICS: ISOTopic[] = [
         svgKey: 'ISO20-FIG-H1',
         keyCallouts: [
           { id: 'torque', labelZh: '過載破壞扭矩', labelEn: 'Overriding Destructive Torque', valueZh: '0.15 ~ 0.17 N·m', valueEn: '0.15 ~ 0.17 N·m' },
-          { id: 'rpm', labelZh: '伺服馬達轉速', labelEn: 'Servo Motor Speed', valueZh: '3.0 rpm ± 0.5 rpm', valueEn: '3.0 rpm ± 0.5 rpm' },
+          { id: 'rpm', labelZh: '加載速率', labelEn: 'Loading Rate', valueZh: '標準未規定（依實驗室 SOP）', valueEn: 'Not specified by the standard (lab SOP)' },
           { id: 'fixture', labelZh: '最壞情況夾具', labelEn: 'Worst-case Fixture', valueZh: 'Fig.C.3 (公受測) / Fig.C.6 (母受測)', valueEn: 'Fig.C.3 (for Male) / Fig.C.6 (for Female)' },
           { id: 'mechanic', labelZh: '應力失效模式', labelEn: 'Stress Failure Mode', valueZh: '環向張應力 σθ > 材料屈服極限', valueEn: 'Hoop tensile stress σθ > material yield limit' }
         ]
@@ -257,15 +257,15 @@ export const ISO_TOPICS: ISOTopic[] = [
         standard: 'ISO 80369-20:2024 Annex F',
         figureType: 'apparatus',
         figureTypeZh: '測試裝置示意圖',
-        descriptionZh: '展現 ISO 80369-20 Annex F 軸向拉力分離測試。定速 ≤ 10 N/s 垂直施力至 32~35 N (Lock) 或 23~25 N (Slip)，持壓 10~15 秒，驗證受測接頭螺紋或錐面抗強拉拔能力，防止輸液管路拉扯斷開。',
-        descriptionEn: 'Demonstrates the ISO 80369-20 Annex F axial separation pull-off test. Force is applied at a constant rate of <= 10 N/s vertically up to 32–35 N (Lock) or 23–25 N (Slip) and held for 10–15 s to verify the DUT connector\'s thread or taper resistance to strong pull-out forces, preventing IV line disconnection.',
-        selectionReasonZh: '🛠️ [物理測試架設藍圖] 入選原因：本圖為 ISO 80369-20 Annex F 萬能拉力機軸向分離測試架構。6.4 軸向負載分離測試需定速 ≤ 10 N/s 施加 32~35 N (Lock) 或 23~25 N (Slip) 拉力持壓 10~15s，本圖提供抗拉脫測試裝置指引。',
-        selectionReasonEn: '🛠️ [Physical Test Apparatus Blueprint] Rationale: This is the ISO 80369-20 Annex F universal testing machine axial separation apparatus. Clause 6.4 axial load separation testing requires applying 32–35 N (Lock) or 23–25 N (Slip) at <= 10 N/s and holding for 10–15 s; this diagram provides pull-out test setup guidance.',
+        descriptionZh: '展現 ISO 80369-20 Annex F 軸向拉力分離測試。以約 10 N/s 速率施力至 32~35 N (Lock) 或 23~25 N (Slip)，持壓 10~15 秒，驗證受測接頭螺紋或錐面抗強拉拔能力，防止輸液管路拉扯斷開。',
+        descriptionEn: 'Demonstrates the ISO 80369-20 Annex F axial separation pull-off test. Force is applied at approximately 10 N/s (F.4 b) up to 32–35 N (Lock) or 23–25 N (Slip) and held for 10–15 s to verify the DUT connector\'s thread or taper resistance to strong pull-out forces, preventing IV line disconnection.',
+        selectionReasonZh: '🛠️ [物理測試架設藍圖] 入選原因：本圖為 ISO 80369-20 Annex F 萬能拉力機軸向分離測試架構。6.4 軸向負載分離測試需以約 10 N/s 速率施加 32~35 N (Lock) 或 23~25 N (Slip) 拉力持壓 10~15s，本圖提供抗拉脫測試裝置指引。',
+        selectionReasonEn: '🛠️ [Physical Test Apparatus Blueprint] Rationale: This is the ISO 80369-20 Annex F universal testing machine axial separation apparatus. Clause 6.4 axial load separation testing requires applying 32–35 N (Lock) or 23–25 N (Slip) at approximately 10 N/s and holding for 10–15 s; this diagram provides pull-out test setup guidance.',
         svgKey: 'ISO20-FIG-F1',
         keyCallouts: [
           { id: 'f_lock', labelZh: '鎖定型軸向拉力', labelEn: 'Lock Axial Pull Force', valueZh: '32 ~ 35 N (10~15秒)', valueEn: '32–35 N (10–15 s)' },
           { id: 'f_slip', labelZh: '滑動型軸向拉力', labelEn: 'Slip Axial Pull Force', valueZh: '23 ~ 25 N (10~15秒)', valueEn: '23–25 N (10–15 s)' },
-          { id: 'rate', labelZh: '拉力加載速率', labelEn: 'Force Loading Rate', valueZh: '≤ 10 N/s', valueEn: '≤ 10 N/s' }
+          { id: 'rate', labelZh: '拉力加載速率', labelEn: 'Force Loading Rate', valueZh: '約 10 N/s (F.4 b)', valueEn: 'approx. 10 N/s (F.4 b)' }
         ]
       }
     ]
@@ -289,7 +289,7 @@ export const ISO_TOPICS: ISOTopic[] = [
     relatedISO20Annexes: ['Annex G'],
     relatedRefConnectors: ['C.1', 'C.4'],
     engineeringRiskZh: '塑膠材料表面太滑（過度添加潤滑劑或脫模劑），造成靜摩擦係數過低而容易旋鬆。',
-    auditFocusZh: '反向扭矩計微量程精度（0.001 N·m 分辨率），裝配後靜置時間控制。',
+    auditFocusZh: '反向扭矩計須能量測 0.018~0.020 N·m 範圍（G.3.5；標準未規定解析度）；施加扭矩時不得有其他方向輔助力（G.4 c）。',
     tags: ['0.02Nm', '旋鬆', '自鎖', '6.5', 'Annex G'],
     figures: [
       {
@@ -319,10 +319,10 @@ export const ISO_TOPICS: ISOTopic[] = [
     categoryZh: '耐久性與環境',
     iconName: 'ShieldAlert',
     shortSummaryZh: '裝配於參考接頭於 15–30°C 空氣中靜置 48 小時 (Annex E)，以 6.1.1 正壓流體洩漏驗證無龜裂洩漏。',
-    detailedDescriptionZh: 'ISO 80369-7 6.3 與 ISO 80369-20 Annex E 規範：將接頭裝配於金屬參考接頭上，於 15–30°C (建議 23 ± 2°C) 空氣中組裝靜置 48 小時後，依 6.1.1 正壓流體洩漏測試評估密封性（排除 6.2 負壓測試）。',
+    detailedDescriptionZh: 'ISO 80369-7 6.3 與 ISO 80369-20 Annex E 規範：將接頭裝配於金屬參考接頭上，於 15–30°C 環境中組裝靜置至少 48 小時後，依 6.1.1 正壓流體洩漏測試評估密封性（排除 6.2 負壓測試）。',
     keyParameters: [
       { label: '測試靜置時間 Duration', value: '48', unit: '小時' },
-      { label: '試驗環境 Ambient Environment', value: '15–30°C 空氣靜置 48h (建議 23°C)' },
+      { label: '試驗環境 Ambient Environment', value: '15–30°C、RH 10–70% 組裝靜置 ≥ 48h (E.2.2、E.4 b)' },
       { label: '環境溫度 Temperature', value: '15 - 30', unit: '°C' }
     ],
     relatedISO7Clauses: ['6.3'],
@@ -347,7 +347,7 @@ export const ISO_TOPICS: ISOTopic[] = [
         keyCallouts: [
           { id: 'media', labelZh: '試驗條件', labelEn: 'Test Conditions', valueZh: '15–30°C 空氣環境 48h (ISO標準)', valueEn: '15–30°C ambient air, 48 h (ISO standard)' },
           { id: 'time', labelZh: '裝配靜置時間', labelEn: 'Conditioning Duration', valueZh: '≥ 48 小時', valueEn: '≥ 48 hours' },
-          { id: 'temp', labelZh: '環境溫度', labelEn: 'Ambient Temperature', valueZh: '15°C ~ 30°C (建議 23°C)', valueEn: '15°C ~ 30°C (Recommended 23°C)' }
+          { id: 'temp', labelZh: '環境溫度', labelEn: 'Ambient Temperature', valueZh: '15°C ~ 30°C (E.2.2)', valueEn: '15°C ~ 30°C (E.2.2)' }
         ]
       }
     ]
@@ -367,7 +367,7 @@ export const ISO_TOPICS: ISOTopic[] = [
       { label: '最小配合長度 Min Length', value: '7.5', unit: 'mm' },
       { label: '標準耳翼寬度 Tab Width', value: '3.50 (C.1 標稱)', unit: 'mm' }
     ],
-    relatedISO7Clauses: ['Clause 5'],
+    relatedISO7Clauses: ['Clause 5', 'Annex B'],
     // Clause 5 is verified against Annex B dimensions; ISO 80369-20 has no measurement annex
     // (its Annex A is "Rationale and guidance"), and no Annex C reference connector applies.
     relatedISO20Annexes: [],
@@ -586,10 +586,10 @@ export const ISO_TOPICS: ISOTopic[] = [
       { label: '適用標準 Target Standard', value: 'ISO 80369-7 Clause 1~3 / ISO 80369-20 Clause 1~3' },
       { label: '引用規範 References', value: 'ISO 80369-1, ISO 80369-20' },
       { label: '核心術語 Core Terms', value: 'Luer connector, Luer lock, Luer slip, normal use, rated, rigid / semi-rigid material' },
-      { label: '術語索引 Term Index', labelEn: 'Index of Defined Terms', value: 'ISO 80369-20:2024 Annex M (13 terms)' }
+      { label: '術語索引 Term Index', labelEn: 'Index of Defined Terms', value: 'ISO 80369-7:2021 Annex J (31 terms) / ISO 80369-20:2024 Annex M (13 terms)' }
     ],
-    relatedISO7Clauses: ['Clause 1', 'Clause 2', 'Clause 3'],
-    relatedISO20Annexes: ['Clause 1', 'Clause 2', 'Clause 3', 'Annex M'],
+    relatedISO7Clauses: ['Clause 1', 'Clause 2', 'Clause 3', 'Annex J'],
+    relatedISO20Annexes: ['Clause 1', 'Clause 2', 'Clause 3', 'Clause 4', 'Annex M'],
     relatedRefConnectors: [],
     engineeringRiskZh: '產品範疇誤劃分（如將腸胃道餵食接頭誤申報為 ISO 80369-7 血管魯爾），致使法規審查全盤退件。',
     auditFocusZh: '確認醫療器材標籤（Labeling）與使用說明書（IFU）聲稱之預期用途（Intended Use）符合 Clause 1 範疇。',
@@ -627,20 +627,22 @@ export const ISO_TOPICS: ISOTopic[] = [
     categoryZh: '通用法規與安全',
     iconName: 'FileText',
     shortSummaryZh: '彙整 ISO 80369-7 Annex A 原理技術背景、Annex D 醫療器材及其連接屬性評估、Annex E 可用性要求摘要，以及 ISO 80369-20 Annex A 原理說明、Annex L IMDRF 基本原則對照，與 ISO 80369-7:2021 未引用之 Annex I / K（Annex K 為 2024 版新增）。',
-    detailedDescriptionZh: '本單元彙整兩份 ISO 規範之附錄說明性章節：ISO 80369-7 Annex A 提供各項性能測試參數（如 300~330 kPa 水壓、32~35 N (Slip 23~25 N) 軸向拉力、0.15~0.17 N·m 扭矩）之科學原理與臨床設計背景；Annex D 說明醫療器材及其連接屬性之評估；Annex E 為魯爾接頭可用性要求摘要（使用者輪廓、使用情境、使用環境）。ISO 80369-20 Annex A 為各試驗方法之原理與指引 (Rationale and guidance)；Annex L 以 Table L.1 將 IMDRF 基本原則 5.3.3 / 5.5.1 / 5.5.5 對應至 Clause 4 與 Annex B~K（皆僅部分涵蓋）。Annex I（旋鬆拆卸）與 Annex K（抽吸過程空氣洩漏，2024 版新增）未被 ISO 80369-7:2021 Clause 6 引用，ISO 80369-7 亦未規定其試驗參數與判定值，故不可作為 ISO 80369-7 符合性證據。',
+    detailedDescriptionZh: '本單元彙整兩份 ISO 規範之附錄說明性章節：ISO 80369-7 Annex A 提供各項性能測試參數（如 300~330 kPa 水壓、32~35 N (Slip 23~25 N) 軸向拉力、0.15~0.17 N·m 扭矩）之科學原理與臨床設計背景；Annex D 說明醫療器材及其連接屬性之評估；Annex E 為魯爾接頭可用性要求摘要（使用者輪廓、使用情境、使用環境）；Annex F 以 Table F.1 摘要 33 項設計要求；Annex G 摘要設計評估（CAD 非互接分析與 Table G.1 可能誤接）；Annex H 對照 ISO 16142-1 基本原則；Annex I 對照 EU MDR GSPR。ISO 80369-20 Annex A 為各試驗方法之原理與指引 (Rationale and guidance)；Annex L 以 Table L.1 將 IMDRF 基本原則 5.3.3 / 5.5.1 / 5.5.5 對應至 Clause 4 與 Annex B~K（皆僅部分涵蓋）。Annex I（旋鬆拆卸）與 Annex K（抽吸過程空氣洩漏，2024 版新增）未被 ISO 80369-7:2021 Clause 6 引用，ISO 80369-7 亦未規定其試驗參數與判定值，故不可作為 ISO 80369-7 符合性證據。',
     keyParameters: [
       { label: '原理附錄 Rationale Annex', value: 'ISO 80369-7 Annex A / ISO 80369-20 Annex A' },
       { label: '評估附錄 Assessment Annex', value: 'ISO 80369-7 Annex D' },
       { label: '可用性要求摘要 Usability Summary', labelEn: 'Usability Requirements Summary', value: 'ISO 80369-7 Annex E' },
+      { label: '設計要求與評估 Design Summary', labelEn: 'Design Requirements & Assessment', value: 'ISO 80369-7 Annex F (Table F.1) / Annex G (Table G.1)' },
+      { label: '法規對照 Regulatory Mapping', labelEn: 'Regulatory Mapping', value: 'ISO 80369-7 Annex H (ISO 16142-1) / Annex I (EU MDR GSPR)' },
       { label: 'IMDRF 基本原則對照 IMDRF Principles', labelEn: 'IMDRF Essential Principles', value: 'ISO 80369-20 Annex L (Table L.1)' },
       { label: '非 ISO 80369-7 要求 Not cited', labelEn: 'Not cited by ISO 80369-7', value: 'ISO 80369-20 Annex I / Annex K' }
     ],
-    relatedISO7Clauses: ['Annex A', 'Annex D', 'Annex E'],
+    relatedISO7Clauses: ['Annex A', 'Annex D', 'Annex E', 'Annex F', 'Annex G', 'Annex H', 'Annex I'],
     relatedISO20Annexes: ['Annex A', 'Annex I', 'Annex K', 'Annex L'],
     relatedRefConnectors: ['C.1', 'C.3', 'C.4', 'C.6'],
     engineeringRiskZh: '進行醫療器材風險管理時未引用 Annex A 原理說明，無法向認證機構（NB）證明測試參數之充足合理性。',
     auditFocusZh: '確認可用性工程檔案引用 ISO 80369-7 Annex E 之使用者輪廓與使用情境；基本原則對照表引用 ISO 80369-20 Annex L 時，須註明其僅部分涵蓋。',
-    tags: ['Annex A', 'Annex D', 'Annex E', 'Annex I', 'Annex K', 'Annex L', '原理說明', '可用性', 'IMDRF']
+    tags: ['Annex A', 'Annex D', 'Annex E', 'Annex F', 'Annex G', 'Annex H', 'Annex I', 'Annex K', 'Annex L', '原理說明', '可用性', 'IMDRF', 'GSPR']
   }
 ];
 
@@ -765,7 +767,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     standard: 'ISO 80369-7:2021',
     clauseNumber: 'Annex B',
     titleEn: 'Dimensional Drawings for Luer Connectors',
-    titleZh: '附錄 B 魯爾連接器幾何尺寸圖面規範 (Fig.B.1 ~ B.6)',
+    titleZh: '附錄 B 魯爾連接器幾何尺寸圖面規範 (Fig.B.1 ~ B.8)',
     type: 'requirement',
     typeZh: '法規要求條文',
     objectiveZh: '提供 Fig.B.1 至 B.6 公母魯爾鎖定與滑動接頭之完整 CAD 尺寸與公差矩陣。',
@@ -775,7 +777,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     },
     fixtureRequiredZh: '三次元 CMM 與光學投影儀',
     testProcedureStepsZh: [
-      '按 Fig.B.1~B.6 標註量測錐度、螺紋 Pitch、耳翼寬度與投影量。'
+      '按 Fig./Table B.1~B.8 標註量測錐度、螺紋 Pitch、耳翼寬度與投影量（B.6~B.8 為母鎖定型耳翼垂直軸線之變體 A、B、C）。'
     ],
     acceptanceCriteriaZh: [
       '尺寸數據 100% 落在 Annex B 公差範圍內。'
@@ -790,27 +792,39 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
     standard: 'ISO 80369-7:2021',
     clauseNumber: 'Annex D',
-    titleEn: 'Assessment of Non-interchangeability',
-    titleZh: '附錄 D 跨領域非互換性評估實施細則',
-    type: 'requirement',
-    typeZh: '法規要求條文',
-    objectiveZh: '規範使用 3D CAD 包絡面軟體模擬與物理強制對接驗證不相容性。',
-    appliesToZh: '新型與衍生型小口徑連接器',
-    quantitativeConditions: {
-      testForceN: '50 N (對撞推力)'
-    },
-    fixtureRequiredZh: 'CAD 碰撞分析軟體與物理卡入試驗機',
+    titleEn: 'Assessment of Medical Devices and Their Attributes with Connections within This Application (informative)',
+    titleZh: '附錄 D 本應用領域醫療器材及其連接屬性評估 (參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: 'Table D.1 列出血管內或皮下應用之醫療器材與配件實例，並由工作小組評估各連接之重要屬性：流量範圍、流體種類、連接型式、危害（治療中斷、病患出血、採樣中斷、感染控制）與功能需求（鎖定、滑動、流量控制）。本附錄不含試驗程序或判定值。',
+    appliesToZh: '產品分類、風險管理與設計輸入（ISO 80369-7 Clause 4.1 NOTE 1）',
+    quantitativeConditions: {},
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
     testProcedureStepsZh: [
-      '執行 CAD 3D 空間干涉分析。',
-      '使用 50 N 推力執行對接試驗，驗證無流體通路建立。'
+      'Table D.1 共 10 類連接：1 注射器、2 針頭、3 IV 輸液套、4 IV 輸液套接口、5 固定侵入式器材之保留機構（如氣球）、6 IV 導管、7 IV 導管接口、8 三通閥、9 轉接頭、10 藥物調配轉接頭。',
+      '10 類之流量範圍皆為 0~1 200 ml/min；流體種類皆含空氣與液體；皆需連接與拆離；皆評為會造成治療中斷，且皆需鎖定、滑動與流量控制功能。',
+      '病患失血性出血評為「否」：注射器、保留機構、藥物調配轉接頭；其餘為「是」。',
+      '採樣中斷評為「否」：IV 輸液套接口、保留機構、三通閥、藥物調配轉接頭；感染控制評為「否」：僅保留機構。'
     ],
     acceptanceCriteriaZh: [
-      '無法與 ISO 80369 其他子集接頭建立密合通路。'
+      '不適用（本附錄不設判定值；非互接特性依 ISO 80369-1:2018 Annex B，見 Clause 4.1）。'
     ],
     commonNonConformancesZh: [
-      '未考量軟質材料彈性變形之物理干涉。'
+      '誤將 Annex D 當作非互換性試驗方法引用；非互接特性試驗依 ISO 80369-1:2018 Annex B，參考接頭依 Annex C (Fig.C.1、C.2、C.4、C.5)。'
     ],
-    regulatoryTipZh: '防錯對接報告為 FDA / TFDA 審查必查重點。'
+    regulatoryTipZh: '風險管理檔案可引用 Table D.1 之屬性評估作為危害識別輸入；非互換性符合性證據應引用 Clause 4.1 與 ISO 80369-1:2018 Annex B。',
+    testProcedureStepsEn: [
+      'Table D.1 covers 10 connection types: 1 syringe, 2 needle, 3 IV tubing set, 4 IV tubing set port, 5 retention mechanism (e.g. balloon) holding invasive devices in place, 6 IV catheter, 7 IV catheter port, 8 stopcock, 9 adaptor, 10 medication compounding adaptor.',
+      'All 10 have a flowrate range of 0 to 1 200 ml/min, convey air and liquid, need connection and disconnection, are assessed for therapy disruption, and need locking, slip and flowrate control.',
+      'Patient haemorrhage from fluid loss is "no" for the syringe, retention mechanism and medication compounding adaptor; "yes" for the others.',
+      'Disrupted sample collection is "no" for the IV tubing set port, retention mechanism, stopcock and medication compounding adaptor; infection control is "no" only for the retention mechanism.'
+    ],
+    acceptanceCriteriaEn: [
+      'Not applicable: this annex sets no acceptance values; non-interconnectable characteristics are tested per ISO 80369-1:2018 Annex B (Clause 4.1).'
+    ],
+    commonNonConformancesEn: [
+      'Citing Annex D as a non-interchangeability test method; the test is ISO 80369-1:2018 Annex B with the Annex C reference connectors (Figures C.1, C.2, C.4, C.5).'
+    ]
   },
   'iso7-annex-e': {
     id: 'iso7-annex-e',
@@ -835,6 +849,197 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '誤將 Annex E 當作性能測試矩陣；性能測試項目應依 ISO 80369-7 Clause 6 規劃。'
     ],
     regulatoryTipZh: '撰寫可用性工程檔案時可引用 Annex E 之使用者輪廓與使用情境；DVP 測試項目則依 Clause 6。'
+  },
+  'iso7-annex-f': {
+    id: 'iso7-annex-f',
+    preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
+    standard: 'ISO 80369-7:2021',
+    clauseNumber: 'Annex F',
+    titleEn: 'Summary of Luer Connector Design Requirements for Intravascular or Hypodermic Applications (informative)',
+    titleZh: '附錄 F 血管內或皮下應用魯爾接頭設計要求摘要 (參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: 'Table F.1 以 33 項準則摘要魯爾接頭之設計要求（Clause 4.1 NOTE 3），涵蓋流體、壓力、流量、內徑、溫度、結構、材料、標示、再使用及與 ISO 80369 其他部分之不相容方式。本附錄不含試驗程序；判定值仍依 Clause 5、6。',
+    appliesToZh: '設計輸入、產品規格書與風險管理',
+    quantitativeConditions: {},
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
+    testProcedureStepsZh: [
+      '項目 1~8：流體種類為液體與氣體兩者；最大操作壓力 300 kPa，需負壓（80 kPa）；需洩漏測試；額定流量 0~1 200 ml/min；貫通孔內徑 0~2.9 mm；額定溫度 −40~60 °C；配合直徑範圍備註「與其他新小口徑連接器不相容」。',
+      '項目 9~17：整體佈局為錐形 (c) 或其他 (d)；無鍵控；非快拆；具鎖定功能；不需鎖定狀態目視指示與防竄改指示；需注射器；需無銳邊；正常使用下保持連接之最小軸向力：滑動型 23 N、鎖定型 32 N（試驗方法參考 ISO 594-1、ISO 594-2）。',
+      '項目 18~21：結構材料（不含密封件）剛性材料彈性模數 > 3 433 MPa、半剛性材料 700 MPa < 模數 < 3 433 MPa；配合部位可為剛性或半剛性；MRI 相容性為 b) 或 d)；需抗應力龜裂。',
+      '項目 22~28：本身即為魯爾接頭；不採色碼；無標示要求；不另以其他方式標示預期用途；需考量生物相容性；可為多病患使用、單一病患使用或單次使用；除污可為免除（僅單次使用）、清潔消毒（如異丙醇）或清潔滅菌。',
+      '項目 29~33：與 ISO 80369-2、-3、IEC 80369-5 以尺寸達成不相容；與 ISO 80369-6 以尺寸或其他方式，備註「可能與 N1 公接頭誤接，見 G.2.2」；ISO 80369-7 本身即為魯爾接頭 (ISO 594-1、ISO 594-2)。'
+    ],
+    acceptanceCriteriaZh: [
+      '不適用（本附錄為設計要求摘要；符合性依 Clause 4、5、6 判定）。'
+    ],
+    commonNonConformancesZh: [
+      '將項目 17 之 23 N / 32 N（引用 ISO 594 試驗方法）當作 6.4 判定值；6.4 規定為滑動型 23~25 N、鎖定型 32~35 N，依 ISO 80369-20 Annex F。'
+    ],
+    regulatoryTipZh: '產品規格書可引用 Table F.1 作為設計輸入；額定溫度 −40~60 °C 與流量 0~1 200 ml/min 為設計摘要值，非 Clause 6 試驗條件。',
+    testProcedureStepsEn: [
+      'Items 1–8: fluid type both liquid and gas; maximum operating pressure 300 kPa, sub-atmospheric yes (80 kPa); a leak test is needed; rated flowrate 0 to 1 200 ml/min; through-bore internal diameter 0 to 2.9 mm; rated temperature −40 °C to 60 °C; mating diameters remark "not compatible with other new small-bore connectors".',
+      'Items 9–17: general layout conical (c) or other (d); no keying; no quick release; positive locking yes; no visual locking indication or tamper evidence needed; a syringe is needed; absence of sharp edges needed; minimum axial force in normal use to remain attached 23 N (Luer slip) and 32 N (Luer lock), test method reference ISO 594-1 and ISO 594-2.',
+      'Items 18–21: constructional materials (excluding seals) rigid material modulus > 3 433 MPa, semi-rigid material 700 MPa < modulus < 3 433 MPa; mating part may be rigid or semi-rigid; MRI compatibility b) or d); stress-cracking resistance needed.',
+      'Items 22–28: this is the Luer connector; no colour coding; no labelling requirement; no other method for indicating intended use; biocompatibility considered; multiple patient use, single patient use or single use; decontamination none (single use only), cleaning and disinfection (e.g. isopropyl alcohol) or cleaning and sterilization.',
+      'Items 29–33: incompatibility with ISO 80369-2, ISO 80369-3 and IEC 80369-5 achieved dimensionally; with ISO 80369-6 dimensionally or otherwise, remark "N1 male misconnection possible; see G.2.2"; ISO 80369-7 is the Luer connector (ISO 594-1 and ISO 594-2).'
+    ],
+    acceptanceCriteriaEn: [
+      'Not applicable: this annex summarizes design requirements; conformance is determined by Clauses 4, 5 and 6.'
+    ],
+    commonNonConformancesEn: [
+      'Using the item 17 forces of 23 N / 32 N (ISO 594 test method) as the 6.4 criterion; 6.4 specifies 23–25 N (slip) and 32–35 N (lock) per ISO 80369-20 Annex F.'
+    ]
+  },
+  'iso7-annex-g': {
+    id: 'iso7-annex-g',
+    preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
+    standard: 'ISO 80369-7:2021',
+    clauseNumber: 'Annex G',
+    titleEn: 'Summary of Assessment of the Design of the Luer Connector for Intravascular or Hypodermic Applications (informative)',
+    titleZh: '附錄 G 血管內或皮下應用魯爾接頭設計評估摘要 (參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: '依 ISO 80369-1:2018 6.1 摘要魯爾接頭之設計評估（Clause 4.1 NOTE 4）：G.2 CAD 非互接分析與 Table G.1 可能誤接、G.3 設計驗證、G.4 設計確認、G.5 設計審查。',
+    appliesToZh: '非互接風險評估、設計歷史檔案 (DHF)',
+    quantitativeConditions: {},
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
+    testProcedureStepsZh: [
+      'G.2.1：以涵蓋所有公差與材料條件（LMC、標稱、MMC）之 3D CAD 分析，證明魯爾接頭與 ISO 80369 系列其他接頭不可互接，Table G.1 所列者除外。',
+      'G.2.2：公魯爾接頭與 ISO 80369-6 N1 公接頭可能誤接（LMC 下互相不符 ISO 80369-1 Annex B，依 ISO 80369-6 Annex H 試驗未洩漏）；兩者皆位於病患遠端，委員會判定為可接受風險。',
+      'G.2.3：母滑動魯爾與 ISO 80369-3 E1 母接頭，以 LMC 及最壞彎曲模數材料（700~720 MPa）之塑膠件依 ISO 80369-1 Annex B 試驗，證明不可互接。G.2.4：母滑動魯爾與 N2 公鎖定接頭依 ISO 80369-1 Annex B 試驗，證明不可互接。',
+      'G.3：性能試驗依 ISO 80369-20:2015，每組 60 個樣品；材料涵蓋 PP（700、950 MPa）、SAN 3 800 MPa、ABS 2 400 MPa、PC 2 344 MPa、黃銅與不鏽鋼。',
+      'G.4、G.5：設計與 ISO 594 相同，自 1930 年起用於臨床靜脈連接；ISO 80369-6 人因研究顯示公魯爾與 N1 公接頭之誤接可能已降至合理可行最低；委員會結論為具充分客觀證據。'
+    ],
+    acceptanceCriteriaZh: [
+      '不適用（本附錄為設計評估摘要，不設判定值）。'
+    ],
+    commonNonConformancesZh: [
+      '風險管理檔案未納入 Table G.1 已知可能誤接（公魯爾 ↔ N1 公接頭）之風險評估。'
+    ],
+    regulatoryTipZh: '非互接風險分析可引用 Annex G 之 CAD 分析與 Table G.1；自行設計之衍生接頭仍須依 Clause 4.1 以 ISO 80369-1:2018 Annex B 驗證。',
+    testProcedureStepsEn: [
+      'G.2.1: a 3D CAD analysis covering all tolerances and material conditions (LMC, nominal, MMC) shows the Luer connector is non-interconnectable with the other ISO 80369 connectors, except those in Table G.1.',
+      'G.2.2: male Luer to ISO 80369-6 N1 male misconnection is possible (they mutually fail ISO 80369-1 Annex B at LMC; the ISO 80369-6 Annex H test did not leak); both are distal to the patient, and the risk is judged acceptable.',
+      'G.2.3: female Luer slip to ISO 80369-3 E1 female, tested per ISO 80369-1 Annex B with LMC plastic parts of worst-case flexural modulus (700 MPa to 720 MPa), is non-interconnectable. G.2.4: female Luer slip to N2 male lock, tested per ISO 80369-1 Annex B, is non-interconnectable.',
+      'G.3: performance testing per ISO 80369-20:2015 with 60 samples per test group; materials PP (700 and 950 MPa), SAN 3 800 MPa, ABS 2 400 MPa, PC 2 344 MPa, brass and stainless steel.',
+      'G.4, G.5: same design as ISO 594, in clinical IV use since 1930; the ISO 80369-6 human factors study reduced male Luer to N1 male misconnection potential as low as reasonably practicable; the design review finds significant objective evidence.'
+    ],
+    acceptanceCriteriaEn: [
+      'Not applicable: this annex summarizes the design assessment and sets no acceptance values.'
+    ],
+    commonNonConformancesEn: [
+      'Leaving the known Table G.1 misconnection (male Luer to N1 male) out of the risk management file.'
+    ]
+  },
+  'iso7-annex-h': {
+    id: 'iso7-annex-h',
+    preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
+    standard: 'ISO 80369-7:2021',
+    clauseNumber: 'Annex H',
+    titleEn: 'Reference to the Essential Principles (informative)',
+    titleZh: '附錄 H 基本原則對照 (參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: 'Table H.1 將本文件條文對應至 ISO 16142-1:2016 之基本原則（Clause 4.1 NOTE 5）；符合本文件為證明符合該等基本原則之一種方式，亦可採其他方式。',
+    appliesToZh: '基本原則檢核表 (EP checklist)、技術文件',
+    quantitativeConditions: {},
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
+    testProcedureStepsZh: [
+      '基本原則 8.5、12.1、17.4、17.5 → Clause 4、Clause 5、Clause 6。',
+      '備註：僅部分涵蓋，即確保接頭不洩漏且只能連接至預期之醫療器材或配件。'
+    ],
+    acceptanceCriteriaZh: [
+      '不適用（本附錄為對照表，不設判定值）。'
+    ],
+    commonNonConformancesZh: [
+      'EP 檢核表宣稱本標準完全涵蓋上述基本原則；Table H.1 註明僅部分涵蓋。'
+    ],
+    regulatoryTipZh: 'ISO 80369-20:2024 另以 Annex L 對照 IMDRF 基本原則 5.3.3、5.5.1、5.5.5；兩表對象不同，不可互相取代。',
+    testProcedureStepsEn: [
+      'Essential principles 8.5, 12.1, 17.4 and 17.5 → Clause 4, Clause 5, Clause 6.',
+      'Remark: partially covered, by ensuring that the connector does not leak and can only be connected to intended medical devices or accessories.'
+    ],
+    acceptanceCriteriaEn: [
+      'Not applicable: this annex is a correspondence table and sets no acceptance values.'
+    ],
+    commonNonConformancesEn: [
+      'Claiming full coverage of these essential principles; Table H.1 states partial coverage.'
+    ]
+  },
+  'iso7-annex-i': {
+    id: 'iso7-annex-i',
+    preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
+    standard: 'ISO 80369-7:2021',
+    clauseNumber: 'Annex I',
+    titleEn: 'Reference to the General Safety and Performance Requirements (informative)',
+    titleZh: '附錄 I 一般安全與性能要求 (GSPR) 對照 (參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: 'Table I.1 將本文件條文對應至歐盟 MDR (EU) 2017/745 Annex I 之 GSPR；Table I.2 對應機械指令 2006/42/EC 之 EHSR（Clause 4.1 NOTE 6）。未列於 Table I.1 之 GSPR 表示本文件未涵蓋。',
+    appliesToZh: 'EU MDR 技術文件 GSPR 檢核表',
+    quantitativeConditions: {},
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
+    testProcedureStepsZh: [
+      'Table I.1：GSPR 10.5、14.1、20.4、20.5 → Clause 4、Clause 5、Clause 6；備註僅部分涵蓋（確保接頭不洩漏且只能連接至預期之醫療器材或配件）。',
+      'Table I.2：器材同屬機械指令 2006/42/EC 之機械者，EHSR 1.5.4 → Clause 4、Clause 5、Clause 6。'
+    ],
+    acceptanceCriteriaZh: [
+      '不適用（本附錄為對照表，不設判定值）。'
+    ],
+    commonNonConformancesZh: [
+      'GSPR 檢核表引用本標準於 Table I.1 未列之 GSPR；未列者表示本文件未涵蓋。'
+    ],
+    regulatoryTipZh: '引用本標準作為 GSPR 10.5、14.1、20.4、20.5 證據時，須註明僅部分涵蓋並補充其他證據。',
+    testProcedureStepsEn: [
+      'Table I.1: GSPR 10.5, 14.1, 20.4 and 20.5 → Clause 4, Clause 5, Clause 6; partially covered, by ensuring that the connector does not leak and can only be connected to intended medical devices or accessories.',
+      'Table I.2: for devices that are also machinery under Directive 2006/42/EC, EHSR 1.5.4 → Clause 4, Clause 5, Clause 6.'
+    ],
+    acceptanceCriteriaEn: [
+      'Not applicable: this annex is a correspondence table and sets no acceptance values.'
+    ],
+    commonNonConformancesEn: [
+      'Citing this document for a GSPR not listed in Table I.1; an unlisted GSPR is not addressed by this document.'
+    ]
+  },
+  'iso7-annex-j': {
+    id: 'iso7-annex-j',
+    preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
+    standard: 'ISO 80369-7:2021',
+    clauseNumber: 'Annex J',
+    titleEn: 'Terminology — Alphabetized Index of Defined Terms (informative)',
+    titleZh: '附錄 J 定義術語字母索引 (參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: '列出本文件使用之 31 個定義術語及其出處：8 個為本文件 Clause 3 定義，其餘引自 ISO 80369-1:2018、ISO 14971:2019、ISO 80369-20:2015 與 IEC 62366-1:2015。',
+    appliesToZh: '試驗報告與技術文件之術語',
+    quantitativeConditions: {},
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
+    testProcedureStepsZh: [
+      '本文件定義：auxiliary dimension 3.1、Luer connector 3.2、Luer slip connector 3.3、Luer lock connector 3.4、normal use 3.5、rated 3.6、rigid material 3.7、semi-rigid material 3.8。',
+      'ISO 80369-1:2018：accessory 3.1、application 3.2、connection 3.3、connector 3.4、least material condition (LMC) 3.6、maximum material condition (MMC) 3.7、nominal 3.8、non-interconnectable 3.10、patient 3.11、responsible organization 3.12、small-bore 3.13。',
+      'ISO 14971:2019：intended use 3.6、manufacturer 3.9、medical device 3.10、procedure 3.13、process 3.14、risk 3.18、risk assessment 3.20、verification 3.31。',
+      'ISO 80369-20:2015：test method 3.1、type test 3.2；IEC 62366-1:2015：user 3.24、user profile 3.29。'
+    ],
+    acceptanceCriteriaZh: [
+      '不適用（術語索引，不設判定值）。'
+    ],
+    commonNonConformancesZh: [
+      '引用 type test、test method 時未注意出處為 ISO 80369-20:2015；2024 版之 type test 為 3.1（見 ISO 80369-20 Annex M）。'
+    ],
+    regulatoryTipZh: 'ISO 80369-7:2021 以 male / female 描述魯爾接頭；ISO 80369-20:2024 改用 cone / socket，報告引用兩者時宜註明對應關係。',
+    testProcedureStepsEn: [
+      'Defined in this document: auxiliary dimension 3.1, Luer connector 3.2, Luer slip connector 3.3, Luer lock connector 3.4, normal use 3.5, rated 3.6, rigid material 3.7, semi-rigid material 3.8.',
+      'ISO 80369-1:2018: accessory 3.1, application 3.2, connection 3.3, connector 3.4, least material condition (LMC) 3.6, maximum material condition (MMC) 3.7, nominal 3.8, non-interconnectable 3.10, patient 3.11, responsible organization 3.12, small-bore 3.13.',
+      'ISO 14971:2019: intended use 3.6, manufacturer 3.9, medical device 3.10, procedure 3.13, process 3.14, risk 3.18, risk assessment 3.20, verification 3.31.',
+      'ISO 80369-20:2015: test method 3.1, type test 3.2; IEC 62366-1:2015: user 3.24, user profile 3.29.'
+    ],
+    acceptanceCriteriaEn: [
+      'Not applicable: index of terms, no acceptance values.'
+    ],
+    commonNonConformancesEn: [
+      'Citing type test or test method without noting the source is ISO 80369-20:2015; in the 2024 edition type test is 3.1 (see ISO 80369-20 Annex M).'
+    ]
   },
   'iso20-clause-1': {
     id: 'iso20-clause-1',
@@ -1017,31 +1222,46 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: '附錄 B 壓降法流體洩漏測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '提供使用空氣介質測量加壓系統壓力衰減（Pressure Decay）的量化標準實驗步驟。',
+    objectiveZh: '以空氣加壓接頭組件，量測測試期間之壓力變化，確認壓力損失未超過應用標準規定值（B.1）。壓力、測試期間、測試容積與壓力變化門檻皆由應用標準規定，本附錄不設數值。',
     appliesToZh: '所有符合 ISO 80369 及 ISO 18250 系列之小口徑連接器',
     quantitativeConditions: {
       assemblyTorqueNm: '0.08 N·m - 0.12 N·m (Lock) / ≤ 0.10 N·m (Slip 微旋 ≤90°)',
       assemblyAxialForceN: '26.5 N - 27.5 N',
-      testPressureKpa: '300 - 330 kPa',
+      testPressureKpa: '300 - 330 kPa (ISO 80369-7 6.1.2)',
       holdTimeSec: '15 - 20 秒',
       temperatureC: '15°C - 30°C (溫濕度預處理: 20±5°C, 50±10% RH ≥24小時)'
     },
     fixtureRequiredZh: '公鎖配 Fig.C.1 / 母鎖配 Fig.C.4 ｜ 公滑配 Fig.C.5 / 母滑配 Fig.C.2',
     testProcedureStepsZh: [
-      '受測物於 20±5°C、相對濕度 50±10% 環境下預處理至少 24 小時（吸濕性材料）。',
-      '依標準預裝配程序旋合（鎖定型先旋至 0.08~0.12 N·m 扭矩再施加 26.5~27.5 N 推力；滑動型先施加 26.5~27.5 N 推力再以 ≤0.10 N·m 扭矩微旋 ≤90°，維持 5~6 秒後釋放）。',
-      '注入空氣並加壓至 300~330 kPa，關閉閥門。',
-      '記錄起始壓力，於 15~20 秒測試期結束時記錄終點壓力並計算壓降值 ΔP。'
+      '吸濕性材料之受測接頭於 (20 ± 5)°C、(50 ± 10)% RH 預處理至少 24 小時（B.2.1；非吸濕性材料免除）；於 15~30°C、RH 10~70% 環境下測試（B.2.2）。',
+      '於步驟 c) 前封閉受測接頭之貫通孔（B.4 a）。',
+      '兩接頭皆乾燥，依 B.4 b) 裝配：滑動型先施加 26.5~27.5 N 軸向推力，再於維持推力下以 ≤ 0.10 N·m 扭矩旋轉 ≤ 90°；鎖定型先將套環旋至 0.08~0.12 N·m 扭矩，再於維持扭矩下施加 26.5~27.5 N 軸向推力；皆維持 5~6 秒後釋放。',
+      '施加應用標準規定之壓力並關閉閥門（B.4 c；ISO 80369-7 6.1.2：300~330 kPa，可採更高壓力）。',
+      '記錄起始壓力並開始計時；經應用標準規定之測試期間後記錄終點壓力與經過時間（B.4 d、e；ISO 80369-7 6.1.2：15~20 秒）。',
+      '計算終點與起始壓力之差，判定其絕對值是否超過應用標準規定值（B.4 f、g）。'
     ],
     acceptanceCriteriaZh: [
-      '絕對壓力衰減值不得超過各應用標準規定的臨界門檻（對應 ≤ 0.005 Pa·m³/s）。'
+      '本附錄之判定：壓力變化絕對值不超過應用標準規定值（B.4 g）。',
+      'ISO 80369-7:2021 6.1.2 之判定值為洩漏率 ≤ 0.005 Pa·m³/s（引用 ISO 80369-20:2015），未規定 2024 版所需之壓力變化門檻與測試容積；A.2.4 指出洩漏率公式僅適用於特定條件，報告應明載採用之判定依據。'
     ],
     commonNonConformancesZh: [
       '測試系統內部氣體熱脹冷縮造成假性壓力上升或驟降。',
       '自動化測試機台閥門微洩漏干擾數據。'
     ],
-    regulatoryTipZh: 'ISO 80369-20:2024 版已將「壓力衰減 ΔP」直接作為合格判定基準，取代舊版繁瑣的公式換算。',
-    figureKey: 'ISO20-FIG-B2'
+    regulatoryTipZh: 'ISO 80369-20:2024 以壓力變化取代洩漏率作為判定依據（A.2.4）；壓力計精度 ±0.3%、計時 ±1 s（B.3.5、B.3.6）；報告須揭露測試容積 (B.5 k) 與測試期間之壓力變化 (B.5 m)。',
+    figureKey: 'ISO20-FIG-B2',
+    testProcedureStepsEn: [
+      'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (B.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (B.2.2).',
+      'Seal the through bore of the connector under test before step c) (B.4 a).',
+      'Assemble both connectors dry per B.4 b): slip – apply 26.5–27.5 N axial force, then, keeping the force, rotate ≤ 90° at ≤ 0.10 N·m; lock – rotate the collar to 0.08–0.12 N·m, then, keeping the torque, apply 26.5–27.5 N axial force; hold 5–6 s and release.',
+      'Apply the pressure specified by the application part and close the valve (B.4 c; ISO 80369-7 6.1.2: 300–330 kPa, a greater pressure may be used).',
+      'Record the starting pressure and start timing; after the test period of the application part record the end pressure and elapsed time (B.4 d, e; ISO 80369-7 6.1.2: 15–20 s).',
+      'Calculate the difference between end and start pressure and check whether its absolute value exceeds the value of the application part (B.4 f, g).'
+    ],
+    acceptanceCriteriaEn: [
+      'This annex: the absolute pressure change does not exceed the value specified by the application part (B.4 g).',
+      'ISO 80369-7:2021 6.1.2 states a leakage rate ≤ 0.005 Pa·m³/s (citing ISO 80369-20:2015) and gives no pressure-change threshold or test volume for the 2024 method; A.2.4 notes the leakage-rate formula holds only under specific conditions, so the report shall state which criterion was applied.'
+    ]
   },
   'iso20-annex-c': {
     id: 'iso20-annex-c',
@@ -1051,29 +1271,40 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: '附錄 C 水滴法正壓液體洩漏測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '提供使用水介質目視觀察水滴滴落的標準流體洩漏實驗步驟。',
+    objectiveZh: '將水注入接頭組件並加壓至測試期間結束，確認無水自接合處洩漏（C.1）。壓力與測試期間由應用標準規定。',
     appliesToZh: '所有小口徑連接器',
     quantitativeConditions: {
       assemblyTorqueNm: '0.08 N·m - 0.12 N·m (Lock) / ≤ 0.10 N·m (Slip 微旋 ≤90°)',
       assemblyAxialForceN: '26.5 N - 27.5 N',
-      testPressureKpa: '300 - 330 kPa',
+      testPressureKpa: '300 - 330 kPa (ISO 80369-7 6.1.3)',
       holdTimeSec: '30 - 35 秒',
       media: '蒸餾水/飲用水 (可添加亞甲藍色素)'
     },
     fixtureRequiredZh: '公鎖配 Fig.C.1 / 母鎖配 Fig.C.4 ｜ 公滑配 Fig.C.5 / 母滑配 Fig.C.2',
     testProcedureStepsZh: [
-      '依標準預裝配程序將受測物與參考夾具旋合（鎖定型先旋至 0.08~0.12 N·m 扭矩再施加 26.5~27.5 N 推力；滑動型先施加 26.5~27.5 N 推力再以 ≤0.10 N·m 扭矩微旋 ≤90°，維持 5~6 秒後釋放）。',
-      '向系統內注滿水並徹底排出氣泡，保持組裝件軸線水平。',
-      '加壓至 300~330 kPa，維持水平狀態 30~35 秒。',
-      '目視檢查接頭縫隙是否有水滴形成或脫落。'
+      '吸濕性材料之受測接頭於 (20 ± 5)°C、(50 ± 10)% RH 預處理至少 24 小時（C.2.1；非吸濕性材料免除）；於 15~30°C、RH 10~70% 環境下測試（C.2.2）。',
+      '兩接頭皆乾燥，依 C.4 a) 裝配：滑動型先施加 26.5~27.5 N 軸向推力，再於維持推力下以 ≤ 0.10 N·m 扭矩旋轉 ≤ 90°；鎖定型先將套環旋至 0.08~0.12 N·m 扭矩，再於維持扭矩下施加 26.5~27.5 N 軸向推力；皆維持 5~6 秒後釋放。',
+      '注水排出組件內空氣，並確認接頭組件外表乾燥（C.4 b、c）。',
+      '組件軸線保持水平，封閉出口並將水壓升至應用標準規定壓力（C.4 d；ISO 80369-7 6.1.3：300~330 kPa，可採更高壓力；壓力量測精度 ±0.3%，C.3.5）。',
+      '維持壓力與水平姿態達測試期間，期間目視檢查接合處有無水滴落下（C.4 e、f；ISO 80369-7 6.1.3：30~35 秒）。'
     ],
     acceptanceCriteriaZh: [
-      '測試期間無足形成或滴落之水滴。'
+      '測試期間無足以形成落滴之水洩漏（ISO 80369-7 6.1.3；C.4 f）。'
     ],
     commonNonConformancesZh: [
-      '接頭外表未擦乾，前次測試殘留水痕誤判為洩漏。'
+      '接頭外表未擦乾，前次測試殘留水痕誤判為洩漏（C.4 c 要求外表乾燥）。'
     ],
-    regulatoryTipZh: '水滴法適合直觀品質抽檢，亞甲藍染色可大幅提升目視檢出率。'
+    regulatoryTipZh: '水可使用亞甲藍染色以利目視（C.3.7）；報告須揭露測試期間之壓力範圍與有無落滴（C.5 j、l）。',
+    testProcedureStepsEn: [
+      'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (C.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (C.2.2).',
+      'Assemble both connectors dry per C.4 a): slip – apply 26.5–27.5 N axial force, then, keeping the force, rotate ≤ 90° at ≤ 0.10 N·m; lock – rotate the collar to 0.08–0.12 N·m, then, keeping the torque, apply 26.5–27.5 N axial force; hold 5–6 s and release.',
+      'Fill the assembly with water to expel the air and make sure the outside of the assembly is dry (C.4 b, c).',
+      'With the assembly axis horizontal, seal the outlet and raise the water pressure to the value of the application part (C.4 d; ISO 80369-7 6.1.3: 300–330 kPa, a greater pressure may be used; pressure accuracy ±0.3 %, C.3.5).',
+      'Hold the pressure and horizontal orientation for the test period and inspect for a falling drop from the connection (C.4 e, f; ISO 80369-7 6.1.3: 30–35 s).'
+    ],
+    acceptanceCriteriaEn: [
+      'No leakage sufficient to form a falling drop of water during the test period (ISO 80369-7 6.1.3; C.4 f).'
+    ]
   },
   'iso7-6.2': {
     id: 'iso7-6.2',
@@ -1114,7 +1345,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: '附錄 D 負壓空氣洩漏測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '規範使用真空衰減法（Vacuum Decay）量測負壓漏氣量的實驗流程。',
+    objectiveZh: '對接頭內孔施加負壓後量測其隨時間之變化（D.1）。測試容積、測試期間、起始壓力與最大壓力變化由應用標準規定。',
     appliesToZh: '所有小口徑連接器',
     quantitativeConditions: {
       assemblyTorqueNm: '0.08 N·m - 0.12 N·m (Lock) / ≤ 0.10 N·m (Slip 微旋 ≤90°)',
@@ -1124,17 +1355,34 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     },
     fixtureRequiredZh: '公鎖配 Fig.C.1 / 母鎖配 Fig.C.4 ｜ 公滑配 Fig.C.5 / 母滑配 Fig.C.2',
     testProcedureStepsZh: [
-      '乾式旋合裝配後封閉端點。',
-      '施加 80~88 kPa 負壓真空並關閥。',
-      '紀錄 15~20 秒內之壓差變化。'
+      '吸濕性材料之受測接頭於 (20 ± 5)°C、(50 ± 10)% RH 預處理至少 24 小時（D.2.1；非吸濕性材料免除）；於 15~30°C、RH 10~70% 環境下測試（D.2.2）。',
+      '於步驟 c) 前封閉受測接頭之貫通孔（D.4 a）。',
+      '兩接頭皆乾燥，依 D.4 b) 裝配：滑動型先施加 26.5~27.5 N 軸向推力，再於維持推力下以 ≤ 0.10 N·m 扭矩旋轉 ≤ 90°；鎖定型先將套環旋至 0.08~0.12 N·m 扭矩，再於維持扭矩下施加 26.5~27.5 N 軸向推力；皆維持 5~6 秒後釋放。',
+      '施加應用標準規定之負壓並關閉閥門（D.4 c；ISO 80369-7 6.2：80.0~88.0 kPa，可採更大負壓；負壓量測精度 ±0.3%，D.3.6）。',
+      '記錄起始壓力並開始計時；經測試期間後記錄終點壓力與經過時間（D.4 d、e；ISO 80369-7 6.2：15~20 秒）。',
+      '計算終點與起始壓力之差，判定其絕對值是否超過應用標準規定值（D.4 f、g）。'
     ],
     acceptanceCriteriaZh: [
-      '負壓衰減換算之洩漏率 ≤ 0.005 Pa·m³/s。'
+      '本附錄之判定：壓力變化絕對值不超過應用標準規定值（D.4 g）。',
+      'ISO 80369-7:2021 6.2 之判定值為洩漏 ≤ 0.005 Pa·m³/s（引用 ISO 80369-20:2015），未規定 2024 版所需之壓力變化門檻與測試容積；報告應明載採用之判定依據。'
     ],
     commonNonConformancesZh: [
-      '真空幫浦管路接頭自身洩漏。'
+      '真空幫浦管路接頭自身洩漏。',
+      '高海拔無法達到規定負壓時未提高受測接頭周圍環境壓力（D.3.4 要求）。'
     ],
-    regulatoryTipZh: 'ISO 80369-7:2021 6.2 僅引用 Annex D；2024 版新增之 Annex K（水下氣泡法）未被引用，不可取代本測試，僅可作為輸送液體產品之補充評估。'
+    regulatoryTipZh: 'ISO 80369-7:2021 6.2 僅引用 Annex D；2024 版新增之 Annex K（水下氣泡法）未被引用，不可取代本測試，僅可作為輸送液體產品之補充評估。',
+    testProcedureStepsEn: [
+      'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (D.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (D.2.2).',
+      'Seal the through bore of the connector under test before step c) (D.4 a).',
+      'Assemble both connectors dry per D.4 b): slip – apply 26.5–27.5 N axial force, then, keeping the force, rotate ≤ 90° at ≤ 0.10 N·m; lock – rotate the collar to 0.08–0.12 N·m, then, keeping the torque, apply 26.5–27.5 N axial force; hold 5–6 s and release.',
+      'Apply the subatmospheric pressure of the application part and close the valve (D.4 c; ISO 80369-7 6.2: 80.0–88.0 kPa, a greater subatmospheric pressure may be used; accuracy ±0.3 %, D.3.6).',
+      'Record the starting pressure and start timing; after the test period record the end pressure and elapsed time (D.4 d, e; ISO 80369-7 6.2: 15–20 s).',
+      'Calculate the difference between end and start pressure and check whether its absolute value exceeds the value of the application part (D.4 f, g).'
+    ],
+    acceptanceCriteriaEn: [
+      'This annex: the absolute pressure change does not exceed the value specified by the application part (D.4 g).',
+      'ISO 80369-7:2021 6.2 states a leakage of ≤ 0.005 Pa·m³/s (citing ISO 80369-20:2015) and gives no pressure-change threshold or test volume for the 2024 method; the report shall state which criterion was applied.'
+    ]
   },
   'iso20-annex-k': {
     id: 'iso20-annex-k',
@@ -1196,18 +1444,17 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     quantitativeConditions: {
       testTorqueNm: '0.15 N·m - 0.17 N·m',
       holdTimeSec: '5 秒 - 10 秒',
-      temperatureC: '20°C - 30°C'
+      temperatureC: '15°C - 30°C'
     },
     fixtureRequiredZh: '公鎖配 Fig.C.3 (2.71mm 窄耳翼最壞) / 母鎖配 Fig.C.6 (淺牙螺紋最壞) (僅限鎖定型)',
     testProcedureStepsZh: [
       '依受測品型別對準專用金屬最壞情況夾具：受測公鎖定接頭對準 Fig.C.3（2.71 mm 窄耳翼）；受測母鎖定接頭對準 Fig.C.6（最壞情況公螺紋）。',
-      '以不超過 10 rpm 轉速連續旋緊，直至扭矩達到 0.15–0.17 N·m。',
+      '施加 0.15–0.17 N·m 扭矩；具浮動或可旋轉套環者，將旋鬆扭矩施加於套環（ISO 80369-20 H.4 b；標準未規定加載速率）。',
       '在 0.15–0.17 N·m 扭矩下保持 5 至 10 秒。',
-      '檢視螺紋或耳翼是否發生滑脫（Overriding）、跳牙、歪斜 (Cocking) 或套環破裂。'
+      '確認參考接頭之螺紋或耳翼未完全越過受測接頭之螺紋或耳翼，且接頭無歪斜 (Cocking)（ISO 80369-20 H.4 d）。'
     ],
     acceptanceCriteriaZh: [
-      '在 0.15–0.17 N·m 下維持 5–10 秒，螺紋或耳翼不得越過、跳牙、滑脫或斷裂，且組件無歪斜 (No cocking)。',
-      '受測物套環不得產生肉眼可見之塑性裂痕。'
+      '在 0.15–0.17 N·m 下維持 5–10 秒，參考接頭之螺紋或耳翼不得完全越過受測接頭之螺紋或耳翼（不滑牙），且接頭無歪斜 (No cocking)（ISO 80369-20 H.4 d）。'
     ],
     commonNonConformancesZh: [
       '選用 PP（標準聚丙烯）等低剛性材料，高扭力下套環受斜面分力影響膨脹（Hoop Expansion），2.71mm 窄耳翼瞬間脫開。',
@@ -1225,32 +1472,44 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: '附錄 H 抗過載測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '詳細規範使用扭矩試驗機施加 0.15~0.17 N·m 扭矩的控制速率與數據擷取頻率。',
+    objectiveZh: '對鎖定型錐/座接頭施加應用標準規定之扭矩並維持測試期間後，觀察螺紋或耳翼是否被越過及接頭有無歪斜（H.1、H.4）。',
     appliesToZh: '具螺紋鎖定功能之小口徑連接器',
     quantitativeConditions: {
       assemblyTorqueNm: '0.08 N·m - 0.12 N·m',
       assemblyAxialForceN: '26.5 N - 27.5 N',
-      testTorqueNm: '0.15 - 0.17 N·m (目標 0.16 N·m)',
+      testTorqueNm: '0.15 - 0.17 N·m',
       holdTimeSec: '5 - 10 秒',
       temperatureC: '15°C - 30°C'
     },
     fixtureRequiredZh: '公鎖配 Fig.C.3 (2.71mm 窄耳翼最壞) / 母鎖配 Fig.C.6 (淺牙螺紋最壞) (僅限鎖定型)',
     testProcedureStepsZh: [
-      '【預裝配階段】依 Annex H.4 a) 1)，將受測接頭與金屬夾具旋合至 0.08~0.12 N·m，並同時施加 26.5~27.5 N 軸推力持壓 5~6 秒後釋放，確立過盈定位。',
-      '【過載加載階段】將專用金屬夾具（公件配 C.3 / 母件配 C.6）固定於自動扭矩測試儀之伺服馬達夾頭，設定旋轉轉速為 3.0 rpm ± 0.5 rpm（或 ≤ 10 rpm）。',
-      '【定扭矩保持】啟動馬達旋緊至扭矩達 0.15~0.17 N·m（目標 0.16 N·m），觸發定扭矩保持模式維持 5~10 秒（不得施加額外輔助外力）。',
-      '【數據監測與判定】持續監測 5~10 秒內扭矩衰減曲線，若扭矩驟降 > 30% 判定為滑牙失敗；卸載後檢查金屬夾具耳翼或螺紋無塑膠刮屑沾黏與歪斜。'
+      '吸濕性材料之受測接頭於 (20 ± 5)°C、(50 ± 10)% RH 預處理至少 24 小時（H.2.1；非吸濕性材料免除）；於 15~30°C、RH 10~70% 環境下測試（H.2.2）。',
+      '兩接頭皆乾燥，依 H.4 a) 裝配（本附錄僅有鎖定型程序）：將套環旋至 0.08~0.12 N·m 扭矩，再於維持扭矩下施加 26.5~27.5 N 軸向推力，維持 5~6 秒後釋放。',
+      '對受測接頭施加應用標準規定之扭矩；具浮動或可旋轉套環者，將旋鬆扭矩施加於套環（H.4 b；ISO 80369-7 6.6：0.15~0.17 N·m，可採更大扭矩）。標準未規定加載速率。',
+      '維持扭矩達測試期間，不得施加其他方向之輔助力或扭矩（H.4 c；ISO 80369-7 6.6：5~10 秒，可採更長時間）。',
+      '確認參考接頭之螺紋或耳翼未完全越過受測接頭之螺紋或耳翼，且接頭無歪斜（H.4 d）。'
     ],
     acceptanceCriteriaZh: [
-      '保持 5~10 秒期間扭矩曲線平穩無斷崖式下降。',
-      '卸載後檢查金屬夾具耳翼無塑膠刮屑沾黏。'
+      '參考接頭之螺紋或耳翼未完全越過受測接頭之螺紋或耳翼（不滑牙）（H.4 d；ISO 80369-7 6.6）。',
+      '接頭無歪斜 (No cocking)，維持軸向對正（H.4 d、H.5 l）。'
     ],
     commonNonConformancesZh: [
-      '手動旋緊速率不穩定，瞬間衝擊扭矩超過 0.20 N·m 導致誤判。',
-      '未執行前置預裝配導致初始錐面未就位，偏心旋轉致螺牙早發性剪切。',
-      'C.3 金屬夾具耳翼經多次測試後磨損變圓，未定期驗收直角特徵。'
+      '加載不穩定造成瞬間扭矩超過 0.17 N·m 上限，使結果無法代表規定條件。',
+      '未執行 H.4 a) 預裝配導致初始錐面未就位，偏心旋轉致螺牙早發性剪切。',
+      'C.3 金屬夾具耳翼經多次測試後磨損變圓，未定期驗收尺寸。'
     ],
-    regulatoryTipZh: '【法規防雷指引】DVP 測試計畫書必須明確載明 Step a) 1) 之預裝配作業，切勿因簡化機台操作而誤報為「免裝配直接過載」，否則將遭審查官判定為方法偏離 (Method Deviation)。'
+    regulatoryTipZh: 'DVP 測試計畫書必須明確載明 H.4 a) 之預裝配作業，切勿誤報為「免裝配直接過載」，否則將構成方法偏離；報告須揭露有無越過與有無歪斜（H.5 k、l）。',
+    testProcedureStepsEn: [
+      'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (H.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (H.2.2).',
+      'Assemble both connectors dry per H.4 a) (this annex gives the locking procedure only): rotate the collar to 0.08–0.12 N·m, then, keeping the torque, apply 26.5–27.5 N axial force; hold 5–6 s and release.',
+      'Apply the torque of the application part to the connector under test; for a floating or rotatable collar apply the unscrewing torque to the collar (H.4 b; ISO 80369-7 6.6: 0.15–0.17 N·m, a greater torque may be used). The standard sets no loading rate.',
+      'Hold the torque for the test period with no supplementary force or torque in other directions (H.4 c; ISO 80369-7 6.6: 5–10 s, a longer period may be used).',
+      'Confirm that the threads or lugs of the reference connector have not completely extended past those of the connector under test and that there is no cocking (H.4 d).'
+    ],
+    acceptanceCriteriaEn: [
+      'The threads or lugs of the reference connector do not completely override those of the connector under test (H.4 d; ISO 80369-7 6.6).',
+      'No cocking of the connectors; they stay axially aligned (H.4 d, H.5 l).'
+    ]
   },
   'iso7-6.4': {
     id: 'iso7-6.4',
@@ -1272,7 +1531,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '依標準程序將受測物裝配於參考夾具上（鎖定型施加 0.08~0.12 N·m 扭矩與 26.5~27.5 N 推力；滑動型施加 26.5~27.5 N 推力微旋 ≤90°，維持 5~6 秒）。',
       '將組裝件安裝至拉力試驗機上，確保載荷施加方向與接頭幾何軸線同軸（防止偏心彎矩）。',
-      '以 ≤ 10 N/s 速率加載軸向拉力：鎖定型加載至 32 N ~ 35 N；滑動型加載至 23 N ~ 25 N。',
+      '以約 10 N/s 速率加載軸向拉力（ISO 80369-20 F.4 b）：鎖定型加載至 32 N ~ 35 N；滑動型加載至 23 N ~ 25 N。',
       '維持指定拉力載荷 10 至 15 秒。'
     ],
     acceptanceCriteriaZh: [
@@ -1292,27 +1551,41 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: '附錄 F 抗軸向負載分離測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '詳細定義萬能拉力機加載速率（約 10 N/s）與軸向夾持規範。',
+    objectiveZh: '以約 10 N/s 速率施加軸向分離力至應用標準規定值並維持測試期間，確認連接未脫離（F.1、F.4）。',
     appliesToZh: '所有小口徑連接器',
     quantitativeConditions: {
+      assemblyTorqueNm: '0.08 N·m - 0.12 N·m (Lock) / ≤ 0.10 N·m (Slip 微旋 ≤90°)',
+      assemblyAxialForceN: '26.5 N - 27.5 N',
       testForceN: '32 N - 35 N (Lock) / 23 N - 25 N (Slip)',
       holdTimeSec: '10 - 15 秒',
       temperatureC: '15°C - 30°C'
     },
     fixtureRequiredZh: '公鎖配 Fig.C.3 (窄耳翼最壞) / 母鎖配 Fig.C.6 (淺牙最壞) ｜ 公滑配 Fig.C.5 / 母滑配 Fig.C.2',
     testProcedureStepsZh: [
-      '裝配接頭並安裝於萬能材料試驗機特製夾具，確保拉伸軸向與接頭中心線精確同軸。',
-      '校正載荷元（Load Cell）零點與位移傳感器。',
-      '以 ≤ 10 N/s 速率加載至母標準指定載荷（如 ISO 80369-7 鎖定型 32~35 N，滑動型 23~25 N），維持 10~15 秒。',
-      '即時記錄拉力-位移（Force vs Displacement）即時曲線。'
+      '吸濕性材料之受測接頭於 (20 ± 5)°C、(50 ± 10)% RH 預處理至少 24 小時（F.2.1；非吸濕性材料免除）；於 15~30°C、RH 10~70% 環境下測試（F.2.2）。',
+      '兩接頭皆乾燥，依 F.4 a) 裝配：滑動型先施加 26.5~27.5 N 軸向推力，再於維持推力下以 ≤ 0.10 N·m 扭矩旋轉 ≤ 90°；鎖定型先將套環旋至 0.08~0.12 N·m 扭矩，再於維持扭矩下施加 26.5~27.5 N 軸向推力；皆維持 5~6 秒後釋放。',
+      '以約 10 N/s 速率施加軸向拉力至應用標準規定之最小值，並維持測試期間；不得施加其他方向之力；具浮動套環者，軸向力施加於含配合面之本體（F.4 b；ISO 80369-7 6.4：鎖定型 32~35 N、滑動型 23~25 N，10~15 秒，可採更大力或更長時間）。',
+      '確認接頭之密封介面未脫離（F.4 c）。',
+      '（工程建議，非標準要求）確保拉伸方向與接頭軸線同軸，並記錄拉力-時間曲線以利追溯。'
     ],
     acceptanceCriteriaZh: [
-      '【母標準判定】在母標準指定載荷（Lock: 32~35 N, Slip: 23~25 N）與持載時間內，密封配合面未發生完全分離脫開。'
+      '在應用標準規定之拉力與測試期間內，密封介面未完全脫離（F.4 c；ISO 80369-7 6.4：鎖定型 32~35 N、滑動型 23~25 N，10~15 秒）。'
     ],
     commonNonConformancesZh: [
-      '氣動夾頭夾持力過大導致受測物本體變形。'
+      '氣動夾頭夾持力過大導致受測物本體變形。',
+      '浮動套環接頭將拉力施加於套環而非含配合面之本體（違反 F.4 b）。'
     ],
-    regulatoryTipZh: '建議於報告中同時檢附斷裂拉拔極限（Ultimate Separation Force）數據供 R&D 參考。'
+    regulatoryTipZh: '如需拉脫極限值，可依 Annex J.2.4 於測試期間後以約 10 N/s 持續加載至分離，取得變量數據。',
+    testProcedureStepsEn: [
+      'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (F.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (F.2.2).',
+      'Assemble both connectors dry per F.4 a): slip – apply 26.5–27.5 N axial force, then, keeping the force, rotate ≤ 90° at ≤ 0.10 N·m; lock – rotate the collar to 0.08–0.12 N·m, then, keeping the torque, apply 26.5–27.5 N axial force; hold 5–6 s and release.',
+      'Apply the axial pull force of the application part at approximately 10 N/s until the minimum force is reached and hold it for the test period; apply no force in other directions; for a floating collar apply the force to the body that includes the mating surfaces (F.4 b; ISO 80369-7 6.4: lock 32–35 N, slip 23–25 N, 10–15 s; a greater force or longer period may be used).',
+      'Confirm that the sealing interface of the connectors has not detached (F.4 c).',
+      '(Engineering practice, not a requirement of the standard) Keep the pull axis aligned with the connector axis and record the force-time curve.'
+    ],
+    acceptanceCriteriaEn: [
+      'The sealing interface does not completely detach at the force and for the period of the application part (F.4 c; ISO 80369-7 6.4: lock 32–35 N, slip 23–25 N, 10–15 s).'
+    ]
   },
   'iso7-6.5': {
     id: 'iso7-6.5',
@@ -1338,12 +1611,12 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '維持反向扭矩 10~15 秒，檢查接頭是否分離。'
     ],
     acceptanceCriteriaZh: [
-      '在 0.02 N·m 反向扭矩下保持 10~15 秒，接頭未完全脫開分離。'
+      '在 0.018~0.020 N·m 旋鬆扭矩下保持 10~15 秒，接頭未完全分離（ISO 80369-20 G.4 d）。'
     ],
     commonNonConformancesZh: [
       '塑膠材料加入過量脫模劑致錐面摩擦力不足。'
     ],
-    regulatoryTipZh: '微扭矩感測器需具有 0.001 N·m 以下之解析度。'
+    regulatoryTipZh: '扭矩量測設備須能量測規定之旋鬆扭矩（ISO 80369-20 G.3.5）；標準未規定解析度，建議足以分辨 0.018~0.020 N·m 範圍。'
   },
   'iso20-annex-g': {
     id: 'iso20-annex-g',
@@ -1354,7 +1627,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: '附錄 G 抗旋鬆分離測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '規範抗旋鬆扭矩（Unscrewing Torque）測試之設備與操作。',
+    objectiveZh: '對鎖定型錐/座接頭之套環施加應用標準規定之旋鬆扭矩並維持測試期間，確認連接未分離（G.1、G.4）。',
     appliesToZh: '鎖定型連接器',
     quantitativeConditions: {
       testTorqueNm: '0.018 - 0.020 N·m',
@@ -1362,16 +1635,27 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     },
     fixtureRequiredZh: '公鎖配 Fig.C.1 (母標稱件) / 母鎖配 Fig.C.4 (公標稱件) (僅限鎖定型)',
     testProcedureStepsZh: [
-      '按標準裝配後，施加指定反向扭矩並維持 10~15 秒。',
-      '檢查接頭是否分離。'
+      '吸濕性材料之受測接頭於 (20 ± 5)°C、(50 ± 10)% RH 預處理至少 24 小時（G.2.1；非吸濕性材料免除）；於 15~30°C、RH 10~70% 環境下測試（G.2.2）。',
+      '兩接頭皆乾燥，依 G.4 a) 裝配（本附錄僅有鎖定型程序）：將套環旋至 0.08~0.12 N·m 扭矩，再於維持扭矩下施加 26.5~27.5 N 軸向推力，維持 5~6 秒後釋放。',
+      '對套環施加應用標準規定之旋鬆扭矩，並維持測試期間；不得施加其他方向之輔助力（G.4 b、c；ISO 80369-7 6.5：0.018~0.020 N·m，10~15 秒，可採更大扭矩或更長時間）。',
+      '確認接頭未完全分離（G.4 d）。'
     ],
     acceptanceCriteriaZh: [
-      '接頭未完全解鎖分離。'
+      '接頭未完全分離（G.4 d；ISO 80369-7 6.5：0.018~0.020 N·m 下 10~15 秒）。'
     ],
     commonNonConformancesZh: [
-      '測試時夾持施力不勻產生側面彎矩。'
+      '測試時夾持施力不勻產生側面彎矩（違反 G.4 c 不得施加其他方向輔助力）。'
     ],
-    regulatoryTipZh: 'ISO 80369-7:2021 6.5 僅引用本 Annex G；Annex I（旋鬆拆卸峰值扭矩）性質不同（量測拆卸易用性），不可取代本測試。'
+    regulatoryTipZh: 'ISO 80369-7:2021 6.5 僅引用本 Annex G；Annex I（旋鬆拆卸峰值扭矩）性質不同（量測拆卸易用性），不可取代本測試。',
+    testProcedureStepsEn: [
+      'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (G.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (G.2.2).',
+      'Assemble both connectors dry per G.4 a) (this annex gives the locking procedure only): rotate the collar to 0.08–0.12 N·m, then, keeping the torque, apply 26.5–27.5 N axial force; hold 5–6 s and release.',
+      'Apply the unscrewing torque of the application part to the collar and hold it for the test period, with no supplementary force in other directions (G.4 b, c; ISO 80369-7 6.5: 0.018–0.020 N·m for 10–15 s; a greater torque or longer period may be used).',
+      'Confirm that the connectors have not completely separated (G.4 d).'
+    ],
+    acceptanceCriteriaEn: [
+      'The connectors do not completely separate (G.4 d; ISO 80369-7 6.5: 0.018–0.020 N·m for 10–15 s).'
+    ]
   },
   'iso20-annex-i': {
     id: 'iso20-annex-i',
@@ -1424,28 +1708,39 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: '附錄 E 應力龜裂測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '評估小口徑連接器在標準裝配應力下於室溫空氣中靜置至少 48 小時後，是否因環向應力引發微龜裂，並依據母標準通過隨後之正壓流體洩漏測試。',
+    objectiveZh: '將受測接頭確實裝配於參考接頭並靜置至少 48 小時，再以應用標準規定之洩漏測試確認其仍能密封，藉此評估應力龜裂（E.1、E.4）。',
     appliesToZh: '所有塑膠成型小口徑連接器',
     quantitativeConditions: {
       assemblyTorqueNm: '0.08 N·m - 0.12 N·m (Lock) / ≤ 0.10 N·m (Slip 微旋 ≤90°)',
       assemblyAxialForceN: '26.5 N - 27.5 N',
       holdTimeHours: '≥ 48 小時',
-      temperatureC: '15°C - 30°C (建議 23 ± 2°C)'
+      temperatureC: '15°C - 30°C'
     },
     fixtureRequiredZh: '公鎖配 Fig.C.1 / 母鎖配 Fig.C.4 ｜ 公滑配 Fig.C.5 / 母滑配 Fig.C.2',
     testProcedureStepsZh: [
-      '依標準預裝配程序將受測物裝配於參考金屬接頭上（鎖定型先旋至 0.08~0.12 N·m 扭矩再施加 26.5~27.5 N 推力；滑動型先施加 26.5~27.5 N 推力再以 ≤0.10 N·m 扭矩微旋 ≤90°，維持 5~6 秒後釋放）。',
-      '於 15°C~30°C 室溫空氣環境（建議標準 23 ± 2°C, 50% RH）下組裝靜置保持至少 48 小時。',
-      '依母標準規定進行流體洩漏測試（如 ISO 80369-7 條文 6.1.1 正壓測試，對應 Annex B 氣壓衰減或 Annex C 正壓液體落滴）驗證密封性。'
+      '吸濕性材料之受測接頭於 (20 ± 5)°C、(50 ± 10)% RH 預處理至少 24 小時（E.2.1；非吸濕性材料免除）；於 15~30°C、RH 10~70% 環境下測試（E.2.2）。',
+      '兩接頭皆乾燥，依 E.4 a) 裝配：滑動型先施加 26.5~27.5 N 軸向推力，再於維持推力下以 ≤ 0.10 N·m 扭矩旋轉 ≤ 90°；鎖定型先將套環旋至 0.08~0.12 N·m 扭矩，再於維持扭矩下施加 26.5~27.5 N 軸向推力；皆維持 5~6 秒後釋放。',
+      '維持組裝狀態靜置至少 48 小時，除非應用標準另有規定（E.4 b；計時精度 ±10 min，E.3.4）。',
+      '執行應用標準規定之洩漏測試確認仍能密封，該洩漏測試之預處理可免除（E.4 c；ISO 80369-7 6.3：依 6.1.1，即 Annex B 或 Annex C）。'
     ],
     acceptanceCriteriaZh: [
-      '【法定允收標準】完成至少 48 小時應力載荷後，通過母標準指定之流體洩漏測試（如 ISO 80369-7 條文 6.1.1）。',
-      '【試驗報告記載】依條文 E.5 記錄任何觀察到的異常特徵（如裂紋），但法定判定依據以流體密封性測試結果為準。'
+      '【法定允收標準】靜置至少 48 小時後，通過應用標準指定之洩漏測試（ISO 80369-7 6.3：符合 6.1.1）。',
+      '【試驗報告記載】依 E.5 記錄觀察到之異常特徵（如裂紋）及所用洩漏測試方法與結果；法定判定以洩漏測試結果為準。'
     ],
     commonNonConformancesZh: [
       'PC 材質殘留內應力高，於 48 小時靜置期間受裝配過盈應力作用發生延遲性爆裂。'
     ],
-    regulatoryTipZh: '標準明訂僅在乾燥空氣中靜置；若臨床需接觸脂質或消毒酒精，應額外進行耐化學介質應力龜裂 (ESCR) 評估，兩者不可混為一談。'
+    regulatoryTipZh: '標準程序為乾燥裝配後靜置，未規定任何化學介質；若臨床需接觸脂質或消毒劑，應另行評估耐化學應力龜裂 (ESCR)，兩者不可混為一談。',
+    testProcedureStepsEn: [
+      'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (E.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (E.2.2).',
+      'Assemble both connectors dry per E.4 a): slip – apply 26.5–27.5 N axial force, then, keeping the force, rotate ≤ 90° at ≤ 0.10 N·m; lock – rotate the collar to 0.08–0.12 N·m, then, keeping the torque, apply 26.5–27.5 N axial force; hold 5–6 s and release.',
+      'Leave the connectors assembled for not less than 48 h unless the application part specifies otherwise (E.4 b; timing accuracy ±10 min, E.3.4).',
+      'Confirm that the connection seals by the leakage test of the application part; its preconditioning need not be performed (E.4 c; ISO 80369-7 6.3: per 6.1.1, i.e. Annex B or Annex C).'
+    ],
+    acceptanceCriteriaEn: [
+      'Statutory acceptance: after not less than 48 h the connection passes the leakage test of the application part (ISO 80369-7 6.3: meets 6.1.1).',
+      'Test report: record unusual features observed (e.g. cracks), the leakage test method used and its results per E.5; the leakage result is the acceptance criterion.'
+    ]
   },
   'iso7-annex-c': {
     id: 'iso7-annex-c',
@@ -1491,13 +1786,13 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       assemblyTorqueNm: '0.08 N·m - 0.12 N·m (Lock) / ≤ 0.10 N·m (Slip 微旋 ≤90°)',
       assemblyAxialForceN: '26.5 N - 27.5 N',
       holdTimeHours: '≥ 48 小時',
-      temperatureC: '15°C - 30°C (建議 23 ± 2°C)',
+      temperatureC: '15°C - 30°C',
       media: '乾燥室溫空氣環境 (15°C - 30°C, 10% - 70% RH)'
     },
     fixtureRequiredZh: '公鎖配 Fig.C.1 / 母鎖配 Fig.C.4 ｜ 公滑配 Fig.C.5 / 母滑配 Fig.C.2',
     testProcedureStepsZh: [
       '依標準預裝配程序將受測物裝配於 Annex C 參考金屬夾具上（鎖定型先旋至 0.08~0.12 N·m 扭矩再施加 26.5~27.5 N 推力；滑動型先施加 26.5~27.5 N 推力再以 ≤0.10 N·m 扭矩微旋 ≤90°，維持 5~6 秒後釋放）。',
-      '於 15°C~30°C 室溫空氣環境（建議標準 23 ± 2°C, 50% RH）下組裝靜置保持至少 48 小時。',
+      '於 15°C~30°C、RH 10%~70% 環境下維持組裝狀態靜置至少 48 小時（ISO 80369-20 E.2.2、E.4 b）。',
       '依條文 6.1.1 規定進行正壓流體洩漏測試（6.1.2 氣壓正壓衰減 或 6.1.3 正壓液體落滴）驗證密封性（註：法規嚴格排除 6.2 負壓測試，因負壓會使微裂紋閉合導致誤判）。'
     ],
     acceptanceCriteriaZh: [
@@ -1530,7 +1825,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '檢測鎖定螺紋牙深、Pitch (2.5mm) 及耳翼厚度。'
     ],
     acceptanceCriteriaZh: [
-      '所有幾何尺寸需 100% 落在 ISO 80369-7 Fig.B.1~B.6 公差範圍內。'
+      '所有幾何尺寸需 100% 落在 ISO 80369-7 Fig./Table B.1~B.8 公差範圍內。'
     ],
     commonNonConformancesZh: [
       '射出成型保壓不足致 6% 錐度角度偏離，產生局部過盈與單點洩漏。'
@@ -1549,19 +1844,33 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     objectiveZh: '確保血管用魯爾接頭絕不可能與腸餵 (-3)、神經軸麻醉 (-6) 等其他醫療管路接頭發生實質物理連接。',
     appliesToZh: '所有小口徑醫療連接器',
     quantitativeConditions: {},
-    fixtureRequiredZh: '3D CAD 碰撞防呆模型與物理互接試驗機',
+    fixtureRequiredZh: 'Annex C 參考接頭 Fig.C.1、C.2、C.4、C.5（Clause 4.1）',
     testProcedureStepsZh: [
-      '建立 ISO 80369 家族接頭之 3D CAD 空間包絡面。',
-      '執行軟體虛擬對接與碰撞干涉分析。',
-      '使用 50 N 物理對力進行強制卡入測試。'
+      '依 ISO 80369-1:2018 Annex B 評估非互接特性（試驗參數依 ISO 80369-1，本系統未收錄其原文）。',
+      '非互接特性評估使用 Annex C 參考接頭 (Fig.C.1、C.2、C.4、C.5)（Clause 4.1）。',
+      '器材或配件若具魯爾接頭特徵，應將其納入驗證；必要時將接頭安裝於器材上以證明符合 ISO 80369-1:2018 Annex B（Clause 4.1）。',
+      '4.1 NOTE 1~6 之摘要附錄：器材屬性 Annex D、可用性 Annex E、設計要求 Annex F、設計評估 Annex G、基本原則 Annex H、EU GSPR Annex I。',
+      '4.2：本文件之符合性以型式試驗 (type tests) 判定。'
     ],
     acceptanceCriteriaZh: [
-      '不同領域接頭間無法建立可傳輸流體的密合通路。'
+      '符合 ISO 80369-1:2018 Annex B 之非互接特性要求（Clause 4.1）。',
+      '已知例外：公魯爾接頭與 ISO 80369-6 N1 公接頭可能誤接，Annex G.2.2 評估為可接受風險（Table G.1）。'
     ],
     commonNonConformancesZh: [
       '自訂衍生結構無意中落入 ISO 80369-3 (ENFit) 之包絡線公差。'
     ],
-    regulatoryTipZh: '需於 ISO 14971 風險管理報告中檢附跨領域 Misconnection 危害分析紀錄。'
+    regulatoryTipZh: '需於 ISO 14971 風險管理報告中檢附跨領域 Misconnection 危害分析紀錄，並納入 Annex G Table G.1 之已知可能誤接。',
+    testProcedureStepsEn: [
+      'Evaluate the non-interconnectable characteristics per ISO 80369-1:2018 Annex B (test parameters are in ISO 80369-1, whose text is not included in this tool).',
+      'Use the Annex C reference connectors (Figures C.1, C.2, C.4, C.5) for this evaluation (Clause 4.1).',
+      'Where a medical device or accessory provides Luer connector features, include them in the verification; when necessary install the connector on the device to demonstrate conformance with ISO 80369-1:2018 Annex B (Clause 4.1).',
+      'Summaries referenced by 4.1 NOTE 1–6: device attributes Annex D, usability Annex E, design requirements Annex F, design assessment Annex G, essential principles Annex H, EU GSPR Annex I.',
+      '4.2: conformance with this document is determined by type tests.'
+    ],
+    acceptanceCriteriaEn: [
+      'Meets the non-interconnectable characteristics of ISO 80369-1:2018 Annex B (Clause 4.1).',
+      'Known exception: male Luer to ISO 80369-6 N1 male misconnection is possible and was judged an acceptable risk in Annex G.2.2 (Table G.1).'
+    ]
   },
   'iso20-annex-a': {
     id: 'iso20-annex-a',
