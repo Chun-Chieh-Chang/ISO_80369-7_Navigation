@@ -2,6 +2,32 @@
 
 All notable changes to the ISO 80369-7 & ISO 80369-20 Navigation App will be documented in this file.
 
+## [v8.44.5] - 2026-12-15
+
+### 修正：ISO 80369-20:2024 Annex A~M 全面對齊原文，補齊 Annex L / M
+
+#### 症狀
+「條文橫向對照」Annex A/D/E 列之 ISO 80369-20 欄顯示「Annex J (修訂歷史)」；系統缺 Annex L、M，且多處宣稱 Annex I / J 為 2024 版新增。
+
+#### 根因（逐條對照 `isodoc/ISO_80369-20_2024_en.pdf` 目錄、Foreword 與各附錄原文）
+1. **缺漏**：Annex L（IMDRF 基本原則對照）、Annex M（定義術語索引）無卡片、無對照列。
+2. **錯誤對應**：Annex J 被標為「修訂歷史」；ISO 80369-7 Annex E（可用性要求摘要）被描述為「測試矩陣」；Annex C 列引用不存在之「General Apparatus Section 4」；預裝配推力標為「(Annex J)」、預裝配示意圖標為不存在之「Fig.J.1」。
+3. **版次誤述**：Foreword 僅列 Annex K 為新增試驗方法，並載明 Annex B / D 判定依據由洩漏率改為壓力變化；原說明卻稱「2024 版另增 Annex I / J / K」「Annex B~H 與定量參數兩版一致」。
+4. **Annex J 內容**：原文未規定 n ≥ 30、Shapiro-Wilk 或 95/95；金屬警語原指「金屬製受測接頭不建議測試至失效以免損壞參考接頭」。
+5. **ISO 80369-20 Clause 4**：實為 Table 1 試驗方法索引；預處理條件在各附錄 X.2。
+
+#### 修正
+- 新增 `iso20-annex-l`、`iso20-annex-m` 卡片（中英文；Table L.1 與術語表依原文頁面影像核對），分別掛於主題 13、11。
+- 條文橫向對照新增 ISO 20 Annex I / J / K / L / M 列，可開啟對應完整規格；修正 Clause 4、Annex C、Annex A/D/E 列；無圖面之列不再顯示無關之 Annex B 預覽圖。
+- 版次說明、Annex I 標題、Annex J 主題、ISO 80369-7 Annex E 卡片、ISO 80369-20 Clause 4 卡片、共通裝配步驟卡片依原文改寫；Annex F/G/H 英文標題改為原文用語。
+- 說明性附錄卡片不再顯示「ISO 80369-7 Annex C」檢具標籤。
+
+#### 驗收
+- `tsc --noEmit`：0 errors ✅
+- `vitest run`：72/72 PASS ✅（新增 7 項防回歸測試：A~M 13 個附錄標題逐字比對、抽屜可達、對照列導向、L/M 內容、版次說明、原始碼禁用字串掃描）
+- `vite build`：成功；唯一警告為既有之 chunk size 提示（變更前即存在）✅
+- 瀏覽器實測：中英文對照列與 L / M / Annex E 卡片正確，Annex K 預覽圖載入，Console 0 錯誤 ✅
+
 ## [v8.44.4] - 2026-10-22
 
 ### 修正：參考檢具與引用附錄對齊 ISO 80369-7:2021 原文，主題卡片不再隱藏資訊

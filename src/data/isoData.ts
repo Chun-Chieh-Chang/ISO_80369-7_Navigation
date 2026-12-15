@@ -461,7 +461,7 @@ export const ANNEX_C_FIGURES: Record<string, AnnexCFigureInfo> = {
     svgHighlights: [
       { title: 'Lock 測試拉力', value: '32 ~ 35 N (10-15秒)' },
       { title: 'Slip 測試拉力', value: '23 ~ 25 N (10-15秒)' },
-      { title: '預裝配推力', value: '26.5 ~ 27.5 N (Annex J)' }
+      { title: '預裝配推力', value: '26.5 ~ 27.5 N (F.4 a)' }
     ],
     svgKey: 'ISO20-FIG-F1'
   },
@@ -504,7 +504,7 @@ export const ANNEX_C_FIGURES: Record<string, AnnexCFigureInfo> = {
   },
   'ISO20-J.1': {
     id: 'ISO20-J.1',
-    figureNumber: 'Fig.J.1 (ISO 20)',
+    figureNumber: 'X.4 assembly (ISO 20, schematic)',
     standardOwner: 'ISO 80369-20',
     annexGroup: 'ISO 80369-20',
     name: 'Standard Pre-assembly Torque & Thrust Rig',
@@ -596,17 +596,19 @@ export const ISO20_PRECONDITIONING = {
 /**
  * ISO 80369-7:2021, Clause 2 cites ISO 80369-20:**2015** as a DATED normative
  * reference ("For dated references, only the edition cited applies"), while this
- * tool presents the 2024 edition. Annex letters B to H, the test procedures and
- * every quantitative value used here are unchanged between the two editions;
- * 2024 adds Annex I, J and K. Surfaced in the UI so a report author cites correctly.
+ * tool presents the 2024 edition. Per the 2024 Foreword, the only new test method is
+ * Annex K; Annexes B and D were technically revised (acceptance criterion changed from
+ * leakage rate to pressure change, three mandatory test conditions); the assembly step
+ * of every method annex was editorially revised. Surfaced in the UI so a report author
+ * cites correctly.
  */
 export const ISO20_EDITION_NOTE = {
   citedByIso7: 'ISO 80369-20:2015',
   presentedHere: 'ISO 80369-20:2024',
   noteEn:
-    'ISO 80369-7:2021, Clause 2 cites ISO 80369-20:2015 as a dated normative reference. This tool presents ISO 80369-20:2024; Annexes B-H and all quantitative test parameters are unchanged, and 2024 adds Annexes I, J and K. Note also that Annexes B-K of the 2024 edition are designated informative - the conformance obligation comes from ISO 80369-7:2021, Clause 6.',
+    'ISO 80369-7:2021, Clause 2 cites ISO 80369-20:2015 as a dated normative reference. This tool presents ISO 80369-20:2024. Per its Foreword, the only new test method is Annex K (air leakage during aspiration); Annexes B and D were technically revised (the acceptance criterion changed from leakage rate to pressure change, with three mandatory test conditions: start pressure, test period, test volume); the assembly step of every method annex was editorially revised; and "male"/"female" became "cone"/"socket". The pressure, period and acceptance values for ISO 80369-7 Luer connectors still come from ISO 80369-7:2021, Clause 6. Note also that Annexes B-K of the 2024 edition are designated informative - the conformance obligation comes from ISO 80369-7:2021, Clause 6.',
   noteZh:
-    'ISO 80369-7:2021 Clause 2 以「定版引用」方式引用 ISO 80369-20:2015（定版引用僅該版適用）。本系統呈現 ISO 80369-20:2024：Annex B~H 與所有定量測試參數兩版一致，2024 版另增 Annex I / J / K。另注意 2024 版 Annex B~K 標示為 informative（參考性），強制力來自 ISO 80369-7:2021 Clause 6 之「Check conformance by applying the tests of ISO 80369-20, Annex X」。'
+    'ISO 80369-7:2021 Clause 2 以「定版引用」方式引用 ISO 80369-20:2015（定版引用僅該版適用）。本系統呈現 ISO 80369-20:2024。依其 Foreword，唯一新增之試驗方法為 Annex K（抽吸過程空氣洩漏）；Annex B 與 D 為重大技術修訂（判定依據由洩漏率改為壓力變化，並定義起始壓力、測試期間、測試容積三項強制測試條件）；各方法附錄之裝配步驟為編輯性修訂；用語 male / female 改為 cone / socket。ISO 80369-7 魯爾接頭之壓力、時間與判定值仍依 ISO 80369-7:2021 Clause 6。另注意 2024 版 Annex B~K 標示為 informative（參考性），強制力來自 ISO 80369-7:2021 Clause 6 之「Check conformance by applying the tests of ISO 80369-20, Annex X」。'
 };
 
 export const ISO20_REPORT_ELEMENT_COUNTS: Array<{

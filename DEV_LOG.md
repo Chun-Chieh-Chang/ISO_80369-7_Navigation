@@ -1,6 +1,44 @@
 # 開發日誌 (DEV_LOG)
 
 ---
+## 版本：v8.44.5 ISO 80369-20:2024 Annex A~M 全面查證與補齊 (2026-12-15)
+
+### 需求來源
+使用者指出 ISO 80369-20 原文附錄範圍為 Annex A~M，本系統似有缺漏，要求全面查證並全部修正。
+
+### 1. 診斷與根因 (RCA)
+以 `pdftotext` 抽出原文目錄、Foreword、Annex A~M 全文，並將 Annex L、M 頁面轉影像核對表格：
+1. Annex L、M 完全缺漏（卡片、對照列、主題連結皆無）。
+2. 對照表 Annex A/D/E 列 ISO 20 欄誤植「Annex J (修訂歷史)」；ISO 80369-7 Annex E 實為可用性要求摘要（E.1~E.5），卻被描述為測試矩陣。
+3. 版次：Foreword 只列 Annex K 為新增；Annex B / D 有重大技術修訂（壓力變化取代洩漏率）。前版 v8.44.4 稱「Annex I 為 2024 新增」與「B~H 參數兩版一致」，本版更正。
+4. 引用不存在之條文/圖號：「General Apparatus Section 4」「General Procedure」「(Annex J)」「Fig.J.1」。
+5. Annex J 主題含原文未規定之 n ≥ 30、Shapiro-Wilk、95/95，金屬警語誤讀。
+6. ISO 80369-20 Clause 4 卡片誤稱預處理條件出自 Clause 4。
+7. 對照表中無圖之列預覽預設顯示 Annex B 圖（`getClauseSvgKey` default）。
+
+### 2. 矯正與預防措施 (CAPA)
+- 新增 Annex L / M 卡片與 5 個 ISO 20 專屬對照列（列 id 前綴 `ISO20 `，由 `findTopicForClause` / `resolveMatrixRowTarget` 經 `relatedISO20Annexes` 解析）。
+- `resolveTopicClauses` 可解析 ISO 80369-20 Clause 1~3 卡片；共通裝配步驟改以 `ISO20_ASSEMBLY_STEP_LABEL` 精確比對，取代 `/section 4|general/` 模糊比對。
+- **預防**：`isoConformance.test.ts` 鎖定 A~M 原文標題、抽屜可達性、對照列導向、Table L.1 / Annex M 內容、版次說明，並掃描原始碼禁用字串（修訂歷史、Section 4、(Annex J)、Fig.J.1、Annex I 2024 新增、Annex E 測試矩陣）。已驗證此規則對 v8.44.4 原始碼會失敗。
+
+### 3. 修改檔案 (MECE)
+1. [src/data/isoTopicsData.ts](src/data/isoTopicsData.ts)：[MODIFY] 新增 Annex L / M 卡片；修正主題 9 / 8 / 11 / 12 / 13、ISO 7 Annex E、ISO 20 Clause 4、Annex F/G/H/I、共通裝配步驟。
+2. [src/data/isoData.ts](src/data/isoData.ts)：[MODIFY] 版次說明、F.1 預裝配引用、預裝配示意圖編號。
+3. [src/utils/i18nHelpers.ts](src/utils/i18nHelpers.ts)：[MODIFY] 對應英文內容。
+4. [src/components/ClauseComparisonMatrix.tsx](src/components/ClauseComparisonMatrix.tsx)：[MODIFY] 新增 5 列、修正 3 列、無圖列隱藏預覽。
+5. [src/hooks/useClauseDetailDrawer.ts](src/hooks/useClauseDetailDrawer.ts)：[MODIFY] ISO 20 列與條文解析。
+6. [src/utils/isoHelpers.ts](src/utils/isoHelpers.ts)：[MODIFY] ISO 20 列圖面對應。
+7. [src/components/ClauseDetailDrawer.tsx](src/components/ClauseDetailDrawer.tsx)：[MODIFY] 說明性附錄不顯示 Annex C 標籤。
+8. [src/utils/isoConformance.test.ts](src/utils/isoConformance.test.ts)、[src/utils/isoHelpers.test.ts](src/utils/isoHelpers.test.ts)：[MODIFY] 新增 7 項測試、主題解析改用 `resolveTopicClauses`。
+9. [CHANGELOG.md](CHANGELOG.md)、[README.md](README.md)、[package.json](package.json)、[package-lock.json](package-lock.json)：[MODIFY] 版本 8.44.5。
+
+### 4. 確認結果 (Validation)
+- `npm run lint`：0 錯誤 PASS
+- `npm run test`：72/72 PASS
+- `npm run build`：成功（既有 chunk size 警告，變更前後皆存在）
+- 瀏覽器：對照表 7 個附錄列中英文正確；Annex L / M / ISO 7 Annex E 完整規格正確開啟；Annex K 預覽載入 Figure K.1；Console 0 錯誤。
+
+---
 ## 版本：v8.44.4 參考檢具與引用附錄對齊 ISO 80369-7:2021，主題卡片不再隱藏資訊 (2026-10-22)
 
 ### 需求來源

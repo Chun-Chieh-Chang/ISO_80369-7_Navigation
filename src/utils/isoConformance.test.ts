@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import { ISO_CLAUSES, ANNEX_C_FIGURES, ISO20_REPORT_ELEMENT_COUNTS, ISO20_MANDATORY_REPORT_ITEMS } from '../data/isoData';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { ISO_CLAUSES, ANNEX_C_FIGURES, ISO20_REPORT_ELEMENT_COUNTS, ISO20_MANDATORY_REPORT_ITEMS, ISO20_EDITION_NOTE } from '../data/isoData';
 import { ISO_TOPICS, STANDARD_CLAUSE_DETAILS } from '../data/isoTopicsData';
 import {
   getRequiredReferenceConnector,
@@ -8,7 +10,7 @@ import {
   formatPreAssembly,
   ISO7_CLAUSE_REFERENCE_CONNECTORS
 } from './isoHelpers';
-import { findTopicForClause, resolveTopicClauses, resolveDefaultClauseId } from '../hooks/useClauseDetailDrawer';
+import { findTopicForClause, resolveTopicClauses, resolveDefaultClauseId, resolveMatrixRowTarget, ISO20_ROW_PREFIX } from '../hooks/useClauseDetailDrawer';
 import { getClauseTitle, getClauseObjective, getClauseTestProcedureSteps, getClauseAcceptanceCriteria } from './i18nHelpers';
 import { TestClauseId } from '../types';
 
@@ -411,5 +413,107 @@ describe('No surface presents the lock-only pre-assembly as universal', () => {
     expect(en.indexOf('Collar torque')).toBeLessThan(en.indexOf('axial force'));
     const enSlip = formatPreAssembly('slip', true);
     expect(enSlip.indexOf('Axial force')).toBeLessThan(enSlip.indexOf('rotate'));
+  });
+});
+
+describe('ISO 80369-20:2024 annex coverage A - M', () => {
+  // Annex titles as printed in the table of contents of ISO 80369-20:2024.
+  const ANNEX_TITLES: Record<string, string> = {
+    A: 'Rationale and guidance',
+    B: 'Leakage by pressure decay test method',
+    C: 'Falling drop positive-pressure liquid leakage test method',
+    D: 'Subatmospheric-pressure air leakage test method',
+    E: 'Stress cracking test method',
+    F: 'Resistance to separation from axial load test method',
+    G: 'Resistance to separation from unscrewing test method',
+    H: 'Resistance to overriding test method',
+    I: 'Disconnection by unscrewing test method',
+    J: 'Modification of the test methods to generate variable data for statistical analysis',
+    K: 'Air leakage during aspiration test method',
+    L: 'Reference to the IMDRF essential principles',
+    M: 'Alphabetized index of defined terms'
+  };
+  const LETTERS = Object.keys(ANNEX_TITLES);
+
+  it('every annex A - M has a clause record whose English title carries the ISO title verbatim', () => {
+    expect(LETTERS).toHaveLength(13);
+    LETTERS.forEach(letter => {
+      const d = STANDARD_CLAUSE_DETAILS[`iso20-annex-${letter.toLowerCase()}`];
+      expect(d, `Annex ${letter} missing`).toBeDefined();
+      expect(d.clauseNumber).toBe(`Annex ${letter}`);
+      expect(d.standard).toBe('ISO 80369-20:2024');
+      expect(getClauseTitle(d, true).toLowerCase(), `Annex ${letter}`).toContain(ANNEX_TITLES[letter].toLowerCase());
+    });
+  });
+
+  it('every annex A - M opens from at least one topic in the drawer', () => {
+    const reachable = new Set(ISO_TOPICS.flatMap(t => resolveTopicClauses(t).map(c => c.id)));
+    LETTERS.forEach(letter => expect(reachable, `Annex ${letter}`).toContain(`iso20-annex-${letter.toLowerCase()}`));
+  });
+
+  it('comparison-matrix rows for annexes ISO 80369-7 does not cite open their own annex tab', () => {
+    ['I', 'J', 'K', 'L', 'M'].forEach(letter => {
+      const rowId = `${ISO20_ROW_PREFIX}Annex ${letter}`;
+      const topic = findTopicForClause(rowId);
+      expect(topic, rowId).toBeDefined();
+      const target = resolveMatrixRowTarget(rowId);
+      expect(target, rowId).toBe(`iso20-annex-${letter.toLowerCase()}`);
+      expect(resolveTopicClauses(topic!).map(c => c.id), rowId).toContain(target);
+    });
+  });
+
+  it('Annex L maps essential principles 5.3.3, 5.5.1 and 5.5.5 to Clause 4 and Annexes B to K', () => {
+    const steps = getClauseTestProcedureSteps(STANDARD_CLAUSE_DETAILS['iso20-annex-l'], true);
+    expect(steps).toHaveLength(3);
+    ['5.3.3', '5.5.1', '5.5.5'].forEach((ep, i) => {
+      expect(steps[i].startsWith(ep)).toBe(true);
+      expect(steps[i]).toContain('Clause 4, Annexes B to K');
+      expect(steps[i]).toContain('partially covered');
+    });
+  });
+
+  it('Annex M lists the 13 defined terms with their sources', () => {
+    const text = getClauseTestProcedureSteps(STANDARD_CLAUSE_DETAILS['iso20-annex-m'], true).join('\n');
+    [
+      'accessory 3.1', 'application 3.2', 'cone 3.3', 'connection 3.4', 'connector 3.5', 'small-bore 3.17',
+      'socket 3.18', 'test method 3.19', 'manufacturer 3.9', 'medical device 3.10', 'procedure 3.13',
+      'risk 3.18', 'type test 3.1'
+    ].forEach(term => expect(text).toContain(term));
+  });
+
+  it('the edition note names Annex K as the only new test method', () => {
+    for (const note of [ISO20_EDITION_NOTE.noteEn, ISO20_EDITION_NOTE.noteZh]) {
+      expect(note).toContain('Annex K');
+      expect(note).not.toMatch(/Annex(es)? I\s*[,/、]|Annex I \/ J|I, J and K/);
+    }
+    expect(ISO20_EDITION_NOTE.noteEn).toContain('Annexes B and D were technically revised');
+  });
+});
+
+describe('No source text misstates ISO 80369-20 annexes', () => {
+  const SRC = join(__dirname, '..');
+  const files: string[] = [];
+  const walk = (dir: string) => readdirSync(dir).forEach(name => {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) walk(full);
+    else if (/\.(ts|tsx)$/.test(name) && !/\.test\.ts$/.test(name)) files.push(full);
+  });
+  walk(SRC);
+
+  const BANNED: Array<[RegExp, string]> = [
+    [/修訂歷史|Revision History/, 'ISO 80369-20 has no revision-history annex'],
+    [/General Apparatus Section 4|General (Test )?Procedure'/, 'ISO 80369-20 has no general apparatus/procedure clause'],
+    [/\(Annex J\)/, 'Annex J is the statistical annex, not the assembly step'],
+    [/Fig(ure)?\.? ?J\.1/, 'ISO 80369-20 Annex J has no figure'],
+    [/Annex I(?![\s/]*K)(?:(?!Annex)[^\n]){0,40}(2024 ?(版)?新增|new in 2024|added in the 2024)|2024 ?(版)?新增 ?Annex I|2024 adds Annex I/, 'Annex I is not new in 2024'],
+    [/測試要求矩陣|Summary of Testing Requirements|性能測試要求總覽/, 'ISO 80369-7 Annex E is the usability requirements summary']
+  ];
+
+  it('scans every non-test source file', () => {
+    expect(files.length).toBeGreaterThan(10);
+    files.forEach(file => {
+      const text = readFileSync(file, 'utf-8');
+      BANNED.forEach(([re, why]) => expect(re.test(text), `${file}: ${why}`).toBe(false));
+    });
   });
 });

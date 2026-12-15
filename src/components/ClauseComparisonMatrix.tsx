@@ -5,7 +5,7 @@ import { ISOStandardFigureRenderer } from './ISOStandardFigureRenderer';
 import { getClauseSvgKey, getAnnexCFigure, formatClauseFixtureMatrix, formatPreAssemblyForClause, formatPreAssemblyBothTypes } from '../utils/isoHelpers';
 import { useLanguage } from '../i18n/LanguageContext';
 import { ClauseDetailDrawer } from './ClauseDetailDrawer';
-import { useClauseDetailDrawer, findTopicForClause } from '../hooks/useClauseDetailDrawer';
+import { useClauseDetailDrawer, findTopicForClause, ISO20_ROW_PREFIX } from '../hooks/useClauseDetailDrawer';
 import { Table, Search, FileSpreadsheet, Filter, Info, CheckCircle2, AlertTriangle, ArrowUpDown, ChevronDown, ChevronUp, Eye, Sparkles, BookOpen } from 'lucide-react';
 import ExcelJS from 'exceljs';
 
@@ -121,7 +121,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
         id: 'Clause 4',
         title: isEn ? 'Clause 4 General & Pre-assembly Procedure' : 'Clause 4 通用要求與預裝配程序 (General & Pre-assembly)',
         iso7: 'Clause 4',
-        iso20: 'Clause 4 & General Procedure',
+        iso20: isEn ? 'B.4–I.4, K.4 (assembly step of each annex)' : 'B.4–I.4、K.4 (各附錄裝配步驟)',
         category: 'assembly',
         categoryZh: isEn ? 'Assembly' : '裝配',
         type: isEn ? 'Lock & Slip' : 'Lock & Slip',
@@ -264,7 +264,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
         id: 'Annex C',
         title: isEn ? 'Annex C Standard Reference Connectors' : 'Annex C 金屬標準參考連接器 (Reference Connectors)',
         iso7: 'Annex C (Figures C.1~C.6)',
-        iso20: 'General Apparatus Section 4',
+        iso20: isEn ? 'X.3.2 of Annexes B–I, K (reference connector per application part)' : 'Annex B~I、K 之 X.3.2 (依應用標準指定參考接頭)',
         category: 'assembly',
         categoryZh: isEn ? 'Fixtures' : '夾具',
         type: 'Fig.C.1 ~ Fig.C.6',
@@ -279,9 +279,9 @@ export const ClauseComparisonMatrix: React.FC = () => {
       },
       {
         id: 'Annex A/D/E',
-        title: isEn ? 'Annex A / D / E Rationales, Non-interchangeability & Test Matrix' : 'Annex A / D / E 原理說明、防錯評估與測試總覽',
+        title: isEn ? 'Annex A / D / E Rationale, Device Assessment & Usability Summary' : 'Annex A / D / E 原理說明、器材評估與可用性要求摘要',
         iso7: 'Annex A, D, E',
-        iso20: isEn ? 'Annex J (Revision History)' : 'Annex J (修訂歷史)',
+        iso20: isEn ? 'Annex A (Rationale and guidance)' : 'Annex A (原理與指引)',
         category: 'general',
         categoryZh: isEn ? 'General' : '一般',
         type: isEn ? 'All Connectors' : '所有接頭',
@@ -291,8 +291,93 @@ export const ClauseComparisonMatrix: React.FC = () => {
         testTorque: '-',
         holdTime: '-',
         fixture: isEn ? 'Regulatory Guidance & Standards Register' : '法規綜合說明文件',
-        criteria: isEn ? 'Clinical rationales (Annex A), 3D non-interchangeability CAD evaluation (Annex D), and test matrix (Annex E)' : '提供測試參數臨床原理 (Annex A)、跨領域 3D 碰撞防誤接評估 (Annex D) 及完整測試矩陣 (Annex E)',
+        criteria: isEn ? 'ISO 80369-7: rationale (Annex A), assessment of devices and their connection attributes (Annex D), usability requirements summary: user profile, use scenarios, use environments (Annex E). ISO 80369-20 Annex A: rationale for each test method.' : 'ISO 80369-7：原理說明 (Annex A)、醫療器材及其連接屬性評估 (Annex D)、可用性要求摘要：使用者輪廓、使用情境、使用環境 (Annex E)。ISO 80369-20 Annex A：各試驗方法之原理與指引。',
         risk: isEn ? 'Missing scientific justifications in risk management files' : '風險管理文件中漏引 Annex A 科學說明'
+      },
+      {
+        id: `${ISO20_ROW_PREFIX}Annex I`,
+        title: isEn ? 'Annex I Disconnection by Unscrewing (not cited by ISO 80369-7)' : 'Annex I 旋鬆拆卸測試 (ISO 80369-7 未引用)',
+        iso7: isEn ? '— (not cited)' : '— (未引用)',
+        iso20: 'Annex I',
+        category: 'mechanical',
+        categoryZh: isEn ? 'Supplementary' : '補充參考',
+        type: isEn ? 'Per application part' : '依應用標準',
+        assemblyTorque: isEn ? 'Per I.4 a): lock / slip, as in the Clause 4 row' : '依 I.4 a)：鎖定型 / 滑動型，同 Clause 4 列',
+        testPressure: '-',
+        testForce: '-',
+        testTorque: isEn ? 'Increasing to separation; record peak' : '漸增至分離，記錄峰值',
+        holdTime: isEn ? 'Rest 10–15 min after assembly' : '裝配後靜置 10–15 分鐘',
+        fixture: isEn ? 'Reference connector per application part; torque means ≥ 0.24 N·m (I.3.4)' : '依應用標準之參考接頭；扭矩量測能力 ≥ 0.24 N·m (I.3.4)',
+        criteria: isEn ? 'Peak unscrewing torque must not exceed the limit of the application part. ISO 80369-7:2021 sets no limit; clause 6.5 uses Annex G.' : '峰值旋鬆扭矩不得超過應用標準上限；ISO 80369-7:2021 未規定上限，6.5 仍依 Annex G。',
+        risk: isEn ? 'Using Annex I in place of Annex G for clause 6.5' : '誤以 Annex I 取代 6.5 規定之 Annex G'
+      },
+      {
+        id: `${ISO20_ROW_PREFIX}Annex J`,
+        title: isEn ? 'Annex J Variable Data for Statistical Analysis' : 'Annex J 試驗方法修改為變量數據以進行統計分析',
+        iso7: isEn ? '— (optional for 6.1, 6.2, 6.4–6.6)' : '— (可選用於 6.1、6.2、6.4~6.6)',
+        iso20: 'Annex J',
+        category: 'general',
+        categoryZh: isEn ? 'General' : '一般',
+        type: isEn ? 'All Connectors' : '所有接頭',
+        assemblyTorque: '-',
+        testPressure: '-',
+        testForce: '-',
+        testTorque: '-',
+        holdTime: '-',
+        fixture: isEn ? 'Apparatus of the original method; statistics software' : '同原試驗方法裝置；統計軟體',
+        criteria: isEn ? 'Normality per ISO 5479; one-sided tolerance limit x̄ ± k·s per ISO 16269-6:2014 must meet the application-part limit (J.2, J.3).' : '依 ISO 5479 檢驗常態性；依 ISO 16269-6:2014 計算單側容許限 x̄ ± k·s，須符合應用標準判定值 (J.2、J.3)。',
+        risk: isEn ? 'Testing metal connectors to failure can damage the reference connector' : '金屬受測接頭測試至失效可能損壞參考接頭'
+      },
+      {
+        id: `${ISO20_ROW_PREFIX}Annex K`,
+        title: isEn ? 'Annex K Air Leakage During Aspiration (new in 2024; not cited by ISO 80369-7)' : 'Annex K 抽吸過程空氣洩漏 (2024 新增；ISO 80369-7 未引用)',
+        iso7: isEn ? '— (not cited; 6.2 uses Annex D)' : '— (未引用；6.2 依 Annex D)',
+        iso20: 'Annex K',
+        category: 'leakage',
+        categoryZh: isEn ? 'Supplementary' : '補充參考',
+        type: isEn ? 'Per application part' : '依應用標準',
+        assemblyTorque: isEn ? 'Per K.4 b): lock / slip, as in the Clause 4 row' : '依 K.4 b)：鎖定型 / 滑動型，同 Clause 4 列',
+        testPressure: isEn ? 'Sub-atmospheric, per application part' : '負壓，依應用標準',
+        testForce: '-',
+        testTorque: '-',
+        holdTime: isEn ? 'Test period per application part (after ≤ 20 s settling)' : '依應用標準 (初始氣泡 ≤ 20 秒停止後計時)',
+        fixture: isEn ? 'Transparent water vessel above the connector, vacuum source, gauge ±1 % (Figure K.1)' : '接頭上方透明水槽、真空源、±1% 壓力計 (Figure K.1)',
+        criteria: isEn ? 'No continuous stream of bubbles during the test period (K.4 f).' : '測試期間無連續氣泡流 (K.4 f)。',
+        risk: isEn ? 'Using Annex K in place of Annex D for clause 6.2' : '誤以 Annex K 取代 6.2 規定之 Annex D'
+      },
+      {
+        id: `${ISO20_ROW_PREFIX}Annex L`,
+        title: isEn ? 'Annex L Reference to the IMDRF Essential Principles' : 'Annex L IMDRF 基本原則對照',
+        iso7: isEn ? '— (ISO 80369-7 Annex H / I are its own equivalents)' : '— (ISO 80369-7 另有 Annex H / I 對照)',
+        iso20: 'Annex L (Table L.1)',
+        category: 'general',
+        categoryZh: isEn ? 'General' : '一般',
+        type: isEn ? 'All Connectors' : '所有接頭',
+        assemblyTorque: '-',
+        testPressure: '-',
+        testForce: '-',
+        testTorque: '-',
+        holdTime: '-',
+        fixture: isEn ? 'Regulatory documentation' : '法規文件',
+        criteria: isEn ? 'Essential principles 5.3.3, 5.5.1, 5.5.5 (IMDRF/GRRP WG/N47:2018) → Clause 4, Annexes B to K; each only partially covered.' : 'IMDRF/GRRP WG/N47:2018 基本原則 5.3.3、5.5.1、5.5.5 → Clause 4、Annex B~K；皆僅部分涵蓋。',
+        risk: isEn ? 'Claiming full coverage of these principles from ISO 80369-20 alone' : '僅憑 ISO 80369-20 宣稱完全符合上述基本原則'
+      },
+      {
+        id: `${ISO20_ROW_PREFIX}Annex M`,
+        title: isEn ? 'Annex M Alphabetized Index of Defined Terms' : 'Annex M 定義術語字母索引',
+        iso7: isEn ? '— (ISO 80369-7 Annex J is its own index)' : '— (ISO 80369-7 另有 Annex J 術語索引)',
+        iso20: 'Annex M',
+        category: 'general',
+        categoryZh: isEn ? 'General' : '一般',
+        type: isEn ? 'All Connectors' : '所有接頭',
+        assemblyTorque: '-',
+        testPressure: '-',
+        testForce: '-',
+        testTorque: '-',
+        holdTime: '-',
+        fixture: isEn ? 'Regulatory documentation' : '法規文件',
+        criteria: isEn ? '13 defined terms: type test (3.1) defined here; others from ISO 80369-1 and ISO 14971:2019.' : '13 個定義術語：type test (3.1) 為本標準定義；其餘引自 ISO 80369-1 與 ISO 14971:2019。',
+        risk: isEn ? 'Using the 2015 male / female terms instead of cone / socket' : '沿用 2015 版 male / female 用語而非 cone / socket'
       }
     ];
   }, [language]);
@@ -466,8 +551,8 @@ export const ClauseComparisonMatrix: React.FC = () => {
       {/* Responsive Dual Layout */}
       <div className="space-y-4 md:hidden">
           {filteredClauses.map((clause) => {
-            const isExpanded = expandedClauseId === clause.id;
             const svgKey = getClauseSvgKey(clause.id);
+            const isExpanded = expandedClauseId === clause.id && Boolean(svgKey);
             const figInfo = getAnnexCFigure(svgKey);
 
             return (
@@ -492,14 +577,14 @@ export const ClauseComparisonMatrix: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-1.5 shrink-0">
-                    <button
+                    {svgKey && <button
                       onClick={() => setExpandedClauseId(isExpanded ? null : clause.id)}
                       className="p-2 bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-xl text-xs font-bold shrink-0 flex items-center space-x-1 border border-blue-200 cursor-pointer min-h-[36px]"
                     >
                       <Eye className="w-3.5 h-3.5" />
                       <span className="hidden sm:inline">{isExpanded ? t.figureTier.quickClose : t.figureTier.quickLabel}</span>
                       <span className="sm:hidden">{isExpanded ? t.figureTier.quickCloseShort : t.figureTier.quickLabelShort}</span>
-                    </button>
+                    </button>}
                     {findTopicForClause(clause.id) && (
                       <button
                         onClick={() => drawer.openClause(clause.id)}
@@ -643,8 +728,8 @@ export const ClauseComparisonMatrix: React.FC = () => {
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-700">
               {filteredClauses.map((clause) => {
-                const isExpanded = expandedClauseId === clause.id;
                 const svgKey = getClauseSvgKey(clause.id);
+                const isExpanded = expandedClauseId === clause.id && Boolean(svgKey);
                 const figInfo = getAnnexCFigure(svgKey);
 
                 return (
@@ -725,7 +810,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                         {clause.criteria}
                       </td>
                       <td className="py-3 px-4 text-center">
-                        <button
+                        {svgKey && <button
                           onClick={(e) => {
                             e.stopPropagation();
                             setExpandedClauseId(isExpanded ? null : clause.id);
@@ -739,7 +824,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                           <Eye className="w-3.5 h-3.5" />
                           <span>{isExpanded ? t.figureTier.quickCloseShort : t.figureTier.quickLabelShort}</span>
                           {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-                        </button>
+                        </button>}
                         {findTopicForClause(clause.id) && (
                           <button
                             onClick={(e) => {

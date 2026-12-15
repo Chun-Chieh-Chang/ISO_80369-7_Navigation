@@ -17,6 +17,22 @@ const iso7Key = (clause: string) => `iso7-${clause.toLowerCase().replace(/\s+/g,
 const iso20Key = (annex: string) =>
   `iso20-annex-${annex.replace(/annex\s*/i, '').trim().toLowerCase().replace(/\s+/g, '-')}`;
 
+/** `'Clause 1'` -> `'iso20-clause-1'` (ISO 80369-20 clauses that are not annexes). */
+const iso20ClauseKey = (clause: string) => `iso20-${clause.trim().toLowerCase().replace(/\s+/g, '-')}`;
+
+/**
+ * Label of the cross-annex assembly step (ISO 80369-20:2024 B.4-I.4, K.4). Not a clause
+ * of its own: each method annex repeats it, so it resolves to the synthesized
+ * `iso20-general-procedure` record.
+ */
+export const ISO20_ASSEMBLY_STEP_LABEL = 'Annex B–I, K (X.4 assembly)';
+
+/**
+ * Comparison-matrix rows for ISO 80369-20 annexes that ISO 80369-7:2021 does not cite
+ * (I, J, K, L, M) carry this prefix, so they resolve through `relatedISO20Annexes`.
+ */
+export const ISO20_ROW_PREFIX = 'ISO20 ';
+
 /** First key that exists in STANDARD_CLAUSE_DETAILS, or undefined. */
 const firstKnown = (...keys: string[]) => keys.find(k => Boolean(STANDARD_CLAUSE_DETAILS[k]));
 
@@ -35,10 +51,10 @@ export const resolveTopicClauses = (topic: ISOTopic | null): StandardClauseDetai
   });
 
   topic.relatedISO20Annexes.forEach(a => {
-    const key = firstKnown(iso20Key(a), a);
+    const key = firstKnown(iso20Key(a), iso20ClauseKey(a), a);
     if (key) {
       list.push(STANDARD_CLAUSE_DETAILS[key]);
-    } else if (/section 4|general/i.test(a) && STANDARD_CLAUSE_DETAILS['iso20-general-procedure']) {
+    } else if (a === ISO20_ASSEMBLY_STEP_LABEL && STANDARD_CLAUSE_DETAILS['iso20-general-procedure']) {
       list.push(STANDARD_CLAUSE_DETAILS['iso20-general-procedure']);
     }
   });
@@ -95,12 +111,19 @@ export const resolveDefaultClauseId = (topic: ISOTopic, explicitClauseId?: strin
  * lists it (pre-assembly and the statistical-analysis topic both reference 6.1-6.5).
  */
 export const findTopicForClause = (clauseId: string): ISOTopic | undefined => {
-  const dedicated = ISO_TOPICS.find(
-    t => t.relatedISO7Clauses.length === 1 && t.relatedISO7Clauses[0] === clauseId
-  );
+  const iso20Annex = clauseId.startsWith(ISO20_ROW_PREFIX) ? clauseId.slice(ISO20_ROW_PREFIX.length) : null;
+  const refs = (t: ISOTopic) => (iso20Annex ? t.relatedISO20Annexes : t.relatedISO7Clauses);
+  const id = iso20Annex ?? clauseId;
+  const dedicated = ISO_TOPICS.find(t => refs(t).length === 1 && refs(t)[0] === id);
   if (dedicated) return dedicated;
-  return ISO_TOPICS.find(t => t.relatedISO7Clauses.includes(clauseId));
+  return ISO_TOPICS.find(t => refs(t).includes(id));
 };
+
+/** Drawer tab a comparison-matrix row should open on (ISO 80369-7 clause or ISO 80369-20 annex). */
+export const resolveMatrixRowTarget = (clauseId: string): string | undefined =>
+  clauseId.startsWith(ISO20_ROW_PREFIX)
+    ? firstKnown(iso20Key(clauseId.slice(ISO20_ROW_PREFIX.length)))
+    : firstKnown(iso7Key(clauseId), clauseId);
 
 interface ClauseDetailDrawerController {
   isOpen: boolean;
@@ -128,8 +151,7 @@ export const useClauseDetailDrawer = (): ClauseDetailDrawerController => {
   const openClause = useCallback((clauseId: string) => {
     const owner = findTopicForClause(clauseId);
     if (!owner) return false;
-    const target = firstKnown(iso7Key(clauseId), clauseId);
-    openTopic(owner, target);
+    openTopic(owner, resolveMatrixRowTarget(clauseId));
     return true;
   }, [openTopic]);
 

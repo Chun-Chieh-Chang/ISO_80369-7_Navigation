@@ -285,7 +285,7 @@ export const ISO_TOPICS: ISOTopic[] = [
       { label: '物理機制 Physics', value: '6% 錐面摩擦自鎖力 (Self-locking taper)' }
     ],
     relatedISO7Clauses: ['6.5'],
-    // ISO 80369-7:2021 6.5 cites Annex G only; Annex I (new in ISO 80369-20:2024) is not a conformance route.
+    // ISO 80369-7:2021 6.5 cites Annex G only; Annex I is not a conformance route.
     relatedISO20Annexes: ['Annex G'],
     relatedRefConnectors: ['C.1', 'C.4'],
     engineeringRiskZh: '塑膠材料表面太滑（過度添加潤滑劑或脫模劑），造成靜摩擦係數過低而容易旋鬆。',
@@ -299,8 +299,8 @@ export const ISO_TOPICS: ISOTopic[] = [
         standard: 'ISO 80369-20:2024 Annex G',
         figureType: 'apparatus',
         figureTypeZh: '測試裝置示意圖',
-        descriptionZh: 'ISO 80369-7:2021 6.5 僅引用 ISO 80369-20 Annex G（施加 0.018~0.020 N·m 反向旋鬆扭矩維持 10~15 秒，不得分離）。圖中並列之 Annex I（旋鬆拆卸峰值扭矩）為 2024 版新增方法，ISO 80369-7:2021 未引用亦未規定其上限，不屬於 6.5 符合性測試，僅供易拆性之補充評估。',
-        descriptionEn: 'ISO 80369-7:2021 clause 6.5 cites ISO 80369-20 Annex G only (apply 0.018–0.020 N·m unscrewing torque for 10–15 s; no separation). Annex I (peak disconnection torque), shown alongside, is a method added in the 2024 edition; ISO 80369-7:2021 neither cites it nor sets a limit for it, so it is not part of 6.5 conformance and serves only as a supplementary ease-of-disconnection evaluation.',
+        descriptionZh: 'ISO 80369-7:2021 6.5 僅引用 ISO 80369-20 Annex G（施加 0.018~0.020 N·m 反向旋鬆扭矩維持 10~15 秒，不得分離）。圖中並列之 Annex I（旋鬆拆卸峰值扭矩）為另一試驗方法，ISO 80369-7:2021 未引用亦未規定其上限，不屬於 6.5 符合性測試，僅供易拆性之補充評估。',
+        descriptionEn: 'ISO 80369-7:2021 clause 6.5 cites ISO 80369-20 Annex G only (apply 0.018–0.020 N·m unscrewing torque for 10–15 s; no separation). Annex I (peak disconnection torque), shown alongside, is a different test method; ISO 80369-7:2021 neither cites it nor sets a limit for it, so it is not part of 6.5 conformance and serves only as a supplementary ease-of-disconnection evaluation.',
         selectionReasonZh: '🛠️ [物理測試架設藍圖] 入選原因：本圖展示 6.5 抗旋鬆測試之 Annex G 試驗架構，評估 6% 圓錐靜摩擦自鎖力；Annex I 部分僅供參考，非 ISO 80369-7 要求。',
         selectionReasonEn: '🛠️ [Physical Test Apparatus Blueprint] Rationale: This diagram shows the Annex G test setup for clause 6.5 unscrewing resistance, which evaluates 6% taper static-friction self-locking. The Annex I portion is for reference only and is not required by ISO 80369-7.',
         svgKey: 'ISO20-FIG-G1',
@@ -464,7 +464,7 @@ export const ISO_TOPICS: ISOTopic[] = [
       { label: '表面粗糙度 Surface Finish', value: 'Ra ≤ 0.8', unit: 'μm' }
     ],
     relatedISO7Clauses: ['Annex C'],
-    relatedISO20Annexes: ['General Apparatus Section 4'],
+    relatedISO20Annexes: [],
     relatedRefConnectors: ['C.1', 'C.2', 'C.3', 'C.4', 'C.5', 'C.6'],
     engineeringRiskZh: '誤用非標準的 360° 全螺紋 SML 連接器進行法規測試，雖然極易 Pass，但申報時會被 FDA / TFDA 認定無效並退件！',
     auditFocusZh: '參考金屬夾具的 ISO 17025 外部校正報告、幾何特徵磨損與表面咬合損壞檢查記錄。',
@@ -505,7 +505,7 @@ export const ISO_TOPICS: ISOTopic[] = [
       { label: '機構系統 Mechanism', value: '雙軸線性導軌重錘與定扭矩盤 (S15A 原理)' }
     ],
     relatedISO7Clauses: ['6.1', '6.2', '6.3', '6.4', '6.5', '6.6'],
-    relatedISO20Annexes: ['General Test Procedure'],
+    relatedISO20Annexes: ['Annex B–I, K (X.4 assembly)'],
     relatedRefConnectors: ['C.1', 'C.2', 'C.3', 'C.4', 'C.5', 'C.6'],
     engineeringRiskZh: '人工裝配無法精確同時施加軸向力與扭矩，易產生歪斜傾角（Cocked Assembly）導致密封面受力不均產生假洩漏或螺紋滑牙。',
     auditFocusZh: '檢視實驗室裝配裝置是否具備 27.5N 垂直重錘/線性滑軌與 0.12N·m 扭矩雙軸獨立運作結構，防範手持夾具之偏心誤差。',
@@ -515,7 +515,7 @@ export const ISO_TOPICS: ISOTopic[] = [
         id: 'ISO20-FIG-J1',
         titleZh: '軸向力 (27.5N) 與扭矩 (0.12N·m) 同時施加預裝配裝置原理圖 (Enersol S15A Concept)',
         titleEn: 'Simultaneous Axial Force & Assembly Torque Biaxial Device Schematic',
-        standard: 'ISO 80369-20 General Procedure',
+        standard: 'ISO 80369-20:2024 B.4–I.4, K.4 (assembly step)',
         figureType: 'apparatus',
         figureTypeZh: '測試裝置示意圖',
         descriptionZh: '示範國際標竿 ISO 80369-20 雙軸同時裝配裝置（如 Enersol S15A 原理）。利用垂直低摩擦線性導軌掛載 27.5 N 校正重錘垂直下壓，同時搭配頂部高精度 0.12 N·m 定扭矩輪旋轉，完全消除手持裝配的歪斜與傾角誤差。',
@@ -585,14 +585,15 @@ export const ISO_TOPICS: ISOTopic[] = [
     keyParameters: [
       { label: '適用標準 Target Standard', value: 'ISO 80369-7 Clause 1~3 / ISO 80369-20 Clause 1~3' },
       { label: '引用規範 References', value: 'ISO 80369-1, ISO 80369-20' },
-      { label: '核心術語 Core Terms', value: 'Luer connector, Luer lock, Luer slip, normal use, rated, rigid / semi-rigid material' }
+      { label: '核心術語 Core Terms', value: 'Luer connector, Luer lock, Luer slip, normal use, rated, rigid / semi-rigid material' },
+      { label: '術語索引 Term Index', labelEn: 'Index of Defined Terms', value: 'ISO 80369-20:2024 Annex M (13 terms)' }
     ],
     relatedISO7Clauses: ['Clause 1', 'Clause 2', 'Clause 3'],
-    relatedISO20Annexes: ['Clause 1', 'Clause 2', 'Clause 3'],
+    relatedISO20Annexes: ['Clause 1', 'Clause 2', 'Clause 3', 'Annex M'],
     relatedRefConnectors: [],
     engineeringRiskZh: '產品範疇誤劃分（如將腸胃道餵食接頭誤申報為 ISO 80369-7 血管魯爾），致使法規審查全盤退件。',
     auditFocusZh: '確認醫療器材標籤（Labeling）與使用說明書（IFU）聲稱之預期用途（Intended Use）符合 Clause 1 範疇。',
-    tags: ['Clause 1', 'Clause 2', 'Clause 3', 'Scope', '引用標準', '術語定義']
+    tags: ['Clause 1', 'Clause 2', 'Clause 3', 'Annex M', 'Scope', '引用標準', '術語定義']
   },
   {
     id: 'statistical-analysis-annex-j',
@@ -602,19 +603,19 @@ export const ISO_TOPICS: ISOTopic[] = [
     categoryZh: '通用法規與安全',
     iconName: 'BarChart2',
     shortSummaryZh: '將通過/失敗屬性測試轉化為可統計的連續變量數據，計算 UTL/LTL 容許限與 k 係數，提供量化合規證據（ISO 80369-20:2024 Annex J）。',
-    detailedDescriptionZh: 'ISO 80369-20:2024 Annex J 提供了一種將傳統「Pass/Fail 屬性測試」升級為「測量至失效點（Variable Data）」的先進統計驗證方法。透過測量每個樣品的實際失效值（如最大耐受壓力、最大分離拉力、最大抗旋鬆扭矩），可以計算母體分佈的平均值（Mean）與標準差（SD），進而用統計容許限（Tolerance Limit）係數 k 計算單側上/下公差限（UTL/LTL）。此方法數據遠比傳統 Pass/Fail 判定更具說服力，可大幅減少所需樣本數，並提供更嚴謹的統計合規證明。測試至失效時需特別注意：金屬參考接頭（如 Fig.C.1/C.3）不建議重複使用於破壞性測試，以免損壞法規校正夾具。',
+    detailedDescriptionZh: 'ISO 80369-20:2024 Annex J 提供了一種將傳統「Pass/Fail 屬性測試」升級為「測量至失效點（Variable Data）」的先進統計驗證方法。透過測量每個樣品的實際失效值（如最大耐受壓力、最大分離拉力、最大抗旋鬆扭矩），可以計算母體分佈的平均值（Mean）與標準差（SD），進而用統計容許限（Tolerance Limit）係數 k 計算單側上/下公差限（UTL/LTL）。依 A.2.12，變量數據通常可用較少樣本達到與屬性測試相同之統計檢定力。測試至失效時需特別注意：J.2.2 / J.2.4 / J.2.6 指出，以金屬等材料製成之受測接頭不建議測試至失效，以免損壞參考接頭。',
     keyParameters: [
       { label: '統計方法 Method', value: '容許限分析 (Tolerance Limit Analysis)' },
-      { label: '常態性測試 Normality Test', value: '必須先驗證數據符合常態分佈（如 Shapiro-Wilk）' },
-      { label: '容許限 UTL/LTL', value: '單側公差上限 (Upper Tolerance Limit)' },
-      { label: 'k 係數 k-Factor', value: '依樣本數 n 與信心水準 (95%/99%) 查表決定' },
-      { label: '最小樣本數 Min n', value: '建議 n ≥ 30（提供足夠統計功效）' }
+      { label: '常態性測試 Normality Test', labelEn: 'Normality Test', value: '依 ISO 5479 分析常態性；非常態則轉換或改用無母數法 (J.3.1)' },
+      { label: '容許限 UTL/LTL', labelEn: 'Tolerance Limit UTL/LTL', value: '依 ISO 16269-6:2014 計算單側容許限 x̄ ± k·s (J.3.2)' },
+      { label: 'k 係數 k-Factor', labelEn: 'k-Factor', value: '依 n、信賴水準 (1−α) 與比例 p 查 ISO 16269-6 附錄 C/D 表' },
+      { label: '信賴水準與比例 (1−α), p', labelEn: 'Confidence (1−α) and proportion p', value: '依製造商 SOP 與失效風險決定；標準未規定固定值或最小樣本數' }
     ],
     relatedISO7Clauses: ['6.1', '6.2', '6.4', '6.5', '6.6'],
     relatedISO20Annexes: ['Annex J'],
     relatedRefConnectors: ['C.1', 'C.2', 'C.3', 'C.4', 'C.5', 'C.6'],
-    engineeringRiskZh: '【重要】測試至失效時，金屬夾具承受超規格負載可能導致磨損甚至損壞。ISO 標準明確建議：若金屬參考接頭（如 C.1/C.3）採用高強度鋼製作，通常不建議對金屬件進行破壞性測試；反之，應對受測塑膠件施加漸增負載直至分離，確保夾具安全。',
-    auditFocusZh: '(1) 常態性驗證報告（Normality test p-value）；(2) k 係數查表來源與信賴水準設定；(3) 計算 UTL = Mean + k × SD 之數學推導記錄；(4) 若採用 Annex J 統計分析，測試報告需完整附上原始數據、分佈圖與容許限計算書。',
+    engineeringRiskZh: '【重要】ISO 80369-20 J.2.2 / J.2.4 / J.2.6 指出：以金屬等材料製成之受測接頭不建議測試至失效，因可能損壞參考接頭。對塑膠受測件施加漸增負載至失效時，仍應定期檢查參考接頭磨損。',
+    auditFocusZh: '(1) 常態性驗證報告（ISO 5479）；(2) k 係數查表來源（ISO 16269-6:2014）與信賴水準 (1−α)、比例 p 之 SOP 依據；(3) 計算 UTL = Mean + k × SD 之數學推導記錄；(4) 若採用 Annex J 統計分析，測試報告需完整附上原始數據、分佈圖與容許限計算書。',
     tags: ['Annex J', '統計分析', 'UTL', 'LTL', 'k係數', '容許限', '常態性', '變量數據'],
     figures: []
   },
@@ -625,20 +626,21 @@ export const ISO_TOPICS: ISOTopic[] = [
     category: 'general',
     categoryZh: '通用法規與安全',
     iconName: 'FileText',
-    shortSummaryZh: '彙整 ISO 80369-7 Annex A 原理技術背景、Annex D 跨領域非互換性評估、Annex E 測試要求矩陣，以及 ISO 80369-20 Annex A 原理說明與 2024 版新增之 Annex I / K（非 ISO 80369-7:2021 要求）。',
-    detailedDescriptionZh: '本單元彙整兩份 ISO 規範之附錄說明性章節：ISO 80369-7 Annex A 提供各項性能測試參數（如 300~330 kPa 水壓、32~35 N (Slip 23~25 N) 軸向拉力、0.15~0.17 N·m 扭矩）之科學原理與臨床設計背景；Annex D 詳細規範防誤接物理試驗與 CAD 包絡面評估流程；Annex E 提供完整的測試矩陣彙總。ISO 80369-20 Annex A 為各試驗方法之原理與指引 (Rationale and guidance)；2024 版新增 Annex I（旋鬆拆卸）與 Annex K（抽吸過程空氣洩漏）兩個試驗方法，但 ISO 80369-7:2021 Clause 6 未引用、亦未規定其試驗參數與判定值，故不可作為 ISO 80369-7 符合性證據。',
+    shortSummaryZh: '彙整 ISO 80369-7 Annex A 原理技術背景、Annex D 醫療器材及其連接屬性評估、Annex E 可用性要求摘要，以及 ISO 80369-20 Annex A 原理說明、Annex L IMDRF 基本原則對照，與 ISO 80369-7:2021 未引用之 Annex I / K（Annex K 為 2024 版新增）。',
+    detailedDescriptionZh: '本單元彙整兩份 ISO 規範之附錄說明性章節：ISO 80369-7 Annex A 提供各項性能測試參數（如 300~330 kPa 水壓、32~35 N (Slip 23~25 N) 軸向拉力、0.15~0.17 N·m 扭矩）之科學原理與臨床設計背景；Annex D 說明醫療器材及其連接屬性之評估；Annex E 為魯爾接頭可用性要求摘要（使用者輪廓、使用情境、使用環境）。ISO 80369-20 Annex A 為各試驗方法之原理與指引 (Rationale and guidance)；Annex L 以 Table L.1 將 IMDRF 基本原則 5.3.3 / 5.5.1 / 5.5.5 對應至 Clause 4 與 Annex B~K（皆僅部分涵蓋）。Annex I（旋鬆拆卸）與 Annex K（抽吸過程空氣洩漏，2024 版新增）未被 ISO 80369-7:2021 Clause 6 引用，ISO 80369-7 亦未規定其試驗參數與判定值，故不可作為 ISO 80369-7 符合性證據。',
     keyParameters: [
       { label: '原理附錄 Rationale Annex', value: 'ISO 80369-7 Annex A / ISO 80369-20 Annex A' },
       { label: '評估附錄 Assessment Annex', value: 'ISO 80369-7 Annex D' },
-      { label: '測試矩陣 Summary Matrix', value: 'ISO 80369-7 Annex E' },
+      { label: '可用性要求摘要 Usability Summary', labelEn: 'Usability Requirements Summary', value: 'ISO 80369-7 Annex E' },
+      { label: 'IMDRF 基本原則對照 IMDRF Principles', labelEn: 'IMDRF Essential Principles', value: 'ISO 80369-20 Annex L (Table L.1)' },
       { label: '非 ISO 80369-7 要求 Not cited', labelEn: 'Not cited by ISO 80369-7', value: 'ISO 80369-20 Annex I / Annex K' }
     ],
     relatedISO7Clauses: ['Annex A', 'Annex D', 'Annex E'],
-    relatedISO20Annexes: ['Annex A', 'Annex I', 'Annex K'],
+    relatedISO20Annexes: ['Annex A', 'Annex I', 'Annex K', 'Annex L'],
     relatedRefConnectors: ['C.1', 'C.3', 'C.4', 'C.6'],
     engineeringRiskZh: '進行醫療器材風險管理時未引用 Annex A 原理說明，無法向認證機構（NB）證明測試參數之充足合理性。',
-    auditFocusZh: '確認法規檢驗報告中的測試項目覆蓋率符合 Annex E 彙整矩陣要求。',
-    tags: ['Annex A', 'Annex D', 'Annex E', 'Annex I', 'Annex K', '原理說明', '測試矩陣']
+    auditFocusZh: '確認可用性工程檔案引用 ISO 80369-7 Annex E 之使用者輪廓與使用情境；基本原則對照表引用 ISO 80369-20 Annex L 時，須註明其僅部分涵蓋。',
+    tags: ['Annex A', 'Annex D', 'Annex E', 'Annex I', 'Annex K', 'Annex L', '原理說明', '可用性', 'IMDRF']
   }
 ];
 
@@ -815,24 +817,24 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
     standard: 'ISO 80369-7:2021',
     clauseNumber: 'Annex E',
-    titleEn: 'Summary of Testing Requirements',
-    titleZh: '附錄 E 性能測試要求總覽彙整表',
-    type: 'requirement',
-    typeZh: '法規要求條文',
-    objectiveZh: '提供公母鎖定與滑動魯爾接頭所需執行之測試項目總覽矩陣。',
-    appliesToZh: '測試計畫書 (DVP&R) 設計',
+    titleEn: 'Summary of the Usability Requirements for Luer Connectors (informative)',
+    titleZh: '附錄 E 魯爾接頭可用性要求摘要 (參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: '摘要血管內或皮下應用魯爾接頭之可用性要求：E.1 使用者輪廓 (Table E.1)、E.2 使用情境 (Table E.2)、E.3 使用環境（設施、使用溫度）、E.4 其他屬性、E.5 通用使用者需求。本附錄不含性能測試項目或測試矩陣。',
+    appliesToZh: '可用性工程 (IEC 62366-1) 與風險管理輸入',
     quantitativeConditions: {},
-    fixtureRequiredZh: '測試計畫矩陣表',
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
     testProcedureStepsZh: [
-      '對照 Annex E 確認受測樣品種類（如 Male Lock）需執行的所有測試條文。'
+      '以 Table E.1 / E.2 界定產品之使用者族群與使用情境，作為可用性工程檔案之輸入。'
     ],
     acceptanceCriteriaZh: [
-      '測試計畫完全覆蓋 Annex E 矩陣要求。'
+      '不適用（本附錄不設判定值；性能要求見 ISO 80369-7 Clause 6）。'
     ],
     commonNonConformancesZh: [
-      '漏測部分條文（如公鎖定漏測 6.6 抗過載）。'
+      '誤將 Annex E 當作性能測試矩陣；性能測試項目應依 ISO 80369-7 Clause 6 規劃。'
     ],
-    regulatoryTipZh: '撰寫 DVP&R 測試計畫時之核心對照表。'
+    regulatoryTipZh: '撰寫可用性工程檔案時可引用 Annex E 之使用者輪廓與使用情境；DVP 測試項目則依 Clause 6。'
   },
   'iso20-clause-1': {
     id: 'iso20-clause-1',
@@ -915,10 +917,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: 'Clause 4 通用測試要求與預處理條件',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '規範測試環境溫濕度預處理（20±5°C, 50±10% RH ≥24h，依 ISO 80369-20:2024 原文 Clause 4）與夾具要求。',
+    objectiveZh: 'Clause 4 以 Table 1 列出各試驗方法與對應附錄（Annex B~I、K），說明可依 Annex J 修改為統計分析用之變量數據，且所有試驗皆為型式試驗 (type test)。溫濕度預處理與環境條件不在 Clause 4，而在各附錄 X.2（如 B.2.1 / B.2.2）。',
     appliesToZh: '所有 ISO 80369-20 附錄試驗',
     quantitativeConditions: {
-      temperatureC: '預處理: (20 ± 5)°C / 測試執行: 15°C – 30°C (ISO 80369-20:2024 Clause 4)',
+      temperatureC: '預處理: (20 ± 5)°C / 測試執行: 15°C – 30°C (各附錄 X.2，如 B.2.1 / B.2.2)',
       holdTimeHours: '≥ 24 小時 (溫濕度預處理)',
       media: '相對濕度 RH: 預處理 (50 ± 10)% / 測試執行 10% – 70%'
     },
@@ -928,7 +930,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '在標準室溫環境下執行後續測試。'
     ],
     acceptanceCriteriaZh: [
-      '預處理環境紀錄符合 Clause 4 要求。'
+      '預處理與環境條件紀錄符合各附錄 X.2 要求（非吸濕性材料可免預處理）。'
     ],
     commonNonConformancesZh: [
       '未經預處理直接進行吸濕塑膠測試。'
@@ -1219,7 +1221,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     preAssembly: PRE_ASSEMBLY_LOCK,
     standard: 'ISO 80369-20:2024',
     clauseNumber: 'Annex H',
-    titleEn: 'Test Method for Resistance to Overriding',
+    titleEn: 'Resistance to Overriding Test Method',
     titleZh: '附錄 H 抗過載測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
@@ -1286,7 +1288,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     id: 'iso20-annex-f',
     standard: 'ISO 80369-20:2024',
     clauseNumber: 'Annex F',
-    titleEn: 'Test Method for Resistance to Separation from Axial Load',
+    titleEn: 'Resistance to Separation from Axial Load Test Method',
     titleZh: '附錄 F 抗軸向負載分離測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
@@ -1348,7 +1350,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     preAssembly: PRE_ASSEMBLY_LOCK,
     standard: 'ISO 80369-20:2024',
     clauseNumber: 'Annex G',
-    titleEn: 'Test Method for Resistance to Separation from Unscrewing',
+    titleEn: 'Resistance to Separation from Unscrewing Test Method',
     titleZh: '附錄 G 抗旋鬆分離測試方法實施細則',
     type: 'test_method',
     typeZh: '實驗室測試方法',
@@ -1369,14 +1371,14 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '測試時夾持施力不勻產生側面彎矩。'
     ],
-    regulatoryTipZh: 'ISO 80369-7:2021 6.5 僅引用本 Annex G；2024 版新增之 Annex I（旋鬆拆卸峰值扭矩）性質不同（量測拆卸易用性），不可取代本測試。'
+    regulatoryTipZh: 'ISO 80369-7:2021 6.5 僅引用本 Annex G；Annex I（旋鬆拆卸峰值扭矩）性質不同（量測拆卸易用性），不可取代本測試。'
   },
   'iso20-annex-i': {
     id: 'iso20-annex-i',
     standard: 'ISO 80369-20:2024',
     clauseNumber: 'Annex I',
-    titleEn: 'Disconnection by Unscrewing Test Method (new in 2024; not required by ISO 80369-7:2021)',
-    titleZh: '附錄 I 旋鬆拆卸測試方法 (2024 新增；非 ISO 80369-7:2021 要求)',
+    titleEn: 'Disconnection by Unscrewing Test Method (not required by ISO 80369-7:2021)',
+    titleZh: '附錄 I 旋鬆拆卸測試方法 (非 ISO 80369-7:2021 要求)',
     type: 'test_method',
     typeZh: '實驗室測試方法 (補充參考)',
     objectiveZh: '確認每日需多次連接/拆卸之接頭能被使用者順利旋開：施加漸增旋鬆扭矩至分離並記錄峰值扭矩。注意：ISO 80369-7:2021 Clause 6 未引用本附錄、未規定扭矩上限與參考接頭，故不可作為 6.5 或其他 ISO 80369-7 條文之符合性證據（6.5 抗旋鬆分離應依 Annex G）。',
@@ -1594,15 +1596,89 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Citing ISO 80369-20 Annex A as a dimensional measurement method; ISO 80369-7 Clause 5 dimensions are verified against ISO 80369-7 Annex B.'
     ]
   },
+  'iso20-annex-l': {
+    id: 'iso20-annex-l',
+    preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
+    standard: 'ISO 80369-20:2024',
+    clauseNumber: 'Annex L',
+    titleEn: 'Reference to the IMDRF Essential Principles',
+    titleZh: '附錄 L IMDRF 基本原則對照 (Reference to the IMDRF essential principles，參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: '以 Table L.1 列出本標準條文對應 IMDRF/GRRP WG/N47:2018 之基本原則：5.3.3、5.5.1、5.5.5 均對應 Clause 4 與 Annex B~K，且皆僅部分涵蓋。未列於表中之基本原則，表示本標準未處理。',
+    appliesToZh: '技術文件之基本原則符合性對照表 (Essential Principles checklist)',
+    quantitativeConditions: {},
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
+    testProcedureStepsZh: [
+      '5.3.3 → Clause 4、Annex B~K：僅部分涵蓋；本標準不規定製造要求，僅處理預期連接之有效性（依預期使用時不洩漏）。',
+      '5.5.1 → Clause 4、Annex B~K：僅部分涵蓋；本標準僅處理預期連接之有效性。',
+      '5.5.5 → Clause 4、Annex B~K：僅部分涵蓋；本標準不規定製造要求，僅處理預期連接之有效性。'
+    ],
+    acceptanceCriteriaZh: [
+      '不適用（本附錄不設判定值）。'
+    ],
+    commonNonConformancesZh: [
+      '在基本原則對照表中將 ISO 80369-20 宣稱為完全符合 5.3.3 / 5.5.1 / 5.5.5；Table L.1 明載僅部分涵蓋。'
+    ],
+    regulatoryTipZh: '引用 Annex L 時須同時引用應用標準（如 ISO 80369-7）及製造相關證據，以補足 Table L.1 所述之未涵蓋部分。',
+    testProcedureStepsEn: [
+      '5.3.3 → Clause 4, Annexes B to K: partially covered; this document gives no requirements on manufacture and addresses the effectiveness of the intended connection (it does not leak when used as intended).',
+      '5.5.1 → Clause 4, Annexes B to K: partially covered; this document only addresses the effectiveness of the intended connection.',
+      '5.5.5 → Clause 4, Annexes B to K: partially covered; this document gives no requirements on manufacture and addresses the effectiveness of the intended connection.'
+    ],
+    acceptanceCriteriaEn: [
+      'Not applicable: this annex sets no acceptance values.'
+    ],
+    commonNonConformancesEn: [
+      'Claiming full conformity to essential principles 5.3.3 / 5.5.1 / 5.5.5 on the strength of ISO 80369-20 alone; Table L.1 states partial coverage only.'
+    ]
+  },
+  'iso20-annex-m': {
+    id: 'iso20-annex-m',
+    preAssembly: PRE_ASSEMBLY_NOT_APPLICABLE,
+    standard: 'ISO 80369-20:2024',
+    clauseNumber: 'Annex M',
+    titleEn: 'Alphabetized Index of Defined Terms',
+    titleZh: '附錄 M 定義術語字母索引 (Alphabetized index of defined terms，參考性)',
+    type: 'general_principle',
+    typeZh: '原理說明 (參考性附錄)',
+    objectiveZh: '列出本標準以斜體標示之 13 個定義術語及其出處：本標準僅自行定義 type test (3.1)；其餘引自 ISO 80369-1 (accessory、application、cone、connection、connector、small-bore、socket、test method) 與 ISO 14971:2019 (manufacturer、medical device、procedure、risk)。',
+    appliesToZh: '試驗報告與技術文件之術語引用',
+    quantitativeConditions: {},
+    fixtureRequiredZh: '不適用（說明性附錄，無試驗裝置）',
+    testProcedureStepsZh: [
+      'ISO 80369-1 (第三版，出版時為 FDIS)：accessory 3.1、application 3.2、cone 3.3、connection 3.4、connector 3.5、small-bore 3.17、socket 3.18、test method 3.19。',
+      'ISO 14971:2019：manufacturer 3.9、medical device 3.10、procedure 3.13、risk 3.18。',
+      'ISO 80369-20:2024：type test 3.1。'
+    ],
+    acceptanceCriteriaZh: [
+      '不適用（本附錄不設判定值）。'
+    ],
+    commonNonConformancesZh: [
+      '沿用 2015 版之 male / female 用語；2024 版已改為 cone / socket。'
+    ],
+    regulatoryTipZh: '術語出處條號依 ISO 80369-1 第三版；若引用 ISO 80369-1:2018 舊版，條號可能不同，應核對所引版本。',
+    testProcedureStepsEn: [
+      'ISO 80369-1 (third edition, at FDIS stage when published): accessory 3.1, application 3.2, cone 3.3, connection 3.4, connector 3.5, small-bore 3.17, socket 3.18, test method 3.19.',
+      'ISO 14971:2019: manufacturer 3.9, medical device 3.10, procedure 3.13, risk 3.18.',
+      'ISO 80369-20:2024: type test 3.1.'
+    ],
+    acceptanceCriteriaEn: [
+      'Not applicable: this annex sets no acceptance values.'
+    ],
+    commonNonConformancesEn: [
+      'Keeping the 2015 terms male / female; the 2024 edition uses cone / socket.'
+    ]
+  },
   'iso20-general-procedure': {
     id: 'iso20-general-procedure',
     standard: 'ISO 80369-20:2024',
-    clauseNumber: 'General Procedure',
-    titleEn: 'Standard Pre-assembly Method Across All Annexes',
-    titleZh: '通用標準預裝配程序實施細則',
+    clauseNumber: 'B.4–I.4, K.4',
+    titleEn: 'Assembly Step Shared by Annexes B–I and K',
+    titleZh: '各附錄共通裝配步驟 (B.4–I.4、K.4 彙整)',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '統一規範 Annex B~I 所有性能測試前之標準旋緊扭矩與軸向推力裝配步驟。',
+    objectiveZh: '彙整 Annex B~I 與 Annex K 各自 X.4 程序中重複出現之裝配步驟（本系統彙整，ISO 80369-20 無獨立「通用程序」條文）。Annex G、H 僅有鎖定型分支。',
     appliesToZh: '所有 ISO 80369-20 性能測試試驗',
     quantitativeConditions: {
       assemblyTorqueNm: '0.08 N·m - 0.12 N·m (Lock) / ≤ 0.10 N·m (Slip 微旋 ≤90°)',

@@ -245,9 +245,11 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                       <Wrench className="w-4 h-4 text-amber-700 shrink-0" />
                       {isEn ? 'Specified Metal Reference Fixture:' : '必要金屬參考夾具 (Specified Metal Reference Fixture):'}
                     </span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                      ISO 80369-7 Annex C
-                    </span>
+                    {activeClause.type !== 'general_principle' && (
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                        ISO 80369-7 Annex C
+                      </span>
+                    )}
                   </div>
                   <p className="text-xs font-bold text-amber-950 font-mono leading-relaxed">
                     {getClauseFixture(activeClause, isEn)}

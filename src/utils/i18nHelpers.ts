@@ -93,13 +93,13 @@ const TOPIC_I18N: Record<string, TopicI18nData> = {
     auditFocusEn: 'Verify device intended use classification aligned with ISO 80369-7 scope in technical documentation and DVP design history files.'
   },
   'statistical-analysis-annex-j': {
-    shortSummaryEn: 'Calculates upper/lower tolerance limits (UTL/LTL) using variable test data per Annex J to demonstrate 95% confidence and 95% conformance.',
-    detailedDescriptionEn: 'Annex J provides statistical methods for evaluating variable test data (e.g. leakage rates, burst pressures, separation forces). Demonstrating compliance requires proving with 95% confidence that >= 95% of manufactured parts meet acceptance criteria, using the non-central t-distribution tolerance factor k.',
-    engineeringRiskEn: 'Relying solely on sample mean without accounting for standard deviation and tolerance intervals risks shipping out-of-spec outlier products.',
-    auditFocusEn: 'Audit sample size rationale (n >= 10, typically n = 30 for 95/95), normality test verification (Anderson-Darling or Shapiro-Wilk), and k-factor computation.'
+    shortSummaryEn: 'Turns pass/fail tests into variable-data tests and calculates one-sided tolerance limits (UTL/LTL) with a k factor, giving quantitative conformance evidence (ISO 80369-20:2024 Annex J).',
+    detailedDescriptionEn: 'ISO 80369-20:2024 Annex J modifies the attribute (pass/fail) test methods so that they record a quantity, for example the pressure change, the pressure at which a drop falls, the separation force or the unscrewing torque (J.2.1-J.2.7). The data are checked for normality per ISO 5479 (J.3.1), then a one-sided tolerance limit x̄ ± k·s is calculated per ISO 16269-6:2014, with k taken from its tables for the sample size n, confidence (1-α) and proportion p (J.3.2). The confidence and proportion are set by the manufacturer\'s SOP according to the risk of connector failure; the standard fixes neither them nor a minimum sample size. Per A.2.12, variable data typically need fewer samples for the same statistical power. J.2.2, J.2.4 and J.2.6 advise against testing connectors made of materials such as metal to failure, because the reference connector can be damaged.',
+    engineeringRiskEn: 'Testing metal connectors to failure can damage the reference connector (J.2.2 / J.2.4 / J.2.6); relying on the sample mean alone, without the tolerance limit, overstates conformance.',
+    auditFocusEn: 'Check the normality analysis (ISO 5479), the k-factor source (ISO 16269-6:2014) and the SOP basis for (1-α) and p, and the UTL/LTL calculation with raw data attached.'
   },
   'annexes-rationale-summary': {
-    shortSummaryEn: 'Summarizes ISO standard rationale, design history, clinical justification for test limits, and ISO 80369-20:2024 revision updates.',
+    shortSummaryEn: 'Summarizes ISO 80369-7 Annex A (rationale), Annex D (assessment of devices and their connection attributes) and Annex E (usability requirements summary), and ISO 80369-20 Annex A (rationale), Annex L (IMDRF essential principles) and Annexes I / K, which ISO 80369-7:2021 does not cite (Annex K is new in 2024).',
     detailedDescriptionEn: 'Synthesizes clinical and engineering justifications behind ISO 80369-7 requirements. Details why 300–330 kPa was selected as the pressure limit (covering clinical infusion pump maximum operating pressures), why 32–35 N (Lock) and 23–25 N (Slip) represent clinical pulling resistance, and documents the transition from legacy ISO 594-1/2 to ISO 80369-7 and ISO 80369-20:2024.',
     engineeringRiskEn: 'Designing connectors without understanding clinical force limits leads to over-designed bulky fittings or under-designed prone-to-failure products.',
     auditFocusEn: 'Ensure risk management files (ISO 14971) cite ISO 80369-7 Annex rationales when establishing clinical hazard mitigations.'
@@ -229,11 +229,11 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso20-annex-j': {
     titleEn: 'Annex J - Statistical Variability Analysis Method',
-    objectiveEn: 'Calculates upper/lower tolerance limits (UTL/LTL) from variable data for 95/95 compliance.',
-    appliesToEn: 'Variable test data across all Annexes',
-    typeEn: 'General Principle',
-    fixtureRequiredEn: 'Statistical computation software / worksheets',
-    regulatoryTipEn: 'FDA reviewers expect sample size justification and normality verification.'
+    objectiveEn: 'Modifies the attribute (pass/fail) test methods to measure to failure or to a measured value, and calculates a statistical tolerance limit (UTL/LTL) to show the application standard acceptance value is met.',
+    appliesToEn: 'Test methods that can be modified for variable data (J.2.1-J.2.7: Annexes B, C, D, F, G, H, I; not Annex E)',
+    typeEn: 'Test Method',
+    fixtureRequiredEn: 'Apparatus of each original test method; statistical software',
+    regulatoryTipEn: 'Variable data typically need fewer samples than attribute tests for the same statistical power (A.2.12).'
   },
   'iso20-annex-k': {
     titleEn: 'Annex K - Air Leakage During Aspiration Test Method (new in 2024; not required by ISO 80369-7:2021)',
@@ -276,12 +276,12 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     regulatoryTipEn: 'Non-interchangeability test report is a mandatory focus item for FDA 510(k) and TFDA regulatory reviews.'
   },
   'iso7-annex-e': {
-    titleEn: 'Summary of Testing Requirements',
-    objectiveEn: 'Provides a summary matrix of all required test clauses for each connector gender (male/female) and type (lock/slip).',
-    appliesToEn: 'DVP&R test plan design',
-    typeEn: 'Requirement',
-    fixtureRequiredEn: 'Test plan matrix / DVP&R document',
-    regulatoryTipEn: 'Core reference table when drafting DVP&R test plans — ensure full clause coverage per connector type.'
+    titleEn: 'Summary of the Usability Requirements for Luer Connectors (informative)',
+    objectiveEn: 'Summarizes the usability requirements for Luer connectors for intravascular or hypodermic applications: E.1 user profile (Table E.1), E.2 use scenarios (Table E.2), E.3 use environments (facilities, use temperature), E.4 other attributes and E.5 generic user needs. It contains no performance tests and no test matrix.',
+    appliesToEn: 'Usability engineering (IEC 62366-1) and risk management inputs',
+    typeEn: 'General Principle',
+    fixtureRequiredEn: 'Not applicable (informative annex, no apparatus)',
+    regulatoryTipEn: 'Cite the Annex E user profile and use scenarios in the usability engineering file; plan performance tests from ISO 80369-7 Clause 6.'
   },
   'iso7-clause-5': {
     titleEn: 'Dimensional Requirements for Luer Connectors',
@@ -317,7 +317,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso20-clause-4': {
     titleEn: 'General Requirements & Test Conditions',
-    objectiveEn: 'Specifies mandatory preconditioning (20±5°C, 50±10% RH, ≥24 h) and fixture requirements applicable to all ISO 80369-20 annex test methods.',
+    objectiveEn: 'Clause 4 lists the test methods and their annexes in Table 1 (Annexes B-I, K), allows modification per Annex J for statistical analysis, and states all tests are type tests. Preconditioning and environmental conditions are not in Clause 4 but in each annex X.2 (e.g. B.2.1 / B.2.2).',
     appliesToEn: 'All ISO 80369-20 annex test methods',
     typeEn: 'Test Method',
     fixtureRequiredEn: 'Temperature and humidity controlled conditioning chamber',
@@ -332,7 +332,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     regulatoryTipEn: 'Dimensional conformance (ISO 80369-7 Clause 5) is shown against the ISO 80369-7 Annex B drawings, not ISO 80369-20 Annex A.'
   },
   'iso20-annex-i': {
-    titleEn: 'Annex I - Disconnection by Unscrewing Test Method (new in 2024; not required by ISO 80369-7:2021)',
+    titleEn: 'Annex I - Disconnection by Unscrewing Test Method (not required by ISO 80369-7:2021)',
     objectiveEn: 'Confirms that connectors connected and disconnected several times a day can be unscrewed by the user: apply an increasing unscrewing torque until separation and record the peak torque. ISO 80369-7:2021 Clause 6 does not cite this annex and sets no torque limit or reference connector for it, so it cannot serve as clause 6.5 (Annex G) or other ISO 80369-7 conformance evidence.',
     appliesToEn: 'Locking and slip connectors, only where the application standard specifies it; not specified for ISO 80369-7 Luer connectors',
     typeEn: 'Test Method (supplementary)',
@@ -363,9 +363,23 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     fixtureRequiredEn: 'Specification document review',
     regulatoryTipEn: 'Align DHF (Design History File) nomenclature table with Clause 3 definitions to prevent regulatory RFIs.'
   },
+  'iso20-annex-l': {
+    objectiveEn: 'Table L.1 maps this document to the IMDRF/GRRP WG/N47:2018 essential principles: 5.3.3, 5.5.1 and 5.5.5 each correspond to Clause 4 and Annexes B to K, and each is only partially covered. An essential principle absent from Table L.1 is not addressed by this document.',
+    appliesToEn: 'Essential principles checklist in the technical documentation',
+    typeEn: 'General Principle',
+    fixtureRequiredEn: 'Not applicable (informative annex, no apparatus)',
+    regulatoryTipEn: 'When citing Annex L, also cite the application standard (e.g. ISO 80369-7) and manufacturing evidence to cover what Table L.1 says this document does not.'
+  },
+  'iso20-annex-m': {
+    objectiveEn: 'Lists the 13 italicized defined terms and their sources: only type test (3.1) is defined in this document; the rest come from ISO 80369-1 (accessory, application, cone, connection, connector, small-bore, socket, test method) and ISO 14971:2019 (manufacturer, medical device, procedure, risk).',
+    appliesToEn: 'Terminology in test reports and technical documentation',
+    typeEn: 'General Principle',
+    fixtureRequiredEn: 'Not applicable (informative annex, no apparatus)',
+    regulatoryTipEn: 'Source clause numbers follow the third edition of ISO 80369-1; check the numbers if you cite ISO 80369-1:2018.'
+  },
   'iso20-general-procedure': {
-    titleEn: 'Standard Pre-assembly Method Across All Annexes',
-    objectiveEn: 'Standardizes the pre-assembly torque and axial push force procedure required before all Annex B–I performance tests.',
+    titleEn: 'Assembly Step Shared by Annexes B–I and K',
+    objectiveEn: 'Collects the assembly step repeated in the X.4 procedure of Annexes B-I and K (a summary by this tool; ISO 80369-20 has no separate general-procedure clause). Annexes G and H have the locking branch only.',
     appliesToEn: 'All ISO 80369-20 performance test annexes',
     typeEn: 'Test Method',
     fixtureRequiredEn: 'Calibrated Torque Driver (0.08–0.12 N·m) & Axial Force Rig (26.5–27.5 N)',
@@ -472,7 +486,7 @@ const FIGURE_I18N: Record<string, FigureI18nData> = {
   },
   'ISO20-J.1': {
     worstCaseReasonEn: 'Dual-axis pre-assembly apparatus concept schematic (Enersol S15A concept).',
-    descriptionEn: 'ISO 80369-20 Figure J.1: Biaxial pre-assembly device schematic, simultaneously applying 27.5 N axial push force and 0.12 N·m assembly torque for 5-6 s.'
+    descriptionEn: 'Pre-assembly schematic for the X.4 assembly step of ISO 80369-20:2024 (not an ISO figure). Lock: collar torque 0.08-0.12 N·m, then 26.5-27.5 N axial force; slip: 26.5-27.5 N axial force, then rotate ≤ 90° at ≤ 0.10 N·m; hold 5-6 s and release.'
   },
   'ISO20-K.1': {
     worstCaseReasonEn: 'Aspiration bubble detection test apparatus schematic.',
@@ -636,6 +650,9 @@ const TERM_DICTIONARY_EN: Record<string, string> = {
   '原理附錄 Rationale Annex': 'Rationale Annex',
   '評估附錄 Assessment Annex': 'Assessment Annex',
   '測試矩陣 Summary Matrix': 'Summary Matrix',
+  '可用性要求摘要 Usability Summary': 'Usability Requirements Summary',
+  'IMDRF 基本原則對照 IMDRF Principles': 'IMDRF Essential Principles',
+  '術語索引 Term Index': 'Index of Defined Terms',
   '測試方法': 'Test Method',
   '合格標準': 'Acceptance Criteria',
   '試驗條件': 'Test Conditions',

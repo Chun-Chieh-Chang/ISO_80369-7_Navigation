@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { getClauseSvgKey, getAnnexCFigure } from './isoHelpers';
 import { ISO_CLAUSES, ANNEX_C_FIGURES, ISO20_MANDATORY_REPORT_ITEMS, ISO20_PRECONDITIONING } from '../data/isoData';
 import { ISO_TOPICS, STANDARD_CLAUSE_DETAILS } from '../data/isoTopicsData';
+import { resolveTopicClauses } from '../hooks/useClauseDetailDrawer';
 import { exportMedicalGradeExcelReport } from './excelExporter';
 import { TRANSLATIONS } from '../i18n/translations';
 
@@ -211,24 +212,8 @@ describe('ISO 80369-7 & 20 Data & Helper Unit Tests', () => {
 
   it('should verify all 13 ISO_TOPICS link to at least one valid clause in STANDARD_CLAUSE_DETAILS (Zero Information Loss)', () => {
     ISO_TOPICS.forEach(topic => {
-      const relatedClauses: any[] = [];
-      topic.relatedISO7Clauses.forEach(c => {
-        const normalizedC = c.toLowerCase().replace(/\s+/g, '-');
-        const id = `iso7-${normalizedC}`;
-        if (STANDARD_CLAUSE_DETAILS[id]) relatedClauses.push(STANDARD_CLAUSE_DETAILS[id]);
-        else if (STANDARD_CLAUSE_DETAILS[c]) relatedClauses.push(STANDARD_CLAUSE_DETAILS[c]);
-      });
-      topic.relatedISO20Annexes.forEach(a => {
-        const cleanA = a.replace(/annex\s*/i, '').trim().toLowerCase().replace(/\s+/g, '-');
-        const id = `iso20-annex-${cleanA}`;
-        if (STANDARD_CLAUSE_DETAILS[id]) relatedClauses.push(STANDARD_CLAUSE_DETAILS[id]);
-        else if (STANDARD_CLAUSE_DETAILS[a]) relatedClauses.push(STANDARD_CLAUSE_DETAILS[a]);
-        else if (a.toLowerCase().includes('section 4') || a.toLowerCase().includes('general')) {
-          if (STANDARD_CLAUSE_DETAILS['iso20-general-procedure']) {
-            relatedClauses.push(STANDARD_CLAUSE_DETAILS['iso20-general-procedure']);
-          }
-        }
-      });
+      // Same resolution the drawer uses; a synthesized fallback entry has a 'topic-' id.
+      const relatedClauses = resolveTopicClauses(topic).filter(c => !c.id.startsWith('topic-'));
 
       expect(relatedClauses.length, `Topic ${topic.id} has no resolvable clauses in STANDARD_CLAUSE_DETAILS`).toBeGreaterThan(0);
     });
