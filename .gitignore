@@ -21,3 +21,6 @@ scratch/
 # Local tool artifacts
 .playwright-cli/
 .workbuddy-ai/
+
+# Local downloads (not part of the project)
+downloads/
