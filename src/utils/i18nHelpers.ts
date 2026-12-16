@@ -113,7 +113,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     appliesToEn: 'Male & female Luer lock and slip connectors (vascular & subcutaneous)',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'Male Lock: Fig. C.1 / Female Lock: Fig. C.4 | Male Slip: Fig. C.5 / Female Slip: Fig. C.2',
-    regulatoryTipEn: 'Mandatory core test for FDA 510(k) and CE MDR submissions. Disclose test medium (water or air) and pressure decay system volume V.'
+    regulatoryTipEn: 'Disclose the test medium (water or air) and the pressure decay system volume V. ISO 80369-7 and ISO 80369-20 do not specify a sample size; justify it statistically (see ISO 80369-20 Annex J).'
   },
   'iso7-6.2': {
     titleEn: 'Sub-atmospheric Air Leakage',
@@ -292,15 +292,15 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     appliesToEn: 'Mold design and production full-dimensional inspection',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'CMM and optical projector / vision measuring system',
-    regulatoryTipEn: 'Full 2D dimensional annotation and 3D envelope drawing required as 510(k) / CE MDR attachment.'
+    regulatoryTipEn: 'Submission practice (not a standard requirement): attach complete 2D dimensioned drawings and a 3D envelope drawing.'
   },
   'iso7-annex-c': {
     titleEn: 'Reference Connectors (Fig.C.1 to C.6)',
     objectiveEn: 'Provides precise 3D geometry and material specifications for 6 standardized hardened stainless steel reference connectors as the globally unified test basis.',
     appliesToEn: 'All ISO 80369-7 physical and mechanical performance tests',
     typeEn: 'Reference Fixture',
-    fixtureRequiredEn: 'Hardened stainless steel precision fixtures (ISO: E > 3,433 MPa, Ra ≤ 0.8 µm / Practical: 17-4PH ≥45 HRC or nitrided 316)',
-    regulatoryTipEn: 'FDA 510(k) reviews commonly require calibration certificates and dimensional traceability records for reference connectors.'
+    fixtureRequiredEn: 'Corrosion-resistant rigid-material precision fixtures (ISO C.1: Ra ≤ 0.8 µm; rigid = E > 3,433 MPa / practice, not a requirement: 17-4PH ≥45 HRC or nitrided 316)',
+    regulatoryTipEn: 'Submission practice (not a standard requirement): attach measurement reports and drawing traceability for the reference connectors.'
   },
   'iso7-annex-d': {
     objectiveEn: 'Table D.1 lists examples of medical devices and accessories in intravascular or hypodermic applications, with the working group assessment of each connection: flowrate range, type of fluid, type of connection, hazards (therapy disruption, patient haemorrhage from fluid loss, disrupted sample collection, infection control) and functionality needed (locking, slip, flowrate control). It contains no test procedure or acceptance value.',
@@ -323,23 +323,23 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     appliesToEn: 'All ISO 80369-7 Luer lock and slip connectors',
     typeEn: 'Specification Clause',
     fixtureRequiredEn: 'CMM / 6% Optical Projector / Gauges (No Annex C Fixture)',
-    regulatoryTipEn: 'FDA 510(k) review requires a Full Dimensional Inspection Report (FAIR) referencing Figures / Tables B.1–B.8 tolerances.'
+    regulatoryTipEn: 'Submission practice (not a standard requirement): a full dimensional inspection report against the Figures / Tables B.1–B.8 tolerances can support the file.'
   },
   'iso20-clause-1': {
     titleEn: 'Scope of Common Test Methods',
     objectiveEn: 'Defines the scope of common laboratory test methods applicable to all ISO 80369 series small-bore connectors.',
-    appliesToEn: 'ISO 80369-2, -3, -5, -6, -7 all application domains',
+    appliesToEn: 'All application parts of the ISO / IEC 80369 series and the ISO 18250 series',
     typeEn: 'Test Method',
-    fixtureRequiredEn: 'ISO 17025 accredited laboratory quality system',
-    regulatoryTipEn: 'Laboratory ISO 17025 accreditation is expected for regulatory submissions to FDA, CE MDR, and TFDA.'
+    fixtureRequiredEn: 'None (scope clause)',
+    regulatoryTipEn: 'ISO 80369-20 does not require laboratory accreditation; using an ISO/IEC 17025 laboratory is a company or submission choice, not a requirement of this standard.'
   },
   'iso20-clause-2': {
     titleEn: 'Normative References',
-    objectiveEn: 'Lists fundamental measurement and metrology standards required for instrument calibration and traceability in laboratory test execution.',
-    appliesToEn: 'Laboratory instrument calibration and environmental control',
+    objectiveEn: 'Lists the two normatively referenced documents: ISO 14971:2019 (risk management) and ISO 80369-1 (general requirements for small-bore connectors).',
+    appliesToEn: 'Checking the edition of the referenced documents',
     typeEn: 'Test Method',
-    fixtureRequiredEn: 'Instrument calibration certificates with national standard traceability',
-    regulatoryTipEn: 'Calibration reports with national standard traceability must be attached during regulatory audits.'
+    fixtureRequiredEn: 'None (this clause contains no test procedure)',
+    regulatoryTipEn: 'Instrument accuracy is set in each annex X.3 (e.g. B.3.5 timing ±1 s, B.3.6 pressure ±0.3 %); calibration and traceability belong to the laboratory quality system, not to this clause.'
   },
   'iso20-clause-3': {
     titleEn: 'Terms and Definitions',
@@ -355,7 +355,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     appliesToEn: 'All ISO 80369-20 annex test methods',
     typeEn: 'Test Method',
     fixtureRequiredEn: 'Temperature and humidity controlled conditioning chamber',
-    regulatoryTipEn: 'Preconditioning of hygroscopic materials (e.g. Nylon PA) is a mandatory regulatory audit focus item.'
+    regulatoryTipEn: 'Connectors of hygroscopic materials (e.g. Nylon PA) must be preconditioned (annex X.2.1); preconditioning need not be performed for non-hygroscopic materials.'
   },
   'iso20-annex-a': {
     titleEn: 'Annex A - Rationale and Guidance (informative)',
@@ -387,7 +387,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     appliesToEn: 'ISO 80369-1 and ISO 80369-20 current editions',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'Standards traceability records',
-    regulatoryTipEn: 'FDA and EU MDR now mandate full transition to ISO 80369 series; citing superseded ISO 594 is non-compliant.'
+    regulatoryTipEn: 'The ISO 594 series has been replaced by the ISO 80369 series (ISO 80369-20 A.2.7 and A.2.13 call it the withdrawn ISO 594 series).'
   },
   'iso7-clause-3': {
     titleEn: 'Terms and Definitions',
@@ -417,7 +417,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     appliesToEn: 'All ISO 80369-20 performance test annexes',
     typeEn: 'Test Method',
     fixtureRequiredEn: 'Calibrated Torque Driver (0.08–0.12 N·m) & Axial Force Rig (26.5–27.5 N)',
-    regulatoryTipEn: 'Automated torque test systems must include real-time assembly force curve records for regulatory submissions.'
+    regulatoryTipEn: 'Engineering suggestion, not a standard requirement: an automated system can record the torque and axial-force curves as objective evidence that the X.4 a) pre-assembly was performed.'
   }
 };
 
@@ -550,7 +550,7 @@ const TERM_DICTIONARY_EN: Record<string, string> = {
   '公錐小端直徑 Ød': 'Small End Diameter Ød',
   '最小配合長度 Min Length': 'Min Engagement Length',
   '圓錐斜率 Taper Ratio': 'Taper Ratio (6%)',
-  '錐度斜率 Taper Angle': 'Taper Angle (1°43\'9")',
+  '錐度斜率 Taper Angle': 'Taper Angle (3.44°, auxiliary dimension)',
   '錐度 (Taper)': '6% Taper',
   '6% 內錐面': '6% Internal Cone',
   '6% Luer 標稱錐度': '6% Luer Nominal Taper',
@@ -621,7 +621,7 @@ const TERM_DICTIONARY_EN: Record<string, string> = {
   '材質要求 Material': 'Material Requirement',
   '表面粗糙度 Surface Finish': 'Surface Roughness (Ra ≤ 0.8 µm)',
   '表面粗糙度': 'Surface Roughness (Ra)',
-  'ISO: 硬化不鏽鋼(抗磨損) / 17-4PH(≥45HRC)或316(須表面氮化)': 'Hardened Stainless Steel (17-4PH ≥45 HRC / Nitrided 316)',
+  'ISO C.1: 耐腐蝕剛性材料、Ra ≤ 0.8 μm（鋼種與硬度未規定；17-4PH 等屬實務選擇）': 'Corrosion-resistant rigid material, Ra ≤ 0.8 µm (steel grade and hardness not specified; 17-4PH etc. is practice)',
 
   // Quantitative Test Parameters & Conditions
   '裝配扭矩 Assembly Torque': 'Assembly Torque',
@@ -710,7 +710,6 @@ const TERM_DICTIONARY_EN: Record<string, string> = {
   '必須先驗證數據符合常態分佈（如 Shapiro-Wilk）': 'Verify data follows normal distribution (e.g. Shapiro-Wilk)',
   '單側公差上限 (Upper Tolerance Limit)': 'Upper Tolerance Limit (UTL)',
   '依樣本數 n 與信心水準 (95%/99%) 查表決定': 'Determined via table lookup for sample size n & confidence level (95%/99%)',
-  '建議 n ≥ 30（提供足夠統計功效）': 'Recommended n ≥ 30 for sufficient statistical power',
   '無水滴擴散': 'Zero droplet formation or dripping',
   '水下沉浸目視氣泡法': 'Submerged Visual Bubble Method',
   '無連續產生氣泡流': 'No continuous bubble stream',
@@ -982,7 +981,7 @@ export const getClauseTestProcedureSteps = (clause: any, isEn: boolean): string[
       'Pre-assemble to the reference connector per ISO 80369-20:2024 X.4 b): lock - collar torque 0.08-0.12 N.m first, then 26.5-27.5 N axial force; slip - 26.5-27.5 N axial force first, then rotate <= 90 deg with torque <= 0.10 N.m. Hold 5-6 s then release.',
       'Leave the connector under test and reference connector assembled at 15–30 °C and 10–70 % RH for not less than 48 h per ISO 80369-20 Annex E (E.2.2, E.4 b).',
       'Without disassembling, perform the Clause 6.1.1 fluid leakage test (6.1.2 pressure decay or 6.1.3 positive-pressure liquid leakage, 300–330 kPa). Do not use the 6.2 sub-atmospheric test. The leakage test preconditioning need not be repeated.',
-      'Record any unusual features observed (e.g. visible cracks) in the test report per Annex E.5 h); these observations are not an acceptance criterion.'
+      'Record any unusual features observed in the test report per Annex E.5 h); these observations are not an acceptance criterion.'
     ];
   }
   if (id === 'iso7-6.4' || id === '6.4') {
@@ -1047,8 +1046,7 @@ export const getClauseAcceptanceCriteria = (clause: any, isEn: boolean): string[
   }
   if (id === 'iso7-6.3' || id === '6.3') {
     return [
-      'Statutory Acceptance: Shall meet the requirements of Clause 6.1.1 (6.1.2 pressure decay or 6.1.3 positive-pressure liquid leakage at 300 to 330 kPa) after not less than 48 h assembly hold. This is the sole acceptance criterion.',
-      'Test Report: Record any unusual features observed (e.g. crazing or cracks) per ISO 80369-20 Annex E.5 h); the standard sets no visual crack acceptance criterion.'
+      'Statutory Acceptance: Shall meet the requirements of Clause 6.1.1 (6.1.2 pressure decay or 6.1.3 positive-pressure liquid leakage at 300 to 330 kPa) after not less than 48 h assembly hold. This is the sole acceptance criterion; the standard sets no visual crack or crazing criterion (unusual features are only a report item, E.5 h).'
     ];
   }
   if (id === 'iso7-6.4' || id === '6.4') {
@@ -1070,8 +1068,8 @@ export const getClauseAcceptanceCriteria = (clause: any, isEn: boolean): string[
   }
   if (id === 'iso7-clause-5' || id === 'iso7-clause-5.1') {
     return [
-      'Dimensions shall conform fully to ISO 80369-7 Annex B engineering drawings (Figures B.1 through B.6).',
-      'Conical fitting shall have a nominal 6% (1:16.667) taper ratio with cone angle 1°43\'9".'
+      'Dimensions shall conform fully to ISO 80369-7 Annex B engineering drawings (Figures B.1 through B.8).',
+      'Conical fitting shall have a nominal 6% (1:16.667) taper (auxiliary taper angle (3.44°) as listed in Tables B.1 and B.2).'
     ];
   }
 

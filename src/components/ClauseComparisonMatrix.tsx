@@ -274,7 +274,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
         testForce: '-',
         testTorque: '-',
         holdTime: '-',
-        fixture: isEn ? 'Hardened SS Precision Fixtures (E > 3,433 MPa, Ra ≤ 0.8 µm / 17-4PH ≥45 HRC or Nitrided 316)' : '硬化不鏽鋼精密夾具 (ISO: E > 3,433 MPa, Ra ≤ 0.8 µm / 實務: 17-4PH ≥45 HRC 或 316 氮化)',
+        fixture: isEn ? 'Corrosion-resistant rigid-material precision fixtures (ISO C.1: Ra ≤ 0.8 µm; rigid = E > 3,433 MPa / practice, not required: 17-4PH ≥45 HRC or nitrided 316)' : '耐腐蝕剛性材料精密夾具 (ISO C.1: Ra ≤ 0.8 µm；剛性 = E > 3,433 MPa / 實務選擇，非標準要求: 17-4PH ≥45 HRC 或 316 氮化)',
         criteria: isEn ? 'Complies with ISO 80369-7 Annex C reference connectors; Fig. C.3 has 2.71mm worst-case lug; Fig. C.6 has worst-case thread' : '符合 ISO Annex C 精密金屬測試夾具 (硬化處理/Ra≤0.8μm)，Fig.C.3 具備 2.71mm 最壞情況窄耳翼，Fig.C.6 具備最壞情況公螺紋',
         risk: isEn ? 'Failure to calibrate fixtures voids all verification data' : '未定期校正參考夾具尺寸導致全盤測試結果無效'
       },

@@ -456,9 +456,9 @@ export const ISO_TOPICS: ISOTopic[] = [
     categoryZh: '夾具與金屬件',
     iconName: 'Wrench',
     shortSummaryZh: '定義 ISO 80369-7 附錄 C 的 6 種標準鋼製金屬參考接頭（C.1~C.6），標準化法規測試檢驗條件。',
-    detailedDescriptionZh: '為了排除測試受測物時對手件材質變形的干擾，ISO 80369-7 附錄 C 定義了硬化不鏽鋼等高剛性金屬製作的參考接頭（Fig.C.1 至 C.6，彈性模數 > 3433 MPa；ISO 要求硬化抗磨損，一般未處理 316 因基材過軟 <20HRC 且易咬死而無法單獨達標，實務須用熱處理 17-4PH/440C ≥45 HRC 或 316 經表面低溫氮化改質硬化）。其中 C.1/C.4 用於標準氣密性測試，而 C.3（母耳翼縮窄至 2.71mm）及 C.6 則為專門測試機械極限的最壞情況（Worst-case）夾具。',
+    detailedDescriptionZh: '為了排除測試受測物時對手件材質變形的干擾，ISO 80369-7 附錄 C 定義了硬化不鏽鋼等高剛性金屬製作的參考接頭（Fig.C.1 至 C.6；C.1 規定為耐腐蝕之剛性材料，關鍵表面粗糙度 Ra ≤ 0.8 μm；剛性材料之定義為彈性模數 > 3 433 MPa，見 Clause 3）。具體鋼種與硬度未規定；選用 17-4PH、440C 或氮化 316 屬工程實務建議，非標準要求。其中 C.1/C.4 用於標準氣密性測試，而 C.3（母耳翼縮窄至 2.71mm）及 C.6 則為專門測試機械極限的最壞情況（Worst-case）夾具。',
     keyParameters: [
-      { label: '材質要求 Material', value: 'ISO: 硬化不鏽鋼(抗磨損) / 17-4PH(≥45HRC)或316(須表面氮化)' },
+      { label: '材質要求 Material', value: 'ISO C.1: 耐腐蝕剛性材料、Ra ≤ 0.8 μm（鋼種與硬度未規定；17-4PH 等屬實務選擇）' },
       { label: '標稱母耳翼 C.1 Tab Width', value: '3.50', unit: 'mm' },
       { label: '極限母耳翼 C.3 Tab Width', value: '2.71 (縮窄 22%)', unit: 'mm' },
       { label: '表面粗糙度 Surface Finish', value: 'Ra ≤ 0.8', unit: 'μm' }
@@ -467,7 +467,7 @@ export const ISO_TOPICS: ISOTopic[] = [
     relatedISO20Annexes: [],
     relatedRefConnectors: ['C.1', 'C.2', 'C.3', 'C.4', 'C.5', 'C.6'],
     engineeringRiskZh: '誤用非標準的 360° 全螺紋 SML 連接器進行法規測試，雖然極易 Pass，但申報時會被 FDA / TFDA 認定無效並退件！',
-    auditFocusZh: '參考金屬夾具的 ISO 17025 外部校正報告、幾何特徵磨損與表面咬合損壞檢查記錄。',
+    auditFocusZh: '參考金屬夾具之量測校正報告（標準未規定須經 ISO/IEC 17025 實驗室）、幾何特徵磨損與表面咬合損壞檢查記錄。',
     tags: ['C.1', 'C.3', 'C.4', 'C.6', '參考夾具', 'Annex C'],
     figures: [
       {
@@ -477,13 +477,13 @@ export const ISO_TOPICS: ISOTopic[] = [
         standard: 'ISO 80369-7:2021 Annex C',
         figureType: 'fixture',
         figureTypeZh: '參考金屬件',
-        descriptionZh: '硬化不鏽鋼高精密度法規測試專用金屬參考件 (Fig.C.1~C.6，一般 316 須經表面氮化防磨損咬死；鋼規常選 17-4PH/440C ≥45 HRC)。詳細解析 C.1 標稱件與 C.3 Worst-case 最壞情況件之幾何差異。',
+        descriptionZh: '耐腐蝕剛性材料製之高精密度金屬參考件 (Fig.C.1~C.6；鋼種與硬度標準未規定，17-4PH、440C ≥45 HRC 或氮化 316 為工程實務選擇)。詳細解析 C.1 標稱件與 C.3 Worst-case 最壞情況件之幾何差異。',
         descriptionEn: 'High-precision hardened stainless steel reference gauges for regulatory testing (Fig.C.1–C.6; standard 316 SS requires surface nitriding to prevent galling; 17-4PH/440C at ≥45 HRC are preferred). Detailed analysis of geometric differences between the C.1 nominal fixture and the C.3 worst-case fixture.',
         selectionReasonZh: '📐 [標準參考金屬夾具] 入選原因：本圖展現 ISO 80369-7 附錄 C 硬化不鏽鋼測試專用金屬參考件 (C.1~C.6)，對比 C.1 標稱件與 C.3 Worst-case (2.71mm 耳翼) 最壞情況件，提供法規測試夾具依據。',
         selectionReasonEn: '📐 [Standard Reference Metal Fixture] Rationale: This diagram presents the ISO 80369-7 Annex C hardened stainless steel test reference gauges (C.1–C.6), contrasting the C.1 nominal piece with the C.3 worst-case (2.71 mm lug) piece, providing the normative test fixture basis.',
         svgKey: 'ISO7-FIG-C3',
         keyCallouts: [
-          { id: 'material', labelZh: '夾具材質', labelEn: 'Fixture Material', valueZh: 'ISO: Hardened SS / 17-4PH(≥45HRC) 或 316(須氮化)', valueEn: 'ISO: Hardened SS / 17-4PH (≥45 HRC) or 316 (nitriding required)' },
+          { id: 'material', labelZh: '夾具材質', labelEn: 'Fixture Material', valueZh: 'ISO C.1: 耐腐蝕剛性材料（鋼種與硬度未規定；17-4PH 等屬實務選擇）', valueEn: 'ISO C.1: corrosion-resistant rigid material (steel grade and hardness not specified; 17-4PH etc. is practice)' },
           { id: 'roughness', labelZh: '表面粗糙度', labelEn: 'Surface Roughness', valueZh: 'Ra ≤ 0.8 μm', valueEn: 'Ra ≤ 0.8 μm' }
         ]
       }
@@ -711,7 +711,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '引用已被廢止之舊版 ISO 594-1 / ISO 594-2 標準。'
     ],
-    regulatoryTipZh: 'FDA 與歐盟 MDR 已全面強制要求過渡至 ISO 80369 系列。'
+    regulatoryTipZh: 'ISO 594 系列已被 ISO 80369 系列取代（ISO 80369-20 A.2.7、A.2.13 稱之為 withdrawn ISO 594 series）。'
   },
   'iso7-clause-3': {
     id: 'iso7-clause-3',
@@ -785,7 +785,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '射出保壓不足致錐度偏離 6%。'
     ],
-    regulatoryTipZh: '需檢附完整 2D 尺寸標註與 3D 包核圖作為 510(k) 附件。'
+    regulatoryTipZh: '送件實務建議（非標準要求）：可檢附完整 2D 尺寸標註與 3D 包核圖。'
   },
   'iso7-annex-d': {
     id: 'iso7-annex-d',
@@ -1051,9 +1051,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     type: 'test_method',
     typeZh: '實驗室測試方法',
     objectiveZh: '規定 ISO 80369 系列所有小口徑連接器通用實驗室測試方法之執行範疇。',
-    appliesToZh: 'ISO 80369-2, -3, -5, -6, -7 所有應用領域',
+    appliesToZh: 'ISO / IEC 80369 系列與 ISO 18250 系列各應用部分',
     quantitativeConditions: {},
-    fixtureRequiredZh: '實驗室品質系統',
+    fixtureRequiredZh: '無（本條為適用範圍）',
     testProcedureStepsZh: [
       '確認試驗方法符合 ISO 80369-20 標準規範。'
     ],
@@ -1063,7 +1063,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '自訂非標準實驗程序導致數據不具比較性。'
     ],
-    regulatoryTipZh: '實驗室需通過 ISO 17025 認證。'
+    regulatoryTipZh: 'ISO 80369-20 未要求實驗室認證；是否採用 ISO/IEC 17025 實驗室屬公司或送件要求，非本標準規定。'
   },
   'iso20-clause-2': {
     id: 'iso20-clause-2',
@@ -1074,20 +1074,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     titleZh: 'Clause 2 規範性引用文件條文',
     type: 'test_method',
     typeZh: '實驗室測試方法',
-    objectiveZh: '列出實驗室執行測試時需引用之基礎量測與計量標準。',
-    appliesToZh: '實驗室儀器校正與環境控制',
+    objectiveZh: '列出本文件規範性引用之 2 份文件：ISO 14971:2019（風險管理）與 ISO 80369-1（小口徑連接器通則）。',
+    appliesToZh: '引用文件之版次核對',
     quantitativeConditions: {},
-    fixtureRequiredZh: '儀器校正證書',
+    fixtureRequiredZh: '無（本條不含試驗程序）',
     testProcedureStepsZh: [
-      '核對壓力計、扭矩計與拉力機追溯認證。'
+      '核對報告所引用之 ISO 14971 與 ISO 80369-1 版次。'
     ],
     acceptanceCriteriaZh: [
-      '儀校具備國家標準追溯性。'
+      '不適用（本條僅列引用文件，不設判定值；儀器精度要求見各附錄 X.3，如 B.3.5、B.3.6）。'
     ],
     commonNonConformancesZh: [
-      '儀器逾期未校正。'
+      '誤以為本條規定儀器校正或實驗室認證要求；本條未含此類規定。'
     ],
-    regulatoryTipZh: '審查時需附儀校報告。'
+    regulatoryTipZh: '儀器精度要求見各附錄 X.3（例如 B.3.5 計時 ±1 s、B.3.6 壓力 ±0.3 %）；校正與追溯屬實驗室品質系統要求，非本條內容。'
   },
   'iso20-clause-3': {
     id: 'iso20-clause-3',
@@ -1211,7 +1211,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '塑膠模具分模線毛邊（Parting Line Flash）導致錐面環狀密封點被切斷。',
       '射出成型保壓不足造成 6% 錐度縮水變形（Ovality/Sink marks）。'
     ],
-    regulatoryTipZh: 'FDA 510(k) 審查重點：須明確列出預裝配條件（鎖定型 0.08-0.12 N·m 扭矩 + 26.5-27.5 N 推力；滑動型 26.5-27.5 N 推力 + ≤0.10 N·m 微旋 ≤90°）與測試壓力數據，且測試樣本數一般要求 n ≥ 30。',
+    regulatoryTipZh: '送件實務建議（非標準要求）：報告宜明確列出預裝配條件（鎖定型 0.08-0.12 N·m 扭矩 + 26.5-27.5 N 推力；滑動型 26.5-27.5 N 推力 + ≤0.10 N·m 微旋 ≤90°）與測試壓力數據。ISO 80369-7 與 ISO 80369-20 未規定樣本數（見 E.5 d、B.5 等報告要件），樣本數須自訂統計依據，可參考 ISO 80369-20 Annex J。',
     figureKey: 'ISO20-FIG-B2'
   },
   'iso20-annex-b': {
@@ -1461,7 +1461,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'T-Port 或 Stopcock 分叉結構剛性不均勻產生橢圓化（Ovalization）。',
       '母鎖定耳翼根部抗剪切截面積不足，在 Fig.C.6 鋼製淺牙下發生局部剪切脫落。'
     ],
-    regulatoryTipZh: '此條文為法規退件率最高項目！建議公端優先選用高剛性 PC/Tritan 或加厚套環（≥ 1.2mm），母端耳翼根部需強化抗剪截面。'
+    regulatoryTipZh: '以下為工程建議、非標準要求：低剛性材料較易在高扭矩下套環膨脹，可評估高剛性材料或加厚套環，母端耳翼根部宜強化抗剪截面。'
   },
   'iso20-annex-h': {
     id: 'iso20-annex-h',
@@ -1725,7 +1725,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     ],
     acceptanceCriteriaZh: [
       '【法定允收標準】靜置至少 48 小時後，通過應用標準指定之洩漏測試（ISO 80369-7 6.3：符合 6.1.1）。',
-      '【試驗報告記載】依 E.5 記錄觀察到之異常特徵（如裂紋）及所用洩漏測試方法與結果；法定判定以洩漏測試結果為準。'
+      '【試驗報告記載，非判定值】依 E.5 h) 記錄觀察到之任何異常特徵，並依 E.5 i)、l) 揭露所用洩漏測試方法與結果；判定以洩漏測試結果為準。'
     ],
     commonNonConformancesZh: [
       'PC 材質殘留內應力高，於 48 小時靜置期間受裝配過盈應力作用發生延遲性爆裂。'
@@ -1756,21 +1756,21 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     quantitativeConditions: {
       temperatureC: '標準未規定（尺寸量測溫度依實驗室量測程序）'
     },
-    fixtureRequiredZh: '硬化不鏽鋼精密夾具 (ISO: E > 3,433 MPa, Ra ≤ 0.8 µm / 實務: 17-4PH ≥45 HRC 或 316 氮化)',
+    fixtureRequiredZh: '耐腐蝕剛性材料精密夾具 (ISO C.1: Ra ≤ 0.8 µm；剛性 = E > 3,433 MPa / 實務選擇，非標準要求: 17-4PH ≥45 HRC 或 316 氮化)',
     testProcedureStepsZh: [
       '檢驗金屬件校正證書，確認錐度 6% 及耳翼寬度（C.1: 3.50mm / C.3: 2.71mm）。',
       '每次測試前以無塵布清潔金屬表面。',
       '搭配扭矩起子進一步旋合裝配。'
     ],
     acceptanceCriteriaZh: [
-      '金屬件符合 ISO 粗糙度 Ra ≤ 0.8 μm，無鏽蝕刮痕 (實務常用 17-4PH ≥45 HRC 或 316 表面氮化)。',
-      '關鍵尺寸符合 Annex C 容許公差（如 ± 0.005 mm）。'
+      '參考接頭以耐腐蝕剛性材料製成，關鍵表面粗糙度 Ra ≤ 0.8 μm（C.1）。',
+      '尺寸符合 Annex C 各圖所載尺寸與公差（如耳翼 / 螺紋外緣半徑 0.15~0.20 mm，除非另有註明）。'
     ],
     commonNonConformancesZh: [
-      '誤用第三方未經 ISO 17025 認證之廉價加工夾具，耳翼尺寸不精確。',
+      '誤用未經尺寸驗證之加工夾具，耳翼尺寸不符 Annex C 圖面。',
       '金屬件長期使用未校正，耳翼倒角磨損變圓。'
     ],
-    regulatoryTipZh: 'FDA 510(k) 審查常要求隨附參考金屬件之量測校正報告與圖號追溯。'
+    regulatoryTipZh: '送件實務建議（非標準要求）：可隨附參考金屬件之量測報告與圖號追溯。'
   },
   'iso7-6.3': {
     id: 'iso7-6.3',
@@ -1793,16 +1793,16 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '依標準預裝配程序將受測物裝配於 Annex C 參考金屬夾具上（鎖定型先旋至 0.08~0.12 N·m 扭矩再施加 26.5~27.5 N 推力；滑動型先施加 26.5~27.5 N 推力再以 ≤0.10 N·m 扭矩微旋 ≤90°，維持 5~6 秒後釋放）。',
       '於 15°C~30°C、RH 10%~70% 環境下維持組裝狀態靜置至少 48 小時（ISO 80369-20 E.2.2、E.4 b）。',
-      '依條文 6.1.1 規定進行正壓流體洩漏測試（6.1.2 氣壓正壓衰減 或 6.1.3 正壓液體落滴）驗證密封性（註：法規嚴格排除 6.2 負壓測試，因負壓會使微裂紋閉合導致誤判）。'
+      '依條文 6.1.1 規定進行正壓流體洩漏測試（6.1.2 氣壓正壓衰減 或 6.1.3 正壓液體落滴）驗證密封性（6.3 僅要求符合 6.1.1）。',
+      '依 ISO 80369-20 E.5 編製試驗報告，含 E.5 h) 觀察到之任何異常特徵、E.5 i)、l) 所用洩漏測試方法與結果（報告記載事項，不是判定值）。'
     ],
     acceptanceCriteriaZh: [
-      '【法定允收標準】靜置至少 48 小時後，必須 100% 通過條文 6.1.1 正壓流體洩漏測試（無液體落滴或壓降未達臨界值）。',
-      '【工程觀察項目】靜置後記錄表面是否有微觀銀紋 (Crazing) 或開裂等異常特徵（法規合格性判定以 6.1.1 正壓流體洩漏測試為唯一法定依據）。'
+      '【法定允收標準】靜置至少 48 小時後，必須符合條文 6.1.1 正壓流體洩漏要求（6.1.2 洩漏率 ≤ 0.005 Pa·m³/s，或 6.1.3 無足以形成落滴之水洩漏）。'
     ],
     commonNonConformancesZh: [
       'Polycarbonate (PC) 射出殘留內應力高，靜置期間受裝配應力作用發生應力爆裂。'
     ],
-    regulatoryTipZh: '標準嚴格限定以 6.1.1 正壓（氣壓衰減/水壓落滴）驗收，絕對不可誤用 6.2 負壓驗收；射出件殘留內應力偏高時，建議於模具開發階段進行退火 (Annealing) 與偏光應力檢驗。'
+    regulatoryTipZh: 'ISO 80369-7 6.3 規定靜置後須符合 6.1.1（正壓洩漏），未引用 6.2 負壓。以下為工程建議、非標準要求：射出件殘留內應力偏高時，可於模具開發階段進行退火 (Annealing) 與偏光應力檢驗。'
   },
   'iso7-clause-5': {
     id: 'iso7-clause-5',
@@ -1830,7 +1830,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '射出成型保壓不足致 6% 錐度角度偏離，產生局部過盈與單點洩漏。'
     ],
-    regulatoryTipZh: 'FDA 510(k) 審查需提供全尺寸量測報告 (Full Dimensional Inspection Report)。'
+    regulatoryTipZh: '送件實務建議（非標準要求）：可提供全尺寸量測報告 (Full Dimensional Inspection Report)。'
   },
   'iso7-clause-4': {
     id: 'iso7-clause-4',
@@ -2001,12 +2001,12 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '保持推力與扭矩 5–6 秒後鎖定測試狀態。'
     ],
     acceptanceCriteriaZh: [
-      '每次測試前之基準裝配應力高精度一致。'
+      '不適用（ISO 80369-20 無通用判定值）；各測試之預裝配依其 X.4 a) 執行，判定依各附錄與應用標準。'
     ],
     commonNonConformancesZh: [
       '手動裝配扭矩不勻導致洩漏測試數據離散度過高。'
     ],
-    regulatoryTipZh: '自動化扭矩測試機台需隨附裝配力學實時曲線紀錄。'
+    regulatoryTipZh: '以下為工程建議、非標準要求：自動化機台可記錄扭矩與軸向力曲線，作為預裝配已依 X.4 a) 執行之客觀證據。'
   }
 };
 

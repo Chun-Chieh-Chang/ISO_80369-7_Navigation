@@ -162,8 +162,8 @@ export const exportMedicalGradeExcelReport = async (config: TestConfigState, lan
   ws1.mergeCells(`A${warningStartRow}:H${warningStartRow}`);
   const warnCell = ws1.getCell(`A${warningStartRow}`);
   warnCell.value = isEn
-    ? '  ⚠️ AUDIT COMPLIANCE WARNING: Omission of any item from a) through n) may lead to FDA (510k) RFI or EU MDR notified body non-conformance.'
-    : '  ⚠️ 認證審查安全警語 (Regulatory Warning)：測試報告中若缺少上述 a) 至 n) 任何一項內容，將引來主管機關 (FDA 510k / CE MDR / TFDA) 稽核員補件發問 (RFI) 或直接退件。';
+    ? '  ⚠️ REPORT COMPLETENESS NOTE: Omitting any item of the X.5 test report list of the annex used departs from that annex. Item lists differ by annex; how a reviewer reacts is case specific and not set by the standard.'
+    : '  ⚠️ 報告完整性提醒：測試報告缺少所採附錄 X.5 清單之任一項目，即偏離該附錄；各附錄項目不同。審查端如何反應屬個案，標準並未規定。';
   warnCell.font = { name: 'Segoe UI', size: 9.5, bold: true, color: { argb: '9A3412' } };
   warnCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFEDD5' } };
   warnCell.alignment = { vertical: 'middle', horizontal: 'left' };

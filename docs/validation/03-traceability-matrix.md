@@ -3,7 +3,7 @@
 > 本檔由 `src/utils/traceability.ts` 自動產生，請勿手動編輯。
 > 更新：`UPDATE_TRACEABILITY=1 npx vitest run src/utils/traceability.test.ts`；資料變更而未更新本檔時，測試 TC-TM-SYNC 會失敗。
 
-- 工具版本：v8.45.0
+- 工具版本：v8.45.1
 - 資料核對日：2026-12-15
 - 定量數值共 78 筆（標準要求 72、工程建議 0、標準未規定 6）
 

@@ -301,7 +301,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 <ShieldAlert className="w-3.5 h-3.5 text-amber-600" /> {isEn ? '3. Material & Hardness Verification' : '3. 材質與硬度確認 (Material & Hardness Verification)'}
               </h5>
               <ul className="list-disc list-inside text-slate-600 space-y-1 text-[13px] leading-relaxed">
-                <li><strong>{isEn ? 'ISO Requirement:' : 'ISO 原文規範：'}</strong> {isEn ? 'Hardened Stainless Steel, hardened to resist wear.' : '`Hardened Stainless Steel`，要求必須硬化抗磨損 (hardened to resist wear)。'}</li>
+                <li><strong>{isEn ? 'ISO Requirement:' : 'ISO 原文規範：'}</strong> {isEn ? 'Corrosion-resistant rigid materials, Ra ≤ 0.8 µm on critical surfaces (C.1). The standard does not name a steel grade or require hardening; hardness is an engineering choice.' : '耐腐蝕剛性材料 (`corrosion-resistant rigid materials`)，關鍵面 Ra ≤ 0.8 µm（C.1）。標準未指定鋼種，亦未要求硬化；硬度屬工程選擇。'}</li>
                 <li><strong>{isEn ? 'Trade-offs:' : '材料選材權衡：'}</strong> {isEn ? 'Stavax® ESR (45~52 HRC) high purity; 17-4PH (≥45 HRC) balanced; 440C (60 HRC) ultra-hard; 316 requires nitriding.' : 'Stavax® ESR (45~52 HRC) 高純度鏡面防蝕極佳；17-4PH (≥45 HRC) 綜合佳；440C (60 HRC) 極硬但水測須防銹；316 須表面氮化。'}</li>
                 <li><strong>{isEn ? 'Certification:' : '認證實務處置：'}</strong> {isEn ? 'Verify heat-treatment certificates or surface nitriding QC reports.' : '鋼規認證須檢查熱處理強度證明或表面氮化質控報告。'}</li>
               </ul>
@@ -359,7 +359,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 <th className="p-2.5">{isEn ? 'Wear & Galling' : '耐磨損與抗咬合'}</th>
                 <th className="p-2.5">{isEn ? 'Corrosion Resist' : '水壓測試防銹性'}</th>
                 <th className="p-2.5">{isEn ? 'Comprehensive Analysis' : '綜合 CP 值分析評語'}</th>
-                <th className="p-2.5">{isEn ? 'ISO Verdict' : 'ISO 合規判定'}</th>
+                <th className="p-2.5">{isEn ? 'Suitability (engineering assessment; ISO C.1 only requires corrosion-resistant rigid material, Ra ≤ 0.8 µm)' : '適用性（工程評估；ISO C.1 僅要求耐腐蝕剛性材料、Ra ≤ 0.8 µm）'}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-slate-600">
