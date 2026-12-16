@@ -9,13 +9,19 @@ import { getFigureWorstCaseReason, getFigureDescription, translateHighlightText 
 interface ConnectorInspectorProps {
   config: TestConfigState;
   setConfig: React.Dispatch<React.SetStateAction<TestConfigState>>;
+  /**
+   * Show this figure only: the group filter and figure picker are hidden (the workspace
+   * list picks), and the Annex C reference-connector guides appear with Annex C figures.
+   */
+  figureId?: AnnexCFigureId;
 }
 
-export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, setConfig }) => {
+export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, setConfig, figureId }) => {
   const { language, t } = useLanguage();
   const isEn = language === 'en';
   const [selectedGroup, setSelectedGroup] = useState<'all' | 'ISO 80369-7' | 'ISO 80369-20' | 'Annex A' | 'Annex B' | 'Annex C'>('all');
-  const selectedFigId = config.selectedRefConnectorId || 'C.3';
+  const selectedFigId = figureId || config.selectedRefConnectorId || 'C.3';
+  const embedded = Boolean(figureId);
   const selectedFig = ANNEX_C_FIGURES[selectedFigId] || ANNEX_C_FIGURES['C.3'];
 
   const handleSelectFig = (figId: AnnexCFigureId) => {
@@ -50,7 +56,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
           </div>
 
           {/* Group Filter Tabs */}
-          <div className="neo-tray flex flex-wrap items-center gap-1.5 text-xs p-1.5 rounded-xl w-full sm:w-auto">
+          {!embedded && <div className="neo-tray flex flex-wrap items-center gap-1.5 text-xs p-1.5 rounded-xl w-full sm:w-auto">
             {[
               { id: 'all', label: t.connectors.filterAll },
               { id: 'ISO 80369-7', label: t.connectors.filterIso7 },
@@ -70,11 +76,11 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 {group.label}
               </button>
             ))}
-          </div>
+          </div>}
         </div>
 
         {/* Figure Selector Buttons - Expanded & Fully Visible */}
-        <div className="flex flex-wrap items-center gap-2 pt-3 pb-1 w-full">
+        {!embedded && <div className="flex flex-wrap items-center gap-2 pt-3 pb-1 w-full">
           {filteredFigures.map((fig) => {
             const isSelected = selectedFigId === fig.id;
             return (
@@ -93,7 +99,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
               </button>
             );
           })}
-        </div>
+        </div>}
       </div>
 
       {/* Main Details Grid */}
@@ -202,6 +208,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
         </div>
       </div>
 
+      {(!embedded || selectedFig.annexGroup === 'Annex C') && <>
       {/* Technical Standard Guide Card: ISO 80369-7:2021 Annex C.1 Manufacturing & Geometric Requirements */}
       <div className="neo-card rounded-2xl p-5 space-y-4">
         <div className="flex items-center space-x-2 border-b border-[var(--neo-border)] pb-3">
@@ -518,6 +525,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
           </table>
         </div>
       </div>
+      </>}
     </div>
   );
 };

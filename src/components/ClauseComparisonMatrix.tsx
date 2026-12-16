@@ -3,55 +3,35 @@ import { buildMatrixRows, MatrixClauseRow } from '../data/comparisonMatrixRows';
 import { ISOStandardFigureRenderer } from './ISOStandardFigureRenderer';
 import { getClauseSvgKey, getAnnexCFigure } from '../utils/isoHelpers';
 import { useLanguage } from '../i18n/LanguageContext';
-import { ClauseDetailDrawer } from './ClauseDetailDrawer';
-import { useClauseDetailDrawer, findTopicForClause, ISO20_ROW_PREFIX } from '../hooks/useClauseDetailDrawer';
-import { Table, Search, FileSpreadsheet, Filter, Info, CheckCircle2, AlertTriangle, ArrowUpDown, ChevronDown, ChevronUp, Eye, Sparkles, BookOpen } from 'lucide-react';
+import { findTopicForClause } from '../hooks/useClauseDetailDrawer';
+import { Table, FileSpreadsheet, CheckCircle2, AlertTriangle, ChevronDown, ChevronUp, Eye, Sparkles, BookOpen } from 'lucide-react';
 import ExcelJS from 'exceljs';
 import { stampWorkbook } from '../utils/exportStamp';
 
-export const ClauseComparisonMatrix: React.FC = () => {
+interface ClauseComparisonMatrixProps {
+  /** Rows to show, in index order; the workspace search and category filter decide. All when omitted. */
+  visibleRowIds?: string[];
+  /** Opens a row's full specification (Tier 2) in the workspace detail pane. */
+  onOpenClause: (rowId: string) => void;
+  /** Show this one row as a card (the clause detail pane); no banner, no table. */
+  focusRowId?: string;
+}
+
+export const ClauseComparisonMatrix: React.FC<ClauseComparisonMatrixProps> = ({ visibleRowIds, onOpenClause, focusRowId }) => {
   const { language, t } = useLanguage();
   const isEn = language === 'en';
-  const [filterType, setFilterType] = useState<string>('all');
-  const [searchTerm, setSearchTerm] = useState<string>('');
-  const [expandedClauseId, setExpandedClauseId] = useState<string | null>(null);
+  const [expandedClauseId, setExpandedClauseId] = useState<string | null>(focusRowId ?? null);
   const [selectedType64, setSelectedType64] = useState<'lock' | 'slip'>('lock');
-  // Tier 2 escalation: the same drawer the topic explorer opens.
-  const drawer = useClauseDetailDrawer();
 
   // Dynamically derive clausesList from Single Source of Truth (ISO_CLAUSES & STANDARD_CLAUSE_DETAILS)
   // Rows derive from the SSOT (ISO_CLAUSES & STANDARD_CLAUSE_DETAILS); see data/comparisonMatrixRows.ts
   const clausesList = React.useMemo<MatrixClauseRow[]>(() => buildMatrixRows(language === 'en'), [language]);
 
-  const filteredClauses = clausesList.filter(c => {
-    let matchesCat = false;
-    if (filterType === 'all') {
-      matchesCat = true;
-    } else if (filterType === 'general') {
-      matchesCat = c.category === 'general' || c.category === 'assembly' || c.id === 'Clause 4' || c.id === 'Clause 1' || c.id === 'Clause 2' || c.id === 'Clause 3';
-    } else if (filterType === 'dimensional') {
-      matchesCat = c.category === 'dimensional' || c.id === 'Annex C';
-    } else if (filterType === 'leakage') {
-      matchesCat = c.category === 'leakage';
-    } else if (filterType === 'mechanical') {
-      matchesCat = c.category === 'mechanical';
-    } else if (filterType === 'durability') {
-      matchesCat = c.category === 'durability' || c.category === 'crack';
-    } else if (filterType === 'assembly') {
-      matchesCat = c.category === 'assembly' || c.id === 'Clause 4' || c.id === 'Annex C';
-    } else {
-      matchesCat = c.category === filterType;
-    }
-
-    const q = searchTerm.toLowerCase();
-    const matchesSearch = !q ||
-      c.title.toLowerCase().includes(q) ||
-      c.iso7.toLowerCase().includes(q) ||
-      c.iso20.toLowerCase().includes(q) ||
-      c.criteria.toLowerCase().includes(q) ||
-      c.fixture.toLowerCase().includes(q);
-    return matchesCat && matchesSearch;
-  });
+  const filteredClauses = focusRowId
+    ? clausesList.filter(c => c.id === focusRowId)
+    : visibleRowIds
+      ? clausesList.filter(c => visibleRowIds.includes(c.id))
+      : clausesList;
 
   const exportExcel = async () => {
     const isEn = language === 'en';
@@ -124,7 +104,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="neo-card rounded-2xl p-5 space-y-4">
+      {!focusRowId && <div className="neo-card rounded-2xl p-5 space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center space-x-2.5">
@@ -150,48 +130,10 @@ export const ClauseComparisonMatrix: React.FC = () => {
           </button>
         </div>
 
-        {/* Filter & Search */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-3 border-t border-[var(--neo-border)]">
-          <div className="flex flex-wrap items-center gap-1.5 py-1 w-full sm:w-auto">
-            <span className="text-slate-400 font-semibold text-xs shrink-0">{t.comparisonMatrix.filterLabel}</span>
-            {[
-              { id: 'all', label: t.comparisonMatrix.catAll },
-              { id: 'general', label: t.comparisonMatrix.catGeneral },
-              { id: 'dimensional', label: t.comparisonMatrix.catDimensional },
-              { id: 'leakage', label: t.comparisonMatrix.catLeakage },
-              { id: 'mechanical', label: t.comparisonMatrix.catMechanical },
-              { id: 'durability', label: t.comparisonMatrix.catEndurance },
-              { id: 'assembly', label: t.comparisonMatrix.catFixtures }
-            ].map(f => (
-              <button
-                key={f.id}
-                onClick={() => setFilterType(f.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-medium transition-all whitespace-nowrap shrink-0 min-h-[36px] flex items-center ${
-                  filterType === f.id ? 'bg-blue-600 text-white shadow-xs font-bold' : 'neo-tray text-[var(--neo-muted)] hover:text-[var(--neo-text)]'
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center space-x-2">
-            <div className="relative w-full sm:w-60">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                placeholder={t.comparisonMatrix.searchPlaceholder}
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="neo-input w-full pl-9 pr-3 py-2 rounded-xl text-xs transition-all"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+      </div>}
 
       {/* Responsive Dual Layout */}
-      <div className="space-y-4 md:hidden">
+      <div className={focusRowId ? 'space-y-4' : 'space-y-4 md:hidden'}>
           {filteredClauses.map((clause) => {
             const svgKey = getClauseSvgKey(clause.id);
             const isExpanded = expandedClauseId === clause.id && Boolean(svgKey);
@@ -224,9 +166,9 @@ export const ClauseComparisonMatrix: React.FC = () => {
                       <span className="hidden sm:inline">{isExpanded ? t.figureTier.quickClose : t.figureTier.quickLabel}</span>
                       <span className="sm:hidden">{isExpanded ? t.figureTier.quickCloseShort : t.figureTier.quickLabelShort}</span>
                     </button>}
-                    {findTopicForClause(clause.id) && (
+                    {!focusRowId && findTopicForClause(clause.id) && (
                       <button
-                        onClick={() => drawer.openClause(clause.id)}
+                        onClick={() => onOpenClause(clause.id)}
                         title={t.figureTier.fullLabel}
                         className="p-2 bg-indigo-600 text-white hover:bg-indigo-700 rounded-xl text-xs font-bold shrink-0 flex items-center space-x-1 cursor-pointer min-h-[36px]"
                       >
@@ -342,7 +284,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
         </div>
 
         {/* Full Table View (Desktop >= 768px) */}
-        <div className="neo-card rounded-2xl overflow-hidden hidden md:block">
+        {!focusRowId && <div className="neo-card rounded-2xl overflow-hidden hidden md:block">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-[13px]">
               <thead>
@@ -464,7 +406,7 @@ export const ClauseComparisonMatrix: React.FC = () => {
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
-                              drawer.openClause(clause.id);
+                              onOpenClause(clause.id);
                             }}
                             className="mt-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1 mx-auto bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white border border-indigo-200 cursor-pointer"
                           >
@@ -520,17 +462,8 @@ export const ClauseComparisonMatrix: React.FC = () => {
             </tbody>
           </table>
         </div>
-      </div>
+      </div>}
 
-      {/* Tier 2: same deep-dive drawer the topic explorer opens */}
-      <ClauseDetailDrawer
-        isOpen={drawer.isOpen}
-        onClose={drawer.close}
-        topic={drawer.topic}
-        relatedClauses={drawer.relatedClauses}
-        activeClauseId={drawer.activeClauseId}
-        setActiveClauseId={drawer.setActiveClauseId}
-      />
     </div>
   );
 };

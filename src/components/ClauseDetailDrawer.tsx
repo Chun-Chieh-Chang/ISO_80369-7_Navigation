@@ -62,6 +62,11 @@ interface ClauseDetailDrawerProps {
   relatedClauses: StandardClauseDetail[];
   activeClauseId: string | null;
   setActiveClauseId: (id: string) => void;
+  /**
+   * Render in the page flow (the workspace detail pane) instead of as a modal overlay.
+   * Close then means "back to the overview"; ESC is left to the page.
+   */
+  inline?: boolean;
 }
 
 export const ClauseDetailDrawer: React.FC<ClauseDetailDrawerProps> = ({
@@ -70,7 +75,8 @@ export const ClauseDetailDrawer: React.FC<ClauseDetailDrawerProps> = ({
   topic,
   relatedClauses,
   activeClauseId,
-  setActiveClauseId
+  setActiveClauseId,
+  inline = false
 }) => {
   const { language, t } = useLanguage();
   const isEn = language === 'en';
@@ -88,13 +94,13 @@ export const ClauseDetailDrawer: React.FC<ClauseDetailDrawerProps> = ({
   // ESC key to close drawer
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape' && isOpen && !inline) {
         onClose();
       }
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, inline]);
 
   if (!isOpen || !topic) return null;
 
@@ -134,20 +140,24 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
   const isLeakageTopic = topic.id === 'fluid-leakage' || topic.id === 'sub-atmospheric-air-leakage' || topic.id === 'stress-cracking' || topic.category === 'leakage';
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden flex justify-center bg-slate-900/60 backdrop-blur-xs transition-opacity duration-300 animate-in fade-in">
+    <div className={inline ? 'w-full' : 'fixed inset-0 z-50 overflow-hidden flex justify-center bg-slate-900/60 backdrop-blur-xs transition-opacity duration-300 animate-in fade-in'}>
       {/* Backdrop click to close - only visible on edges */}
-      <div 
-        className="absolute inset-0 cursor-pointer" 
-        onClick={onClose} 
-        aria-label="Close drawer"
-      />
+      {!inline && (
+        <div
+          className="absolute inset-0 cursor-pointer"
+          onClick={onClose}
+          aria-label="Close drawer"
+        />
+      )}
 
       {/* Drawer Container - Full Width with Max Container */}
       <aside
-        role="dialog"
-        aria-modal="true"
+        role={inline ? 'region' : 'dialog'}
+        aria-modal={inline ? undefined : true}
         aria-label={isEn ? (topic.titleEn || topic.titleZh) : topic.titleZh}
-        className="relative w-full max-w-[1600px] bg-[var(--neo-surface)] shadow-2xl flex flex-col h-full z-10 border-x border-[var(--neo-border)]"
+        className={inline
+          ? 'relative w-full neo-card rounded-2xl overflow-hidden flex flex-col'
+          : 'relative w-full max-w-[1600px] bg-[var(--neo-surface)] shadow-2xl flex flex-col h-full z-10 border-x border-[var(--neo-border)]'}
       >
         
         {/* Drawer Header */}
@@ -227,7 +237,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
         )}
 
         {/* Drawer Scrollable Body - 100% Zero Information Loss */}
-        <div className="flex-1 overflow-y-auto">
+        <div className={inline ? '' : 'flex-1 overflow-y-auto'}>
           <div className="max-w-5xl mx-auto p-5 sm:p-8 space-y-6">
           
           {/* Active Clause Main Card */}

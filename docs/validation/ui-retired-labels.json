@@ -1,0 +1,626 @@
+{
+  "zh": [
+    {
+      "text": "Close drawer",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "⚖️ 條文橫向對照",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "⚡ 機械強度",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "主題對照庫",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "全部主題 All",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "全部圖號 All",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "全部條文 All",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "切換主題:",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "另有 1 項參數未顯示，點此展開全部 3 項",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "另有 2 項參數未顯示，點此展開全部 4 項",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "另有 3 項參數未顯示，點此展開全部 5 項",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "另有 5 項參數未顯示，點此展開全部 7 項",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "另有 6 項參數未顯示，點此展開全部 8 項",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "夾具登記",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "搜尋矩陣條文...",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "搜尋關鍵字 (例: 300kPa, 6.6, C.3, 滑牙, 龜裂)...",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "收合參數",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "最壞情況極限考驗原理說明:",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "篩選:",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "規範幾何特徵與量測 Callouts",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "規範附件圖表導航樹",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "規範附件導航庫",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "通用安全",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "💧 洩漏與氣密",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📋 主題條文導覽",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📐 Annex B CAD圖",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📐 夾具庫與力學檢驗",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📐 尺寸與夾具",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📘 80369-7 規格圖",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📘 規範探索中心",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📘 通用與預裝配",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🔧 Annex C 金屬夾具",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🔧 治具配件",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🔬 80369-20 機台圖",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🕸️ 知識關聯圖譜",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🛠️ 驗證工程工作台",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🛡️ 耐久損壞",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    }
+  ],
+  "en": [
+    {
+      "text": "1 more parameter not shown — show all 3",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "2 more parameters not shown — show all 4",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "3 more parameters not shown — show all 5",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "5 more parameters not shown — show all 7",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "6 more parameters not shown — show all 8",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "All Clauses",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "All Drawings",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "All Topics",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Annex Standard Tree",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Close drawer",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "Current Figure: ISO 80369-20 Falling Drop Liquid Leakage Test Apparatus",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Falling Drop Liquid Leakage Test Apparatus\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-20:2024 Female Reference Luer Lock (Worst-Case)",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Female Reference Luer Lock (Worst-Case)\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Female Luer Lock Connector",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Female Luer Lock Connector\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Female Luer Lock Connector with Lugs (Variant A) / Envelope",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Female Luer Lock Connector with Lugs (Variant A) / Envelope\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Female Luer Slip Connector",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Female Luer Slip Connector\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Female Reference Luer Lock (Nominal)",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Female Reference Luer Lock (Nominal)\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Female Reference Luer Lock (Worst-Case)",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Female Reference Luer Lock (Worst-Case)\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Female Reference Luer Slip",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Female Reference Luer Slip\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 ISO 80369 Non-Interchangeability Matrix",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"ISO 80369 Non-Interchangeability Matrix\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Male Luer Lock Connector with Rigid Thread Collar",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Male Luer Lock Connector with Rigid Thread Collar\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Male Luer Lock Connector with Rotatable Collar",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Male Luer Lock Connector with Rotatable Collar\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Male Luer Slip Connector",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Male Luer Slip Connector\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Male Reference Luer Lock (Nominal)",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Male Reference Luer Lock (Nominal)\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Male Reference Luer Lock (Worst-Case)",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Male Reference Luer Lock (Worst-Case)\" is still shown."
+    },
+    {
+      "text": "Current Figure: ISO 80369-7:2021 Male Reference Luer Slip",
+      "kind": "composite",
+      "reason": "Caption prefix of the old figure page; the figure title \"Male Reference Luer Slip\" is still shown."
+    },
+    {
+      "text": "Durability & Environment",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Filter:",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Fixtures & Gauges",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Geometric Features & Measurement Callouts",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Geometry & Dimensions",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "ISO 80369-20 Annex E 48小時應力龜裂試驗圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "Mechanical Strength",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Search keywords (e.g., 300kPa, 6.6, C.3, override, cracking)...",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Search matrix clauses...",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Select Topic:",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Show fewer parameters",
+      "kind": "control",
+      "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "Standard Annex Figures Navigator",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Topic Database",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Worst-Case Mechanical Challenge Rationale:",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "⚖️ Clause Matrix",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "⚡ Mechanical Strength",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "具備標準公鎖定套環內螺紋，提供均勻穩定的旋合介面。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "具備標準剛性套環與螺紋，提供與母耳翼旋合的牢固鎖定介面。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "反向旋鬆扭矩與拆卸力雙軌測試示意圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "壓降法正壓氣體洩漏測試裝置圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "專為考驗母接頭外側螺紋或耳翼強度設計的最壞幾何配合件。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "所有物理性能測試前之標準預裝配作業基準。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "抗過載滑牙測試機台與環向應力機構圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "抽吸過程水下氣泡法氣密測試裝置圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "採用標準 3.50 mm 寬度耳翼，接觸面積大、應力分佈均勻，用於提供穩定氣密配合面，避免人為干擾氣密性評估。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "提供整體包絡面極限尺寸與 Variant A 直角耳翼幾何，確保周邊結構不會干擾魯爾旋合對接。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "提供正壓氣壓衰減法 (Annex B.4) 之時間-壓力響應特徵圖，標示目標壓力視窗 (300~330 kPa) 與壓降 ΔP (PL) 的實測區間。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "標準 6% 圓錐接頭，不具備旋緊鎖定螺紋，僅用於滑動錐面配合。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "標準公魯爾滑動接頭（L1），用於無螺紋滑動對接需求。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "標準母錐面金屬接頭，無螺紋。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "標準母魯爾滑動接頭（L1），用於接收公滑動錐體。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "標準母魯爾鎖定產品，耳翼提供穩定之旋緊拉合力。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "標準預裝配定扭矩起子與軸推力機構圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "模擬抽吸負壓環境，預防靜脈空氣栓塞風險。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "模擬臨床極端最劣配合配件（最小材料條件 LMC）。極窄的 2.71 mm 耳翼會產生高度集中的剪切力與徑向膨脹力，是驗證機械強度的最嚴苛考驗！",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "氣壓衰減測試四階段壓力-時間變化曲線圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "水滴法正壓液體洩漏測試裝置圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "獨立旋轉套環避免管路絞纏，常用於三通閥、留置針及延長管路。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "目視水下氣泡流法負壓氣密檢驗裝置 (補充參考)。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "目視水滴法水壓測試裝置標準圖。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "確立跨領域物理防呆基準，確保不同臨床用途之小口徑接頭無法相互誤接。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "考驗 6% 錐面摩擦自鎖性，防止震動自動鬆脫。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "萬能拉力機軸向拉拔分離測試裝置圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "規範正壓氣壓衰減量測法，確保洩漏率不超過 0.005 Pa·m³/s。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "負壓真空衰減空氣洩漏測試裝置圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "配合 Fig.C.3 縮窄耳翼極限考驗公套環抗過鎖滑牙強度。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "驗證強拉力下螺紋與錐面之抗脫離能力。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "驗證高應力區在持續裝配應力下之抗龜裂能力與洩漏密封性。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "💧 Leakage & Sealing",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📋 Clause Guide",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📐 Annex B CAD",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📐 Dimensions & Fixtures",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📐 Fixture Inspector",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📘 80369-7 Drawings",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📘 General & Pre-assembly",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "📘 Standards Explorer",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🔧 Annex C Metal Fixtures",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🔧 Reference Fixtures",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🔬 80369-20 Diagrams",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🕸️ Knowledge Graph",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🛠️ Engineering Workbench",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "🛡️ Durability & Cracking",
+      "kind": "navigation",
+      "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    }
+  ]
+}

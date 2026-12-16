@@ -20,7 +20,13 @@ import { APP_VERSION } from '../data/appMeta';
  *   npm run content:baseline
  */
 const BASELINE_PATH = fileURLToPath(new URL('../../docs/validation/content-baseline.json', import.meta.url));
-const UI_BASELINE_PATH = fileURLToPath(new URL('../../docs/validation/ui-content-baseline.json', import.meta.url));
+/**
+ * Crawl of the interface as it is now (scripts/ui-content-crawl.js). The frozen
+ * ui-content-baseline.json is the pre-restructure record that
+ * scripts/compare-ui-content.cjs checks each new crawl against.
+ */
+const UI_CURRENT_PATH = fileURLToPath(new URL('../../docs/validation/ui-content-current.json', import.meta.url));
+const RETIRED_LABELS_PATH = fileURLToPath(new URL('../../docs/validation/ui-retired-labels.json', import.meta.url));
 const KNOWN_GAPS_PATH = fileURLToPath(new URL('../../docs/validation/content-known-gaps.json', import.meta.url));
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
 
@@ -32,7 +38,7 @@ const inventory = (): ContentUnit[] =>
 
 /** Every text segment the crawl of the interface reached, both languages. */
 const uiTexts = (): string[] => {
-  const crawl = JSON.parse(readFileSync(UI_BASELINE_PATH, 'utf8')) as { languages: Record<string, { texts: string[] }> };
+  const crawl = JSON.parse(readFileSync(UI_CURRENT_PATH, 'utf8')) as { languages: Record<string, { texts: string[] }> };
   return Object.values(crawl.languages).flatMap(l => l.texts);
 };
 
@@ -144,10 +150,47 @@ describe('TC-QS-CONTENT zero content loss against the frozen baseline', () => {
 });
 
 describe('TC-QS-REACH content reachable in the interface', () => {
-  it('leaves no unit unreachable beyond the recorded known gaps (the list may only shrink)', () => {
+  /**
+   * A label key the single-entry redesign retired: every one of its texts is either a
+   * reviewed entry of ui-retired-labels.json or still on screen, and at least one is retired.
+   */
+  const isRetiredLabelKey = (unit: ContentUnit, retired: Set<string>, corpus: string) => {
+    if (unit.kind !== 'i18n-key') return false;
+    const parts = unit.text.split(' | ').map(t => t.trim());
+    return parts.some(t => retired.has(t)) && parts.every(t => retired.has(t) || corpus.includes(t));
+  };
+
+  it('leaves no unit unreachable beyond the recorded known gaps and retired labels (the list may only shrink)', () => {
     const known = new Set(JSON.parse(readFileSync(KNOWN_GAPS_PATH, 'utf8')) as string[]);
-    const unreachable = findUnreachableUnits(inventory(), uiTexts());
-    expect(unreachable.filter(id => !known.has(id))).toEqual([]);
+    const retiredFile = JSON.parse(readFileSync(RETIRED_LABELS_PATH, 'utf8')) as Record<string, Array<{ text: string }>>;
+    const retired = new Set(Object.values(retiredFile).flat().map(e => e.text));
+    const texts = uiTexts();
+    const corpus = texts.join('\n');
+    const units = inventory();
+    const unreachable = findUnreachableUnits(units, texts);
+    const unexplained = unreachable.filter(id => {
+      if (known.has(id)) return false;
+      const unit = units.find(u => u.id === id);
+      return !(unit && isRetiredLabelKey(unit, retired, corpus));
+    });
+    expect(unexplained).toEqual([]);
+  });
+
+  if (import.meta.env.MODE === 'gaps') {
+    // npm run content:gaps — drop listed units the interface now reaches. Never adds one.
+    it('shrinks the known-gap list', () => {
+      const known = JSON.parse(readFileSync(KNOWN_GAPS_PATH, 'utf8')) as string[];
+      const unreachable = new Set(findUnreachableUnits(inventory(), uiTexts()));
+      writeFileSync(KNOWN_GAPS_PATH, JSON.stringify(known.filter(id => unreachable.has(id)), null, 2) + '\n');
+      expect(existsSync(KNOWN_GAPS_PATH)).toBe(true);
+    });
+    return;
+  }
+
+  it('keeps the known-gap list tight: every listed unit is still unreachable', () => {
+    const known = JSON.parse(readFileSync(KNOWN_GAPS_PATH, 'utf8')) as string[];
+    const unreachable = new Set(findUnreachableUnits(inventory(), uiTexts()));
+    expect(known.filter(id => !unreachable.has(id))).toEqual([]);
   });
 
   it('flags a unit whose text appears nowhere in the interface', () => {

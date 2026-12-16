@@ -38,6 +38,16 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     }
   };
 
+  // Back / forward restores the language recorded in the address with the rest of the screen.
+  useEffect(() => {
+    const onPop = () => {
+      const langParam = new URLSearchParams(window.location.search).get('lang');
+      if (langParam === 'en' || langParam === 'zh') setLanguageState(langParam);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   useEffect(() => {
     if (typeof document !== 'undefined') {
       document.title = language === 'en'

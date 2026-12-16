@@ -1,7 +1,8 @@
 /**
  * UI content crawl — runs inside the app page (dev build, which exposes React props).
  *
- * Visits every primary hub and sub-tab, in Chinese then English, and inside each view
+ * Visits every primary hub and sub-tab (legacy layout) or the single workspace, in
+ * Chinese then English, and inside each view
  * activates every element that has a click handler (buttons, cards, SVG nodes,
  * drawer tabs) until nothing new appears. It records every text node and every
  * alt / title / aria-label / placeholder seen along the way: the text a user can reach.
@@ -12,7 +13,8 @@
  * POSTed to the receiver (scripts/ui-crawl-receiver.cjs) when `postTo` is given.
  */
 (() => {
-  const SKIP = /excel|csv|匯出|export|複製|copy|列印|print|下載|download|安裝|install|^\s*(中文|EN)\s*$/i;
+  // Export buttons all name Excel or CSV; "匯出" alone also labels the DVP view, which must be visited.
+  const SKIP = /excel|csv|複製|\bcopy\b|列印|\bprint\b|下載|\bdownload\b|安裝|\binstall\b|^\s*(中文|EN)\s*$/i;
   const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   const reactProps = el => {
@@ -46,8 +48,10 @@
   /** Start of the nearest ancestor text that says more than the element: tells same-label buttons apart (one per row). */
   const signatureOf = el => {
     const own = labelOf(el).length;
-    for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
-      const t = norm(a.textContent || '');
+    // Five levels are enough to reach a row or card; going higher re-reads whole pages.
+    let depth = 0;
+    for (let a = el.parentElement; a && a !== document.body && depth < 5; a = a.parentElement, depth++) {
+      const t = norm((a.textContent || '').slice(0, own + 400));
       if (t.length > own + 15) return t.slice(0, 60);
     }
     return '';
@@ -58,9 +62,12 @@
   const CLOSE = /close|關閉|^\s*[×✕✖]\s*$/i;
   const isClose = el => CLOSE.test(labelOf(el)) || CLOSE.test(el.getAttribute('aria-label') || '');
 
+  /** Legacy layout: section tabs live in the header and are driven by crawlLanguage. */
+  const isLegacy = () => document.querySelectorAll('header nav button').length > 0;
+
   const clickables = root =>
     [...root.querySelectorAll('*')].filter(el => {
-      if (el.closest('header')) return false;
+      if (isLegacy() && el.closest('header')) return false;
       if (el.closest('a[href]')) return false;
       const p = reactProps(el);
       if (!p || typeof p.onClick !== 'function') return false;
@@ -69,7 +76,7 @@
       return !SKIP.test(label);
     });
 
-  const selects = root => [...root.querySelectorAll('select')].filter(el => !el.closest('header'));
+  const selects = root => [...root.querySelectorAll('select')].filter(el => !(isLegacy() && el.closest('header')));
 
   const setSelect = (sel, value) => {
     Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(sel, value);
@@ -80,9 +87,9 @@
    * Every action available now: one per clickable element and one per select option.
    * Close controls come last, so a drawer is explored before it is shut.
    */
-  const actions = view => {
-    const list = clickables(document.body).map(el => ({ key: keyOf(el, view), close: isClose(el), run: () => el.click() }));
-    selects(document.body).forEach((sel, i) => {
+  const actions = (view, roots = () => [document.body]) => {
+    const list = roots().flatMap(r => clickables(r)).map(el => ({ key: keyOf(el, view), close: isClose(el), run: () => el.click() }));
+    roots().flatMap(r => selects(r)).forEach((sel, i) => {
       for (const opt of [...sel.options]) {
         list.push({ key: `${view}|select#${i}|${opt.value}`, close: false, run: () => setSelect(sel, opt.value) });
       }
@@ -90,7 +97,7 @@
     return [...list.filter(a => !a.close), ...list.filter(a => a.close)];
   };
 
-  const crawlView = async (view, texts, log) => {
+  const crawlView = async (view, texts, log, roots, afterAction) => {
     const done = new Set();
     const revisits = new Map();
     let clicks = 0;
@@ -98,15 +105,18 @@
       try {
         a.run();
         clicks++;
+        window.__uiCrawlProgress.actions++;
       } catch (e) {
         log.push(`action failed in ${view}: ${e.message}`);
       }
       await sleep(25);
       collect(texts);
+      if (afterAction) await afterAction();
     };
     collect(texts);
-    for (let guard = 0; guard < 5000; guard++) {
-      const fresh = actions(view).find(a => !done.has(a.key));
+    for (let guard = 0; guard < 20000; guard++) {
+      if (guard === 19999) log.push(`action cap reached in ${view}`);
+      const fresh = actions(view, roots).find(a => !done.has(a.key));
       if (fresh) {
         done.add(fresh.key);
         await act(fresh);
@@ -114,7 +124,7 @@
       }
       // Nothing new in this state: replay a known action (a tab, a card, a drawer
       // opener) to reach states that earlier actions hid. Each key twice at most.
-      const replay = actions(view).find(a => !a.close && (revisits.get(a.key) || 0) < 2);
+      const replay = actions(view, roots).find(a => !a.close && (revisits.get(a.key) || 0) < 2);
       if (!replay) break;
       revisits.set(replay.key, (revisits.get(replay.key) || 0) + 1);
       await act(replay);
@@ -131,6 +141,10 @@
   const crawlLanguage = async (lang, log) => {
     const texts = new Set();
     const views = [];
+    if (!isLegacy()) {
+      await crawlWorkspace(lang, texts, views, log);
+      return { texts: [...texts].sort(), views };
+    }
     const hubs = headerButtons().length;
     for (let h = 0; h < hubs; h++) {
       headerButtons()[h].click();
@@ -147,11 +161,67 @@
     return { texts: [...texts].sort(), views };
   };
 
+  /** Single workspace: the address bar names each screen, so visit them one by one. */
+  const go = async search => {
+    history.pushState(null, '', `${location.pathname}${search}`);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    await sleep(60);
+  };
+  const screenOf = () => {
+    const q = new URLSearchParams(location.search);
+    return `${q.get('view') || ''}|${q.get('entity') || ''}|${q.get('id') || ''}`;
+  };
+  /** The pane beside the list, plus overlays it opens (zoom views, dialogs). */
+  const paneRoots = () => [
+    document.querySelector('main'),
+    ...[...document.querySelectorAll('[role="dialog"], .fixed')].filter(el => !el.closest('main') && !el.closest('header'))
+  ].filter(Boolean);
+
+  const crawlWorkspace = async (lang, texts, views, log) => {
+    // 1. The list itself: facets, categories, groups (item buttons open screens, crawled below).
+    await go(`?lang=${lang}`);
+    const listRoots = () => [document.querySelector('header'), document.querySelector('nav')].filter(Boolean);
+    const listClicks = await crawlView(`${lang}:list`, texts, log, () => listRoots(), async () => {
+      if (!/^\|\|$/.test(screenOf())) await go(`?lang=${lang}${location.search.match(/&(facet|cat|group)=[^&]*/g)?.join('') || ''}`);
+    });
+    views.push({ view: `${lang}:list`, clicks: listClicks });
+    // A search that matches nothing shows the empty-list message.
+    await go(`?lang=${lang}&q=zzqx-no-match`);
+    collect(texts);
+
+    // 2. Every screen: overview, DVP, then each item of each facet.
+    // The DVP report changes with the connector chosen: visit all four.
+    const screens = [`?lang=${lang}`];
+    for (const gender of ['male', 'female']) {
+      for (const type of ['lock', 'slip']) screens.push(`?lang=${lang}&view=dvp&gender=${gender}&type=${type}`);
+    }
+    for (const facet of ['clause', 'topic', 'fixture']) {
+      await go(`?lang=${lang}&facet=${facet}`);
+      const count = document.querySelectorAll('nav li button').length;
+      for (let i = 0; i < count; i++) {
+        await go(`?lang=${lang}&facet=${facet}`);
+        document.querySelectorAll('nav li button')[i].click();
+        await sleep(40);
+        screens.push(location.search.replace(/&section=[^&]*/, ''));
+      }
+    }
+    for (const search of screens) {
+      await go(search);
+      const home = screenOf();
+      const view = `${lang}:${search}`;
+      const clicks = await crawlView(view, texts, log, paneRoots, async () => {
+        if (screenOf() !== home) await go(search);
+      });
+      views.push({ view, clicks });
+    }
+  };
+
   const languageButton = () =>
     [...document.querySelectorAll('header button')].find(b => /^\s*(中文|EN)\s*$/.test(norm(b.textContent)));
 
   window.__uiCrawl = async ({ postTo } = {}) => {
     const log = [];
+    window.__uiCrawlProgress = { actions: 0 };
     const startedAs = norm(languageButton()?.textContent || '') === 'EN' ? 'zh' : 'en';
     const result = { url: location.pathname, generatedAt: new Date().toISOString(), languages: {}, log };
     result.languages[startedAs] = await crawlLanguage(startedAs, log);

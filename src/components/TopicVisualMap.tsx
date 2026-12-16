@@ -14,15 +14,21 @@ import {
   formatUnit 
 } from '../utils/i18nHelpers';
 
-export const TopicVisualMap: React.FC = () => {
+interface TopicVisualMapProps {
+  /** Show this topic's chain only; the topic picker is hidden (the workspace list picks). */
+  topicId?: string;
+}
+
+export const TopicVisualMap: React.FC<TopicVisualMapProps> = ({ topicId }) => {
   const { language, t } = useLanguage();
   const isEn = language === 'en';
   const [selectedTopicId, setSelectedTopicId] = useState<string>(ISO_TOPICS[0].id);
   const [hoveredNode, setHoveredNode] = useState<string | null>(null);
 
   const activeTopic = useMemo(() => {
-    return ISO_TOPICS.find(t => t.id === selectedTopicId) || ISO_TOPICS[0];
-  }, [selectedTopicId]);
+    const id = topicId ?? selectedTopicId;
+    return ISO_TOPICS.find(t => t.id === id) || ISO_TOPICS[0];
+  }, [topicId, selectedTopicId]);
 
   // Derived mapping links
   const mappingNodes = useMemo(() => {
@@ -115,7 +121,7 @@ export const TopicVisualMap: React.FC = () => {
         </div>
 
         {/* Topic Selector Bar */}
-        <div className="mt-4 pt-3 border-t border-[var(--neo-border)] flex flex-wrap items-center gap-2 pb-1 text-[13px]">
+        {!topicId && <div className="mt-4 pt-3 border-t border-[var(--neo-border)] flex flex-wrap items-center gap-2 pb-1 text-[13px]">
           <span className="font-bold text-slate-400 shrink-0">{t.visualMap.selectTopic}</span>
           {ISO_TOPICS.map(topic => (
             <button
@@ -130,7 +136,7 @@ export const TopicVisualMap: React.FC = () => {
               {isEn ? (topic.titleEn || topic.titleZh) : (topic.titleZh.split(' ')[1] || topic.titleZh)}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
 
       {/* Visual Flow Network Diagram */}

@@ -1,65 +1,16 @@
-import React, { useState } from 'react';
-import { Header } from './components/Header';
-import { TopicClauseExplorer } from './components/TopicClauseExplorer';
-import { TopicVisualMap } from './components/TopicVisualMap';
-import { ClauseComparisonMatrix } from './components/ClauseComparisonMatrix';
-import { ConnectorInspector } from './components/ConnectorInspector';
-import { DvpGenerator } from './components/DvpGenerator';
+import React from 'react';
+import { Workspace } from './workspace/Workspace';
 import { PwaInstallPrompt } from './components/PwaInstallPrompt';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
-import { TestConfigState } from './types';
 import { DISCLAIMER, versionLabel } from './data/appMeta';
 
 function AppContent() {
-  const [activeTab, setActiveTab] = useState<string>('topic-explorer');
   const { t, language } = useLanguage();
-
-  // Global shared test configuration state
-  const [config, setConfig] = useState<TestConfigState>({
-    deviceType: 't-port',
-    connectorGender: 'male',
-    connectorType: 'lock',
-    selectedClauseId: '6.6',
-    selectedRefConnectorId: 'C.3', // Default to ISO worst-case
-    appliedAssemblyTorqueNm: 0,
-    appliedTestTorqueNm: 0.16,
-    appliedTestForceN: 35,
-    appliedHoldTimeSec: 8,
-    selectedMaterialId: 'pp-standard',
-    collarWallThicknessMm: 1.1,
-    collarOuterDiameterMm: 7.5,
-    tPortAsymmetryFactor: 1.25
-  });
 
   return (
     <div className="min-h-screen bg-[var(--neo-bg)] text-[var(--neo-text)] font-sans selection:bg-blue-600 selection:text-white antialiased">
-      {/* Header Bar */}
-      <Header activeTab={activeTab} setActiveTab={setActiveTab} config={config} setConfig={setConfig} />
-
-      {/* Main Content Area */}
-      <main className="max-w-[1920px] w-[96%] mx-auto px-3 sm:px-6 lg:px-10 py-6 sm:py-8">
-        <div key={activeTab} className="page-transition">
-          {activeTab === 'topic-explorer' && (
-            <TopicClauseExplorer />
-          )}
-
-          {activeTab === 'visual-map' && (
-            <TopicVisualMap />
-          )}
-
-          {activeTab === 'comparison-matrix' && (
-            <ClauseComparisonMatrix />
-          )}
-
-          {activeTab === 'connectors' && (
-            <ConnectorInspector config={config} setConfig={setConfig} />
-          )}
-
-          {activeTab === 'dvp-report' && (
-            <DvpGenerator config={config} setConfig={setConfig} />
-          )}
-        </div>
-      </main>
+      {/* Single entry: one workspace, no section tabs */}
+      <Workspace />
 
       {/* Footer */}
       <footer className="border-t border-[var(--neo-border)] bg-[var(--neo-surface)] py-6 text-center text-[13px] text-[var(--neo-muted)] mt-12 print:hidden"

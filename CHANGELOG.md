@@ -4,6 +4,31 @@ All notable changes to the ISO 80369-7 & ISO 80369-20 Navigation App will be doc
 
 ## [Unreleased]
 
+### 變更：單一入口工作區（第 1 步）
+
+#### 背景
+原本 3 個主頁籤、5 個子頁籤各自有搜尋、篩選與分類，同一條文可從多處打開。改為一個入口，且不得遺失任何內容。
+
+#### 變更
+- 頁首只留：搜尋框（Enter 開啟最符合的一項）、DVP、資源選單（投影片、材料性價比頁）、語言切換。
+- 左側一份清單涵蓋條文 23 列、主題 13 個、夾具與規範圖 24 幅；條文與主題統一為 6 類測試性質，夾具依所屬標準分組並顯示圖數。
+- 右側內容區：條文總表（首頁）、單一項目的完整內容或 DVP 報告。條文規格只由一個元件呈現。
+- 全部畫面狀態寫在網址上（項目、規格頁籤、搜尋、篩選、DVP 公母／鎖滑）；重新整理與上一頁／下一頁皆還原畫面與語言。
+- Commercial 全螺紋接頭 `SML` 現在可從清單打開（改版前到不了）。
+- 新增 `src/workspace/`（`entityIndex.ts`、`urlState.ts`、`Workspace.tsx`、`WorkspaceHeader.tsx`、`EntityNavigator.tsx`、`TopicSummaryCard.tsx`）；`ClauseDetailDrawer`、`TopicVisualMap`、`ConnectorInspector`、`ClauseComparisonMatrix` 增加內嵌用參數。
+
+#### 零遺失檢核
+- 介面爬取比對：中文 1,852 → 1,997 段、英文 1,746 → 1,890 段，**遺失 0**；刻意退役的導覽／篩選／展開標籤 中 37、英 87 筆，逐筆列於 `docs/validation/ui-retired-labels.json` 並由 `scripts/build-retired-labels.cjs` 驗證。
+- 已知缺口 87 → 82（`SML` 等 6 個變可達；既有死鍵 `nav.connectors` 因同字分類鈕退役而顯露，列入）。
+- 爬取腳本改為依網址逐一造訪工作區的每個畫面；新增 `npm run content:gaps`（只縮小缺口清單）。
+
+#### 驗收
+tsc 0 errors；vitest 311/311；vite build 成功（唯一警告為既有 chunk size 提示）；中英文 Console 0 錯誤；375 px 無水平捲動；網址重新載入還原 6/6；搜尋 60/60。
+
+#### 已知限制
+- `Header.tsx`、`TopicClauseExplorer.tsx` 已不被載入，檔案保留待決定。
+- 專案未安裝 `@types/react`，tsc 不檢查 JSX 屬性；本次屬性正確性以瀏覽器實測確認。
+
 ### 新增：單一入口改版前的內容基準（零遺失檢核）
 
 #### 背景

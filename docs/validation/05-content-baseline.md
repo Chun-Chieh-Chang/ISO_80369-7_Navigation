@@ -15,7 +15,9 @@
 |---|---|---|---|
 | 資料層 | `content-baseline.json` | 681 個內容單元、3,668 個工程事實 | `contentInventory.test.ts` · TC-QS-CONTENT（每次 `npm test` 自動執行） |
 | 介面層 | `ui-content-baseline.json` | 實際點擊介面後可見的文字：中文 1,852 段、英文 1,746 段 | `scripts/compare-ui-content.cjs`（改版後重新爬取再比對） |
-| 交叉 | `content-known-gaps.json` | 資料裡有、介面上到不了的 87 個單元 | `contentInventory.test.ts` · TC-QS-REACH（清單只能縮小） |
+| 介面層（現行） | `ui-content-current.json` | 現行介面的爬取結果（單一入口改版後：中文 1,997 段、英文 1,890 段） | TC-QS-REACH 以此判斷可達性 |
+| 介面層（退役標籤） | `ui-retired-labels.json` | 改版刻意移除的導覽／篩選／展開控制項標籤，逐筆附理由 | `scripts/build-retired-labels.cjs` 產生並逐筆驗證 |
+| 交叉 | `content-known-gaps.json` | 資料裡有、介面上到不了的單元（改版前 87 個，第 1 步後 82 個） | `contentInventory.test.ts` · TC-QS-REACH（清單只能縮小） |
 
 ### 2.1 資料層的內容單元（共 681 個）
 
@@ -59,7 +61,7 @@
 - 只在滑鼠懸停時出現的內容；
 - PWA 安裝提示。
 
-## 3. 已知缺口（87 個，改版前即存在）
+## 3. 已知缺口（改版前 87 個；第 1 步後見第 6 節）
 
 | 類別 | 數量 | 原因 | 改版時的處置方向 |
 |---|---|---|---|
@@ -78,10 +80,12 @@
 **介面改版後**：
 1. 啟動開發伺服器，開啟 `/?lang=zh`。
 2. 另開終端機執行 `node scripts/ui-crawl-receiver.cjs docs/validation/ui-content-<版本>.json`。
-3. 在頁面主控台執行：`await import('/ISO_80369-7_Navigation/scripts/ui-content-crawl.js'); await window.__uiCrawl({ postTo: 'http://127.0.0.1:3999/' })`。
-4. 執行 `node scripts/compare-ui-content.cjs docs/validation/ui-content-baseline.json docs/validation/ui-content-<版本>.json`。結束代碼 0 為零遺失；非 0 會列出遺失的文字段。
+3. 在頁面主控台執行（約 8 分鐘；執行期間不要修改 `src/` 或 `package.json`，開發伺服器重新載入會中斷爬取）：`await import('/ISO_80369-7_Navigation/scripts/ui-content-crawl.js'); await window.__uiCrawl({ postTo: 'http://127.0.0.1:3999/' })`。
+4. 執行 `node scripts/build-retired-labels.cjs docs/validation/ui-content-baseline.json docs/validation/ui-content-<版本>.json` 更新退役標籤清單；結束代碼非 0 表示有無法歸類為退役標籤的遺失。
+5. 執行 `node scripts/compare-ui-content.cjs docs/validation/ui-content-baseline.json docs/validation/ui-content-<版本>.json docs/validation/ui-retired-labels.json`。結束代碼 0 為零遺失；非 0 會列出遺失的文字段。
+6. 將新爬取複製為 `ui-content-current.json`，執行 `npm run content:gaps`（只會移除已可達的缺口，不會新增），再執行 `npm test`。
 
-> 新介面的導覽結構不同時，爬取腳本中的「主頁籤／子頁籤」選擇器需要隨之調整；比對規則不變。
+> 爬取腳本自動判斷介面：有頁首頁籤時走舊流程；單一入口工作區則依網址逐一造訪條文總表、四種 DVP 公母／鎖滑組合，以及清單中的每一個項目，並在每個畫面內觸發所有可點擊元素。
 
 **刻意移除內容時**：須先經使用者核准，再執行 `npm run content:baseline` 重建資料層基準與已知缺口，並在變更紀錄說明移除了什麼、為什麼。
 
@@ -90,3 +94,48 @@
 - 暫時把 Annex B 報告項數 14 改成 15：TC-QS-CONTENT 失敗，並指出 `report-count:B` 遺失事實 `14`。
 - 從介面基準刪掉含 `C.6` 的中文段再比對：比較腳本列出 37 段遺失，結束代碼 1。
 - 單元測試涵蓋：措辭改寫視為通過；刪除單元、清空單元、少掉事實皆會報告；未出現在介面的單元會被標記。
+
+## 6. 第 1 步：單一入口工作區的檢核結果
+
+改版內容：頁首的 3 個主頁籤與 5 個子頁籤改為一個工作區（搜尋框＋清單＋內容區），所有畫面狀態寫在網址上。
+
+### 6.1 介面零遺失（`compare-ui-content.cjs`）
+
+| 語言 | 基準段數 | 改版後段數 | 遺失 | 退役標籤 |
+|---|---|---|---|---|
+| 中文 | 1,852 | 1,997 | **0** | 37 |
+| 英文 | 1,746 | 1,890 | **0** | 87 |
+
+退役標籤（`ui-retired-labels.json`）只收以下四類，每類由 `build-retired-labels.cjs` 驗證，不符合者一律算遺失：
+
+| 類別 | 中文 | 英文 | 內容 | 驗證方式 |
+|---|---|---|---|---|
+| navigation | 30 | 32 | 舊頁籤、舊分類篩選鈕、「全部 All」、舊搜尋框提示、舊欄位標題 | 人工逐筆列在腳本中 |
+| control | 7 | 7 | 「另有 N 項參數未顯示」「收合參數」「Close drawer」 | 該內容現在一律完整顯示 |
+| composite | 0 | 15 | 「Current Figure: 〈標準〉〈圖名〉」中隨舊頁面變動的前綴 | 圖名全文仍在新介面上 |
+| language | 0 | 33 | 舊英文頁面未翻譯而顯示的中文 | 同一段中文仍在中文介面上；另以譯文函式確認 33／33 段英文譯文出現在英文介面上 |
+
+### 6.2 資料零遺失與可達性
+
+- TC-QS-CONTENT：通過（681 個單元、3,668 個事實皆在）。
+- TC-QS-REACH：通過。已知缺口 87 → **82**：
+  - 移除 6 個（改版後可達）：`fixture:SML`、`i18n-mirror:figures.SML`，以及 4 筆術語字典英文。
+  - 新增 1 個：`i18n-key:nav.connectors`。這個鍵原本就沒有任何程式引用；改版前它的英文「🔧 Reference Fixtures」恰好與矩陣分類鈕同字而被算成可達，分類鈕退役後才顯露。屬既有死鍵，不是內容遺失。
+  - 舊導覽標籤的 30 個介面字串鍵：程式已不再引用；測試確認其每段文字都列在退役標籤清單或仍在畫面上，才予以接受。
+
+### 6.3 其他驗收項目
+
+| 項目 | 結果 |
+|---|---|
+| 網址還原（單元測試） | 60 個項目 × 2 種清單狀態、13 個主題的所有規格頁籤、搜尋／篩選／DVP 組合：全部來回一致 |
+| 網址還原（瀏覽器重新載入） | 條文、主題、夾具各 2 個（中英各半）：6／6 還原到同一畫面與規格頁籤 |
+| 搜尋 | 60 個項目以 id 搜尋，第 1 筆皆為該項目（60／60）；瀏覽器實測「Fig. C.6」Enter 開啟 C.6 |
+| 單一路徑 | App 載入的模組中，只有 `Workspace.tsx` 渲染 `ClauseDetailDrawer` |
+| 分類 | 23 列條文與 13 個主題各屬 6 類之一（單元測試） |
+| 375 px | 8 種畫面 × 中英文：無水平捲動 |
+| Console | 新載入後走訪 14 個畫面（中英文）：0 錯誤 |
+
+### 6.4 不再被 App 載入的舊元件（檔案保留，待決定是否刪除）
+
+- `src/components/Header.tsx`
+- `src/components/TopicClauseExplorer.tsx`
