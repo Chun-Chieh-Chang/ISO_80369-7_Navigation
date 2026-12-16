@@ -2,6 +2,33 @@
 
 All notable changes to the ISO 80369-7 & ISO 80369-20 Navigation App will be documented in this file.
 
+## [Unreleased]
+
+### 新增：單一入口改版前的內容基準（零遺失檢核）
+
+#### 背景
+介面將收斂為單一入口。改版前先凍結全部內容，讓「零內容遺失」可以量測，而不是靠目視判斷。
+
+#### 新增
+- `src/utils/contentInventory.ts`：列出 13 類共 681 個內容單元與 3,668 個工程事實（數字、附錄／圖號），涵蓋 App 外的投影片與材料性價比頁。
+- `contentInventory.test.ts`（TC-QS-CONTENT、TC-QS-REACH）：不得少掉單元或事實；介面到不了的單元只能減少。
+- `scripts/ui-content-crawl.js`、`ui-crawl-receiver.cjs`、`compare-ui-content.cjs`：實際點擊所有畫面擷取可見文字（中 1,852 段／英 1,746 段），改版後重爬比對。
+- `docs/validation/05-content-baseline.md`、URS-11。
+- `npm run content:baseline`：僅在核准移除內容時重建基準。
+
+#### 重構（行為不變）
+- 對照矩陣列資料由元件內的 `useMemo` 抽出為 `src/data/comparisonMatrixRows.ts` 的 `buildMatrixRows()`，函式本體與原碼逐行相同。
+- `i18nHelpers.ts` 匯出唯讀的 `I18N_CONTENT_MAPS` 供清冊讀取。
+
+#### 基準揭露的既有缺口（87 個，未修改）
+- 12 張投影片與材料性價比頁在 App 外。
+- Commercial 夾具 `SML` 在夾具庫無法顯示。
+- 35 個介面字串沒有任何程式引用。
+- 38 筆英文鏡像或術語未出現在畫面上。
+
+#### 驗收
+tsc 0 errors；vitest 118/118；兩次爬取文字集合差集 0；兩種刻意破壞皆被偵測。
+
 ## [v8.45.1] - 2026-12-16
 
 ### 修正：移除標準原文沒有的判據與敘述（含 ISO 80369-7 6.3 應力龜裂）

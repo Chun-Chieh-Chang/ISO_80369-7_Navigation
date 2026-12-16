@@ -1090,3 +1090,11 @@ export const formatUnit = (unit?: string, isEn?: boolean): string => {
   return unit;
 };
 
+
+/** Read-only view of the English mirror tables, for the content inventory. */
+export const I18N_CONTENT_MAPS = {
+  topics: TOPIC_I18N,
+  clauses: CLAUSE_I18N,
+  figures: FIGURE_I18N,
+  terms: TERM_DICTIONARY_EN
+} as const;

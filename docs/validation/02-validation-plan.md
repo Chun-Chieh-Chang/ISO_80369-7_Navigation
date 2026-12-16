@@ -33,6 +33,7 @@
 | URS-08 | 畫面與匯出顯示免責聲明、工具版本、標準版次、資料核對日 | `appMeta.test.ts` · Release identity and intended-use disclaimer；發版時瀏覽器檢核（見 §4） |
 | URS-09 | 對照表各列可開啟正確之詳細規格 | `isoConformance.test.ts` · Comparison matrix -> detail drawer bridge |
 | URS-10 | 所有文字不小於 13px | `readability.test.ts` · TC-UI-13PX |
+| URS-11 | 介面改版不遺失任何內容單元或工程事實，且不可達內容只減不增 | `contentInventory.test.ts` · TC-QS-CONTENT、TC-QS-REACH；介面爬取比對 `scripts/compare-ui-content.cjs`（見 `05-content-baseline.md`） |
 
 ## 3. 允收標準
 
