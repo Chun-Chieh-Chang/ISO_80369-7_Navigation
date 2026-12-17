@@ -65,11 +65,7 @@ interface ClauseDetailDrawerProps {
   relatedClauses: StandardClauseDetail[];
   activeClauseId: string | null;
   setActiveClauseId: (id: string) => void;
-  /**
-   * Render in the page flow (the workspace detail pane) instead of as a modal overlay.
-   * Close then means "back to the overview"; ESC is left to the page.
-   */
-  inline?: boolean;
+  /** Rendered in the page flow (the workspace detail pane). Close means "back to the overview"; ESC is handled by the workspace. */
 }
 
 export const ClauseDetailDrawer: React.FC<ClauseDetailDrawerProps> = ({
@@ -78,8 +74,7 @@ export const ClauseDetailDrawer: React.FC<ClauseDetailDrawerProps> = ({
   topic,
   relatedClauses,
   activeClauseId,
-  setActiveClauseId,
-  inline = false
+  setActiveClauseId
 }) => {
   const { language, t } = useLanguage();
   const isEn = language === 'en';
@@ -93,17 +88,6 @@ export const ClauseDetailDrawer: React.FC<ClauseDetailDrawerProps> = ({
   useEffect(() => {
     setSelectedFigureKey(null);
   }, [activeClauseId, topic?.id]);
-
-  // ESC key to close drawer
-  useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen && !inline) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleEsc);
-    return () => window.removeEventListener('keydown', handleEsc);
-  }, [isOpen, onClose, inline]);
 
   if (!isOpen || !topic) return null;
 
@@ -143,24 +127,12 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
   const isLeakageTopic = topic.id === 'fluid-leakage' || topic.id === 'sub-atmospheric-air-leakage' || topic.id === 'stress-cracking' || topic.category === 'leakage';
 
   return (
-    <div className={inline ? 'w-full' : 'fixed inset-0 z-50 overflow-hidden flex justify-center items-center p-4 sm:p-6 bg-slate-900/50 backdrop-blur-xs transition-opacity duration-300 animate-in fade-in'}>
-      {/* Backdrop click to close - only visible on edges */}
-      {!inline && (
-        <div
-          className="absolute inset-0 cursor-pointer"
-          onClick={onClose}
-          aria-label="Close drawer"
-        />
-      )}
-
-      {/* Drawer Container - Full Width with Max Container */}
+    <div className="w-full">
+      {/* Drawer Container */}
       <aside
-        role={inline ? 'region' : 'dialog'}
-        aria-modal={inline ? undefined : true}
+        role="region"
         aria-label={isEn ? (topic.titleEn || topic.titleZh) : topic.titleZh}
-        className={inline
-          ? 'relative w-full neo-card rounded-2xl overflow-hidden flex flex-col'
-          : 'relative w-full max-w-[1120px] bg-[var(--neo-surface)] shadow-2xl flex flex-col h-full max-h-full z-10 rounded-2xl overflow-hidden border border-[var(--neo-hairline)]'}
+        className="relative w-full neo-card rounded-2xl overflow-hidden flex flex-col"
       >
         
         {/* Drawer Header */}
@@ -241,7 +213,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
         )}
 
         {/* Drawer Scrollable Body - 100% Zero Information Loss */}
-        <div className={inline ? '' : 'flex-1 overflow-y-auto'}>
+        <div>
           <div className="max-w-5xl mx-auto p-5 sm:p-8 space-y-6">
           
           {/* Active Clause Main Card */}
@@ -252,10 +224,10 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
               <div className="mac-box p-4 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
-                    <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-blue-100 text-blue-900 border border-blue-200">
+                    <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-[var(--neo-pill)] text-slate-800 border border-[var(--neo-hairline)]">
                       {activeClause.standard}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-indigo-100 text-indigo-900 border border-indigo-200">
+                    <span className="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-[var(--neo-pill)] text-slate-800 border border-[var(--neo-hairline)]">
                       §{activeClause.clauseNumber}
                     </span>
                   </div>

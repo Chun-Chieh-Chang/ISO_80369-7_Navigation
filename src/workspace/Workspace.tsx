@@ -117,6 +117,19 @@ export const Workspace: React.FC = () => {
     update({ view: 'detail', entity: e.kind, id: e.id, section: undefined, facet: e.kind }, true);
   }, [update]);
 
+  // Esc goes back to the overview from a detail or DVP screen (the "Close (ESC)" labels promise it).
+  // Ignored while typing, and when a menu, select or dialog has already handled the key.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented || state.view === 'overview') return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.closest('input, textarea, select, [contenteditable="true"], [role="dialog"]'))) return;
+      goOverview();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [state.view, goOverview]);
+
   const openClause = useCallback(
     (rowId: string) => update({ view: 'detail', entity: 'clause', id: rowId, section: undefined, facet: 'clause' }, true),
     [update]
@@ -132,7 +145,6 @@ export const Workspace: React.FC = () => {
     return (
       <ClauseDetailDrawer
         key={`${state.entity}:${state.id}`}
-        inline
         isOpen
         onClose={goOverview}
         topic={topic}

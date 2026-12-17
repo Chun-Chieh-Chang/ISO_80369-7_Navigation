@@ -140,7 +140,7 @@
 ### 6.4 不再被 App 載入的舊元件（檔案保留，待決定是否刪除）
 
 - `src/components/Header.tsx`
-- `src/components/TopicClauseExplorer.tsx`
+- `src/components/TopicClauseExplorer.tsx`（2026-12-17 已刪除，使用者同意；git 歷史可還原）
 
 ## 7. 第 2 步：已知缺口 82 → 0
 

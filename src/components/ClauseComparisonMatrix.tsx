@@ -425,10 +425,10 @@ export const ClauseComparisonMatrix: React.FC<ClauseComparisonMatrixProps> = ({ 
                           <div className="neo-card rounded-2xl p-4 sm:p-5 space-y-4">
                             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                               <div className="flex items-center space-x-2">
-                                <span className="bg-amber-100 text-amber-800 font-bold text-xs px-2.5 py-1 rounded-md border border-amber-200 shrink-0">
+                                <span className="bg-[var(--neo-pill)] text-slate-800 border border-[var(--neo-hairline)] font-bold text-xs px-2.5 py-1 rounded-md shrink-0">
                                   {t.figureTier.quickLabel}
                                 </span>
-                                <span className="bg-indigo-100 text-indigo-800 font-mono font-bold text-xs px-2.5 py-1 rounded-md border border-indigo-200">
+                                <span className="bg-[var(--neo-pill)] text-slate-800 border border-[var(--neo-hairline)] font-mono font-bold text-xs px-2.5 py-1 rounded-md">
                                   {isEn ? `${clause.iso7} Embedded CAD Blueprint` : `${clause.iso7} 內嵌規範圖示 (SVG CAD / 3D Render)`}
                                 </span>
                                 <h4 className="font-bold text-slate-900 text-sm">{clause.title} — {isEn ? 'Standard Test Apparatus & CAD Blueprint' : '規範實驗裝置與 CAD 圖解'}</h4>

@@ -181,6 +181,20 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
   }, [effectiveSvgKey, currentBlueprintPath, currentTestingBlueprintPath, displayMode]);
 
   const [showZoomModal, setShowZoomModal] = useState(false);
+
+  // Esc closes the open overlay first, before the workspace treats it as "back to overview".
+  useEffect(() => {
+    if (!showZoomModal && !showCategoryModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setShowZoomModal(false);
+      setShowCategoryModal(false);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [showZoomModal, showCategoryModal]);
   const [zoomImageSrc, setZoomImageSrc] = useState<string>('');
   const [zoomImageTitle, setZoomImageTitle] = useState<string>('');
 
@@ -216,7 +230,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
       {/* Fig.Header Bar */}
       <div className="bg-[var(--neo-inset)] border-b border-[var(--neo-border)] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center space-x-2.5">
-          <span className="bg-blue-100/90 text-blue-800 border border-blue-200/80 font-mono font-bold px-2.5 py-0.5 rounded-md shadow-2xs">
+          <span className="bg-[var(--neo-pill)] text-slate-800 border border-[var(--neo-hairline)] font-mono font-bold px-2.5 py-0.5 rounded-md">
             {standard}
           </span>
           <div>

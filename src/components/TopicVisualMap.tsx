@@ -108,7 +108,7 @@ export const TopicVisualMap: React.FC<TopicVisualMapProps> = ({ topicId }) => {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center space-x-2.5">
-              <span className="bg-indigo-50 text-indigo-800 border border-indigo-200 text-[13px] font-bold px-3 py-1 rounded-lg flex items-center gap-1.5 shadow-2xs">
+              <span className="mac-box text-slate-800 text-[13px] font-semibold px-3 py-1 flex items-center gap-1.5">
                 <Network className="w-4 h-4 text-indigo-700" />
                 {t.visualMap.badge}
               </span>
@@ -329,7 +329,7 @@ export const TopicVisualMap: React.FC<TopicVisualMapProps> = ({ topicId }) => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2 font-mono text-[13px]">
-            <span className="bg-blue-100 text-blue-900 border border-blue-200/60 px-2.5 py-1 rounded-lg font-bold">
+            <span className="bg-[var(--neo-pill)] text-slate-800 border border-[var(--neo-hairline)] px-2.5 py-1 rounded-lg font-bold">
               {isEn ? (activeTopic.titleEn || activeTopic.titleZh) : (activeTopic.titleZh.split(' ')[1] || activeTopic.titleZh)}
             </span>
             <ArrowRight className="w-4 h-4 text-slate-400" />
