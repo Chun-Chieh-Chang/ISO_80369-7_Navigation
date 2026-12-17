@@ -48,8 +48,8 @@ const SourceChip: React.FC<{ source?: QuantSource; isEn: boolean }> = ({ source,
 /** Challenge-phase fields in display order; every quantitative key a card may carry. */
 const CHALLENGE_FIELDS: Array<{ key: string; zh: string; en: string; border: string; label: string; value: string; wide?: boolean }> = [
   { key: 'testPressureKpa', zh: '測試壓力:', en: 'Pressure:', border: 'border-[var(--neo-hairline)]', label: 'text-blue-600', value: 'text-blue-900' },
-  { key: 'testTorqueNm', zh: '測試扭矩:', en: 'Torque:', border: 'border-[var(--neo-hairline)]', label: 'text-amber-700', value: 'text-amber-900' },
-  { key: 'testForceN', zh: '測試拉力:', en: 'Force:', border: 'border-[var(--neo-hairline)]', label: 'text-emerald-700', value: 'text-emerald-900' },
+  { key: 'testTorqueNm', zh: '測試扭矩:', en: 'Torque:', border: 'border-[var(--neo-hairline)]', label: 'text-amber-800', value: 'text-amber-900' },
+  { key: 'testForceN', zh: '測試拉力:', en: 'Force:', border: 'border-[var(--neo-hairline)]', label: 'text-emerald-800', value: 'text-emerald-900' },
   { key: 'holdTimeSec', zh: '考驗時間:', en: 'Hold Time:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
   { key: 'holdTimeHours', zh: '持續時間:', en: 'Duration:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
   { key: 'restTimeMin', zh: '靜置時間:', en: 'Rest Time:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },

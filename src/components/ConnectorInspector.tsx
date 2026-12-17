@@ -180,7 +180,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                   selectedFig.intendedClauses.map((clauseId) => {
                     const clause = ISO_CLAUSES[clauseId];
                     return (
-                      <div key={clauseId} className="bg-blue-50/80 p-2.5 rounded-xl border border-blue-200 text-xs flex items-start gap-2">
+                      <div key={clauseId} className="mac-box p-2.5 text-xs flex items-start gap-2">
                         <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                         <div>
                           <div className="font-bold text-blue-900">{isEn ? (clause.title || clause.titleZh) : clause.titleZh} (Clause {clause.id})</div>
@@ -190,7 +190,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                     );
                   })
                 ) : (
-                  <div className="bg-amber-50 text-amber-900 p-3 rounded-xl border border-amber-200 text-xs font-medium leading-relaxed">
+                  <div className="mac-box text-amber-900 p-3 text-xs font-medium leading-relaxed">
                     {isEn 
                       ? 'ℹ️ This drawing provides baseline geometry (e.g. Fig.A.1 non-interchangeability matrix or Fig.B.6 envelope) and serves as an overarching design review basis.' 
                       : 'ℹ️ 此圖號為全框架基礎幾何規範（如 Fig.A.1 防誤插矩陣或 Fig.B.6 包絡面），不單獨對應單一測試條款，但為全系統設計審查之核心依據。'}
@@ -200,7 +200,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
             </div>
 
             {/* Engineering Rationale */}
-            <div className="bg-amber-50/90 p-4 rounded-xl border border-amber-200 text-xs space-y-2">
+            <div className="mac-box p-4 text-xs space-y-2">
               <h4 className="font-bold text-amber-950 flex items-center gap-1.5">
                 <ShieldAlert className="w-4 h-4 text-amber-600" /> {isEn ? 'Geometric Engineering Philosophy & Design Rationale' : '幾何工程哲學與設計考量 (Engineering Rationale)'}
               </h4>
@@ -264,7 +264,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
 
         {/* Calibration & Certification Standard Section */}
         <div className="mt-4 pt-4 border-t border-[var(--neo-border)] space-y-3">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-blue-50/80 p-3 rounded-xl border border-blue-200/80 text-xs">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mac-box p-3 text-xs">
             <div className="flex items-center space-x-2">
               <span className="bg-blue-600 text-white font-mono font-bold px-2 py-0.5 rounded text-[13px]">
                 Certification & Calibration
@@ -317,7 +317,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
             </div>
 
             {/* Aspect 4 */}
-            <div className="bg-emerald-50/70 p-3.5 rounded-xl border border-emerald-200 space-y-1.5">
+            <div className="mac-box p-3.5 space-y-1.5">
               <h5 className="font-bold text-emerald-950 text-[13px] flex items-center gap-1.5">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> {isEn ? '4. Legacy Compatibility Clause' : '4. 歷史版本過渡相容條款 (Legacy Compatibility)'}
               </h5>
@@ -386,7 +386,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 <td className="p-2.5 font-mono font-bold text-blue-700">40 – 45 HRC</td>
                 <td className="p-2.5 font-mono">196 GPa</td>
                 <td className="p-2.5 text-slate-700">{isEn ? 'Excellent (Precipitation hardened strength)' : '優秀 (沉澱硬化相強度高)'}</td>
-                <td className="p-2.5 text-emerald-700 font-medium">{isEn ? '🌟 Good (Cu/Ni/Cr corrosion resistance)' : '🌟 良好 (含 Cu/Ni/Cr 防銹)'}</td>
+                <td className="p-2.5 text-emerald-800 font-medium">{isEn ? '🌟 Good (Cu/Ni/Cr corrosion resistance)' : '🌟 良好 (含 Cu/Ni/Cr 防銹)'}</td>
                 <td className="p-2.5 font-medium text-slate-800">{isEn ? 'P/P champion! Economical heat treatment with great hardness & rust resistance.' : '性價比之王！熱處理便宜防銹高硬度兼備。'}</td>
                 <td className="p-2.5"><span className="bg-emerald-100 text-emerald-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-emerald-300">{isEn ? '✅ Fully Compliant (Standard Benchmark)' : '✅ 完全合規 (鋼規標配)'}</span></td>
               </tr>
@@ -404,8 +404,8 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 </td>
                 <td className="p-2.5 font-mono font-bold text-blue-700">45 – 52 HRC</td>
                 <td className="p-2.5 font-mono">200 GPa</td>
-                <td className="p-2.5 text-emerald-700 font-medium">{isEn ? 'Superior (High purity, anti-galling)' : '極佳 (高純淨相，耐磨抗咬)'}</td>
-                <td className="p-2.5 text-emerald-700 font-medium">{isEn ? '🌟 Excellent (Mirror-polish water resistance)' : '🌟 優秀 (鏡面抗水蒸氣)'}</td>
+                <td className="p-2.5 text-emerald-800 font-medium">{isEn ? 'Superior (High purity, anti-galling)' : '極佳 (高純淨相，耐磨抗咬)'}</td>
+                <td className="p-2.5 text-emerald-800 font-medium">{isEn ? '🌟 Excellent (Mirror-polish water resistance)' : '🌟 優秀 (鏡面抗水蒸氣)'}</td>
                 <td className="p-2.5 font-medium text-slate-800">{isEn ? 'Top tier medical choice! 45-52 HRC + mirror polish corrosion resistance.' : '高階醫療首選！45-52 HRC + 鏡面抗蝕。'}</td>
                 <td className="p-2.5"><span className="bg-emerald-100 text-emerald-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-emerald-300">{isEn ? '✅ Fully Compliant (Medical Top Choice)' : '✅ 完全合規 (醫療首選)'}</span></td>
               </tr>
@@ -424,7 +424,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 <td className="p-2.5 font-mono font-bold text-indigo-700">58 – 60 HRC</td>
                 <td className="p-2.5 font-mono">200 GPa</td>
                 <td className="p-2.5 text-slate-700">{isEn ? 'Very High (Martensite high scratch resistance)' : '極高 (馬氏體高硬度抗刮)'}</td>
-                <td className="p-2.5 text-amber-700 font-medium">{isEn ? '⚠️ Moderate (Requires drying after water tests)' : '⚠️ 較弱 (水測後須防銹擦乾)'}</td>
+                <td className="p-2.5 text-amber-800 font-medium">{isEn ? '⚠️ Moderate (Requires drying after water tests)' : '⚠️ 較弱 (水測後須防銹擦乾)'}</td>
                 <td className="p-2.5 font-medium text-slate-800">{isEn ? '58-60 HRC extremely economical, but requires post-test rust maintenance.' : '58-60 HRC 極便宜，但水測後須保養。'}</td>
                 <td className="p-2.5"><span className="bg-emerald-100 text-emerald-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-emerald-300">{isEn ? '✅ Compliant (Hard, rust care required)' : '✅ 合規 (極硬，須防銹)'}</span></td>
               </tr>
@@ -442,8 +442,8 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 </td>
                 <td className="p-2.5 font-mono font-bold text-indigo-700">58 – 62 HRC</td>
                 <td className="p-2.5 font-mono">210 GPa</td>
-                <td className="p-2.5 text-emerald-700 font-medium">{isEn ? 'Ultimate (Vanadium carbide wear resistance)' : '頂級 (碳化釩極致抗磨)'}</td>
-                <td className="p-2.5 text-emerald-700 font-medium">{isEn ? '🌟 Excellent (18% Cr powder corrosion resist)' : '🌟 優秀 (18% Cr 粉末防鏽)'}</td>
+                <td className="p-2.5 text-emerald-800 font-medium">{isEn ? 'Ultimate (Vanadium carbide wear resistance)' : '頂級 (碳化釩極致抗磨)'}</td>
+                <td className="p-2.5 text-emerald-800 font-medium">{isEn ? '🌟 Excellent (18% Cr powder corrosion resist)' : '🌟 優秀 (18% Cr 粉末防鏽)'}</td>
                 <td className="p-2.5 font-medium text-slate-800">{isEn ? 'Ultimate performance, though high machining and stock costs.' : '頂級極致性能，但原料切削成本高。'}</td>
                 <td className="p-2.5"><span className="bg-emerald-100 text-emerald-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-emerald-300">{isEn ? '✅ Fully Compliant (Premium Powder Steel)' : '✅ 完全合規 (頂級粉末鋼)'}</span></td>
               </tr>
@@ -462,7 +462,7 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 <td className="p-2.5 font-mono font-bold text-blue-700">{isEn ? 'Surface >68 HRC' : '表面 >68 HRC'}<span className="block font-normal text-[13px] text-slate-400">{isEn ? 'Core <20 HRC' : '基材 <20 HRC'}</span></td>
                 <td className="p-2.5 font-mono">193 GPa</td>
                 <td className="p-2.5 text-slate-700">{isEn ? 'Excellent (Nitrided surface inhibits galling)' : '優秀 (氮化表面層抑制咬死)'}</td>
-                <td className="p-2.5 text-emerald-700 font-medium">{isEn ? '🌟 Superior (Preserves 316 corrosion resistance)' : '🌟 極佳 (保留 316 高抗蝕)'}</td>
+                <td className="p-2.5 text-emerald-800 font-medium">{isEn ? '🌟 Superior (Preserves 316 corrosion resistance)' : '🌟 極佳 (保留 316 高抗蝕)'}</td>
                 <td className="p-2.5 font-medium text-slate-800">{isEn ? 'Economical raw stock but proprietary low-temp nitriding is costly.' : '基材便宜但特殊氮化處理費用極高。'}</td>
                 <td className="p-2.5"><span className="bg-emerald-100 text-emerald-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-emerald-300">{isEn ? '✅ Compliant (Surface nitriding required)' : '✅ 合規 (須表面氮化)'}</span></td>
               </tr>
@@ -478,10 +478,10 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                   {isEn ? 'Free-Cutting Brass' : '快削黃銅 Free-Cutting Brass'}
                   <span className="block font-mono text-[13px] text-slate-400 font-normal">C36000 / UNS C36000</span>
                 </td>
-                <td className="p-2.5 font-mono text-amber-700">&lt; 10 HRC (110-140 HV)</td>
+                <td className="p-2.5 font-mono text-amber-800">&lt; 10 HRC (110-140 HV)</td>
                 <td className="p-2.5 font-mono">105 GPa</td>
-                <td className="p-2.5 text-amber-700">{isEn ? '❌ Poor (Soft, lugs easily deform under torque)' : '❌ 較差 (質軟，高頻耳翼易變形)'}</td>
-                <td className="p-2.5 text-amber-700">{isEn ? '⚠️ Moderate (No rust but tarnishes)' : '⚠️ 中等 (無銹但易氧化變色)'}</td>
+                <td className="p-2.5 text-amber-800">{isEn ? '❌ Poor (Soft, lugs easily deform under torque)' : '❌ 較差 (質軟，高頻耳翼易變形)'}</td>
+                <td className="p-2.5 text-amber-800">{isEn ? '⚠️ Moderate (No rust but tarnishes)' : '⚠️ 中等 (無銹但易氧化變色)'}</td>
                 <td className="p-2.5 font-medium text-slate-800">{isEn ? 'Inexpensive, but high-torque threads deform easily.' : '極便宜，但高頻旋合耳朵極易變形。'}</td>
                 <td className="p-2.5"><span className="bg-amber-100 text-amber-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-amber-300">{isEn ? '⚠️ Conditionally Permitted (Low-frequency jigs only)' : '⚠️ 有限度允許 (低頻治具)'}</span></td>
               </tr>
@@ -497,10 +497,10 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                   {isEn ? 'Titanium Grade 5' : '鈦合金 Ti-6Al-4V'}
                   <span className="block font-mono text-[13px] text-slate-400 font-normal">Titanium Grade 5 (Ti-6Al-4V)</span>
                 </td>
-                <td className="p-2.5 font-mono text-amber-700">35 – 38 HRC</td>
+                <td className="p-2.5 font-mono text-amber-800">35 – 38 HRC</td>
                 <td className="p-2.5 font-mono">114 GPa</td>
-                <td className="p-2.5 text-amber-700">{isEn ? '⚠️ Moderate (Dry friction adhesive galling)' : '⚠️ 一般 (乾摩擦易黏著咬合)'}</td>
-                <td className="p-2.5 text-emerald-700 font-medium">{isEn ? '🌟 Superior (Biocompatible & rust-proof)' : '🌟 極佳 (生物相容極抗蝕)'}</td>
+                <td className="p-2.5 text-amber-800">{isEn ? '⚠️ Moderate (Dry friction adhesive galling)' : '⚠️ 一般 (乾摩擦易黏著咬合)'}</td>
+                <td className="p-2.5 text-emerald-800 font-medium">{isEn ? '🌟 Superior (Biocompatible & rust-proof)' : '🌟 極佳 (生物相容極抗蝕)'}</td>
                 <td className="p-2.5 font-medium text-slate-800">{isEn ? 'Expensive and difficult to machine; prone to thread galling.' : '材料昂貴且極難切削，乾摩擦易咬死。'}</td>
                 <td className="p-2.5"><span className="bg-amber-100 text-amber-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-amber-300">{isEn ? '⚠️ Coating required to prevent thread galling' : '⚠️ 須鍍膜才防旋合磨損'}</span></td>
               </tr>
@@ -514,12 +514,12 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
                 </td>
                 <td className="p-2.5 font-bold text-slate-900">
                   AISI 316 / 316L ({isEn ? 'Raw Annealed' : '未處理退火態'})
-                  <span className="block font-mono text-[13px] text-rose-500 font-normal">Standard Annealed Stainless</span>
+                  <span className="block font-mono text-[13px] text-rose-700 font-normal">Standard Annealed Stainless</span>
                 </td>
                 <td className="p-2.5 font-mono text-rose-600">&lt; 20 HRC (150-200 HV)</td>
                 <td className="p-2.5 font-mono">193 GPa</td>
                 <td className="p-2.5 text-rose-600 font-bold">{isEn ? '❌ Severe (Too soft, severe galling & seizure)' : '❌ 極差 (過軟易 Galling 咬死)'}</td>
-                <td className="p-2.5 text-emerald-700 font-medium">🌟 {isEn ? 'Superior' : '極佳'}</td>
+                <td className="p-2.5 text-emerald-800 font-medium">🌟 {isEn ? 'Superior' : '極佳'}</td>
                 <td className="p-2.5 font-bold text-rose-700">{isEn ? 'Zero value! Soft unhardened steel fails ISO wear requirements.' : '性價比為零！未經硬化不符 ISO 規定。'}</td>
                 <td className="p-2.5"><span className="bg-rose-100 text-rose-800 text-[13px] font-bold px-2 py-0.5 rounded-md border border-rose-300">{isEn ? '❌ Non-Compliant (Soft, fails wear resistance)' : '❌ 不合規 (未硬化無法抗磨)'}</span></td>
               </tr>

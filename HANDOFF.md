@@ -10,7 +10,7 @@ QA 參考工具（React + Vite + Tailwind v4 PWA），對照 ISO 80369-7:2021 �
 - **ISO 條文內容與原文核對在另一台電腦處理。** 此處不要動 `src/data/isoTopicsData.ts`、`src/data/criterionSources.ts`、`src/data/quantitativeSources.ts`、`docs/validation/` 的內容。UI 改動須與內容無關（內容零損失基準須通過）。
 
 ## 目前狀態
-- 最近 commit：`fa781f7` 來源標籤與矩陣詳情、`8b0fed8` HANDOFF、`dd2bc9f` 文件、`76fc95c` 更平的 Apple 質感、`4645f6f` 條文抽屜 Mac 風試作、`6ffecb9` v8.45.2。
+- 最近 commit：UI 收尾（見 git log）、`fa781f7` 來源標籤與矩陣詳情、`8b0fed8` HANDOFF、`dd2bc9f` 文件、`76fc95c` 更平的 Apple 質感、`4645f6f` 條文抽屜 Mac 風試作、`6ffecb9` v8.45.2。
 - 驗證：`npx tsc --noEmit` 0 錯誤；`npx vitest run` 364/364（12 檔）；`npm run build` 成功。
 - 工作區乾淨。
 
@@ -21,9 +21,11 @@ QA 參考工具（React + Vite + Tailwind v4 PWA），對照 ISO 80369-7:2021 �
 - Apple 設計準繩：全域 skill 在 `~/.claude/skills/apple-design`（只在本機）。
 
 ## 待辦（UI）
-1. 已完成（fa781f7）：數值小格與來源標籤改安靜樣式；矩陣詳情的彩色方塊改 `.mac-box`。
-2. 尚未逐一檢視：DVP 畫面（仍有藍、琥珀提示框）、英文版、6.1 / 6.4 以外的條文。整體重排（側邊欄加工具列）未決定。
-3. `TopicClauseExplorer.tsx`（約 660 行）沒有任何畫面引用，連帶抽屜的彈出式分支不會執行。使用者決定先不刪。
+UI 範圍內的項目已全部完成並驗證（2026-12-17）：
+- 條文抽屜、矩陣詳情、DVP、主題圖、夾具／圖面頁的彩色底方塊已統一為 `.mac-box` / `.mac-group`。
+- 對比以瀏覽器實測：10 個畫面（總覽、6.1、6.4、6.6、Annex C、兩個主題、兩個夾具、DVP）× 中英文，靜止後 0 筆不合格（轉場中的瞬間值與 sr-only 文字不計）。修過的：數值標籤 emerald/amber-700 → 800、材料表 rose-500 → 700。
+- 唯一保留不動：`TopicClauseExplorer.tsx`（約 660 行）沒有任何畫面引用，連帶抽屜的彈出式分支不會執行；使用者決定先不刪。
+- 整體重排（側邊欄加工具列）使用者未要求，不做。
 
 使用者已決定暫不做：深色模式、44px 點擊區、esbuild 警告。
 

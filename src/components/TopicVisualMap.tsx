@@ -154,7 +154,7 @@ export const TopicVisualMap: React.FC<TopicVisualMapProps> = ({ topicId }) => {
               <span>{t.visualMap.step1Title}</span>
             </div>
 
-            <div className="bg-blue-50 border border-blue-300/80 rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div className="mac-box p-4 space-y-2.5">
               <span className="text-[13px] bg-blue-600 text-white font-bold px-2.5 py-0.5 rounded-md shadow-2xs">
                 {isEn ? activeTopic.category : activeTopic.categoryZh}
               </span>
@@ -290,7 +290,7 @@ export const TopicVisualMap: React.FC<TopicVisualMapProps> = ({ topicId }) => {
               ))}
 
               {/* Acceptance Criteria Card */}
-              <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-3.5 space-y-1.5 shadow-2xs">
+              <div className="mac-box p-3.5 space-y-1.5">
                 <div className="flex items-center space-x-1.5 text-emerald-800 text-[13px] font-bold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                   <span>{isEn ? 'Pass / Acceptance Criteria' : '最終 Pass 合格判定'}</span>

@@ -430,7 +430,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
 
         {/* Selection Reason / Rationale Callout Box */}
         {(selectionReasonZh || selectionReasonEn) && (
-          <div className="mt-3 w-full bg-blue-50/90 border border-blue-200/90 p-3.5 rounded-xl text-xs space-y-1.5 shadow-2xs">
+          <div className="mt-3 w-full mac-box p-3.5 text-xs space-y-1.5">
             <div className="flex items-center justify-between text-blue-900 font-bold">
               <span className="flex items-center gap-1.5 text-blue-800">
                 <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />

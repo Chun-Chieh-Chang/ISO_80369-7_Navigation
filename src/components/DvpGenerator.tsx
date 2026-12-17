@@ -472,7 +472,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
           </div>
 
           {/* Annex A Environmental Preconditioning Highlight Banner */}
-          <div className="bg-blue-50 border border-blue-200/80 rounded-2xl p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-2xs">
+          <div className="mac-box p-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="flex items-start space-x-3">
               <div className="p-2.5 bg-blue-600 text-white rounded-xl shadow-xs shrink-0 mt-0.5">
                 <Thermometer className="w-5 h-5" />
@@ -553,7 +553,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
             ))}
           </div>
 
-          <div className="bg-amber-50 p-4 rounded-xl border border-amber-200 text-xs text-amber-900 space-y-1">
+          <div className="mac-box p-4 text-xs text-amber-900 space-y-1">
             <div className="font-bold flex items-center space-x-1.5 text-amber-950">
               <Info className="w-4 h-4 text-amber-600" />
               <span>{language === 'en' ? 'Regulatory Compliance & Audit Warning:' : '法規查核與認證審查注意事項 (Regulatory Compliance Warning):'}</span>
