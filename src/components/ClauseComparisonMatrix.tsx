@@ -109,7 +109,7 @@ export const ClauseComparisonMatrix: React.FC<ClauseComparisonMatrixProps> = ({ 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center space-x-2.5">
-              <span className="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[13px] font-bold px-3 py-1 rounded-lg flex items-center gap-1.5 shadow-2xs">
+              <span className="mac-box text-emerald-800 text-[13px] font-semibold px-3 py-1 flex items-center gap-1.5">
                 <Table className="w-4 h-4 text-emerald-600" />
                 {t.comparisonMatrix.badge}
               </span>
@@ -182,24 +182,24 @@ export const ClauseComparisonMatrix: React.FC<ClauseComparisonMatrixProps> = ({ 
 
                 {/* Standard Mapping Info */}
                 <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                  <div className="neo-tray p-2 rounded-xl">
+                  <div className="mac-box p-2">
                     <span className="text-slate-400 block text-[13px]">{language === 'en' ? 'ISO 80369-7 Clause:' : 'ISO 80369-7 條文:'}</span>
                     <strong className="text-blue-900">{clause.iso7}</strong>
                   </div>
-                  <div className="bg-indigo-50/50 p-2 rounded-xl border border-indigo-100">
-                    <span className="text-indigo-500 block text-[13px]">{language === 'en' ? 'ISO 80369-20 Annex:' : 'ISO 80369-20 附錄:'}</span>
-                    <strong className="text-indigo-900">{clause.iso20}</strong>
+                  <div className="mac-box p-2">
+                    <span className="text-slate-600 block text-[13px]">{language === 'en' ? 'ISO 80369-20 Annex:' : 'ISO 80369-20 附錄:'}</span>
+                    <strong className="text-blue-900">{clause.iso20}</strong>
                   </div>
                 </div>
 
                 {/* Parameter Details Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
-                  <div className="bg-blue-50/40 p-2.5 rounded-xl border border-blue-100/80">
-                    <span className="font-bold text-blue-900 block text-[13px] mb-0.5">{language === 'en' ? 'Pre-assembly Condition:' : '預裝配前置條件:'}</span>
+                  <div className="mac-box p-2.5">
+                    <span className="font-semibold text-slate-600 block text-[13px] mb-0.5">{language === 'en' ? 'Pre-assembly Condition:' : '預裝配前置條件:'}</span>
                     <span className="font-mono text-slate-800">{clause.assemblyTorque}</span>
                   </div>
-                  <div className="bg-indigo-50/40 p-2.5 rounded-xl border border-indigo-100/80">
-                    <span className="font-bold text-indigo-900 block text-[13px] mb-0.5">{language === 'en' ? 'Applied Test Load:' : '實測考驗負載:'}</span>
+                  <div className="mac-box p-2.5">
+                    <span className="font-semibold text-slate-600 block text-[13px] mb-0.5">{language === 'en' ? 'Applied Test Load:' : '實測考驗負載:'}</span>
                     {clause.isClause64 ? (
                       <div className="space-y-1.5">
                         <span className="block text-[13px] font-semibold text-slate-500">{t.comparisonMatrix.testTypeToggleLabel}</span>
@@ -229,22 +229,22 @@ export const ClauseComparisonMatrix: React.FC<ClauseComparisonMatrixProps> = ({ 
                       <span className="font-mono text-slate-800">{clause.testPressure !== '-' ? (language === 'en' ? `Pressure ${clause.testPressure}` : `壓力 ${clause.testPressure}`) : clause.testForce !== '-' ? (language === 'en' ? `Force ${clause.testForce}` : `拉力 ${clause.testForce}`) : clause.testTorque !== '-' ? (language === 'en' ? `Torque ${clause.testTorque}` : `扭矩 ${clause.testTorque}`) : (clause.testLoadNote || '—')}</span>
                     )}
                   </div>
-                  <div className="bg-amber-50/40 p-2.5 rounded-xl border border-amber-100/80">
-                    <span className="font-bold text-amber-900 block text-[13px] mb-0.5">{language === 'en' ? 'Hold Time & Fixture:' : '持壓時間 & 金屬夾具:'}</span>
+                  <div className="mac-box p-2.5">
+                    <span className="font-semibold text-slate-600 block text-[13px] mb-0.5">{language === 'en' ? 'Hold Time & Fixture:' : '持壓時間 & 金屬夾具:'}</span>
                     <span className="text-slate-800">{clause.holdTime !== '-' ? (language === 'en' ? `Hold ${clause.holdTime}` : `持壓 ${clause.holdTime}`) : ''} ({clause.fixture})</span>
                   </div>
                 </div>
 
                 {/* Pass Criteria & Risk */}
                 <div className="space-y-1.5 pt-1 text-xs">
-                  <div className="flex items-start space-x-1.5 text-emerald-800 bg-emerald-50/60 p-2.5 rounded-xl border border-emerald-200/60">
+                  <div className="flex items-start space-x-1.5 text-emerald-800 mac-box p-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
                       <strong className="block text-emerald-950 font-bold">{language === 'en' ? 'PASS Criteria:' : 'Pass 合格標準:'}</strong>
                       <span className="text-slate-700 leading-relaxed">{clause.criteria}</span>
                     </div>
                   </div>
-                  <div className="flex items-start space-x-1.5 text-rose-800 bg-rose-50/50 p-2.5 rounded-xl border border-rose-200/60">
+                  <div className="flex items-start space-x-1.5 text-rose-800 mac-box p-2.5">
                     <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                     <div>
                       <strong className="block text-rose-950 font-bold">{language === 'en' ? 'Non-conformance Risk:' : '常見不合格風險:'}</strong>

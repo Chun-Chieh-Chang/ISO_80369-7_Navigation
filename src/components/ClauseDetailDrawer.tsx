@@ -29,9 +29,9 @@ import { getCriterionSource, CRITERION_KIND_NOTE } from '../data/criterionSource
 import { fmt } from '../data/isoValues';
 
 const KIND_STYLE: Record<QuantSourceKind, { zh: string; en: string; cls: string }> = {
-  requirement: { zh: '標準要求', en: 'Requirement', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
-  advisory: { zh: '工程建議', en: 'Engineering practice', cls: 'bg-amber-50 text-amber-800 border-amber-200' },
-  'not-specified': { zh: '標準未規定', en: 'Not specified', cls: 'bg-slate-100 text-slate-700 border-slate-300' }
+  requirement: { zh: '標準要求', en: 'Requirement', cls: 'text-emerald-800' },
+  advisory: { zh: '工程建議', en: 'Engineering practice', cls: 'text-amber-800' },
+  'not-specified': { zh: '標準未規定', en: 'Not specified', cls: 'text-slate-700' }
 };
 
 /** Shows where a value comes from and whether the standard requires it. */
@@ -39,7 +39,7 @@ const SourceChip: React.FC<{ source?: QuantSource; isEn: boolean }> = ({ source,
   if (!source) return null;
   const style = KIND_STYLE[source.kind];
   return (
-    <span data-testid="quant-source" data-kind={source.kind} className={`mt-1 block w-fit rounded border px-1.5 py-0.5 font-sans font-semibold text-[13px] leading-snug ${style.cls}`}>
+    <span data-testid="quant-source" data-kind={source.kind} className={`mt-1 block w-fit font-sans font-medium text-[13px] leading-snug ${style.cls}`}>
       {isEn ? style.en : style.zh} · {source.ref}
     </span>
   );
@@ -47,15 +47,15 @@ const SourceChip: React.FC<{ source?: QuantSource; isEn: boolean }> = ({ source,
 
 /** Challenge-phase fields in display order; every quantitative key a card may carry. */
 const CHALLENGE_FIELDS: Array<{ key: string; zh: string; en: string; border: string; label: string; value: string; wide?: boolean }> = [
-  { key: 'testPressureKpa', zh: '測試壓力:', en: 'Pressure:', border: 'border-blue-200', label: 'text-blue-600', value: 'text-blue-900' },
-  { key: 'testTorqueNm', zh: '測試扭矩:', en: 'Torque:', border: 'border-amber-200', label: 'text-amber-700', value: 'text-amber-900' },
-  { key: 'testForceN', zh: '測試拉力:', en: 'Force:', border: 'border-emerald-200', label: 'text-emerald-700', value: 'text-emerald-900' },
-  { key: 'holdTimeSec', zh: '考驗時間:', en: 'Hold Time:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
-  { key: 'holdTimeHours', zh: '持續時間:', en: 'Duration:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
-  { key: 'restTimeMin', zh: '靜置時間:', en: 'Rest Time:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
-  { key: 'temperatureC', zh: '溫度:', en: 'Temp:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
-  { key: 'media', zh: '介質 / 環境:', en: 'Medium / Environment:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800', wide: true },
-  { key: 'maxAllowedUnscrewingTorque', zh: '扭矩上限:', en: 'Torque Limit:', border: 'border-[var(--neo-border)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800', wide: true }
+  { key: 'testPressureKpa', zh: '測試壓力:', en: 'Pressure:', border: 'border-[var(--neo-hairline)]', label: 'text-blue-600', value: 'text-blue-900' },
+  { key: 'testTorqueNm', zh: '測試扭矩:', en: 'Torque:', border: 'border-[var(--neo-hairline)]', label: 'text-amber-700', value: 'text-amber-900' },
+  { key: 'testForceN', zh: '測試拉力:', en: 'Force:', border: 'border-[var(--neo-hairline)]', label: 'text-emerald-700', value: 'text-emerald-900' },
+  { key: 'holdTimeSec', zh: '考驗時間:', en: 'Hold Time:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
+  { key: 'holdTimeHours', zh: '持續時間:', en: 'Duration:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
+  { key: 'restTimeMin', zh: '靜置時間:', en: 'Rest Time:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
+  { key: 'temperatureC', zh: '溫度:', en: 'Temp:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800' },
+  { key: 'media', zh: '介質 / 環境:', en: 'Medium / Environment:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800', wide: true },
+  { key: 'maxAllowedUnscrewingTorque', zh: '扭矩上限:', en: 'Torque Limit:', border: 'border-[var(--neo-hairline)]', label: 'text-[var(--neo-muted)]', value: 'text-slate-800', wide: true }
 ];
 
 interface ClauseDetailDrawerProps {
@@ -347,7 +347,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                       <div className="space-y-2">
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 font-mono text-xs">
                           {(activeClause.preAssembly?.assemblyTorqueNm || activeClause.quantitativeConditions.assemblyTorqueNm) && (
-                            <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-blue-200">
+                            <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-[var(--neo-hairline)]">
                               <span className="text-[13px] text-slate-400 block font-sans">{isEn ? 'Torque:' : '裝配扭矩:'}</span>
                               <span className="font-bold text-slate-800">
                                 {translateQuantitativeCondition(activeClause.preAssembly?.assemblyTorqueNm || activeClause.quantitativeConditions.assemblyTorqueNm, isEn)}
@@ -356,7 +356,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                             </div>
                           )}
                           {(activeClause.preAssembly?.assemblyAxialForceN || activeClause.quantitativeConditions.assemblyAxialForceN) && (
-                            <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-blue-200">
+                            <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-[var(--neo-hairline)]">
                               <span className="text-[13px] text-slate-400 block font-sans">{isEn ? 'Axial Force:' : '軸向推力:'}</span>
                               <span className="font-bold text-slate-800">
                                 {translateQuantitativeCondition(activeClause.preAssembly?.assemblyAxialForceN || activeClause.quantitativeConditions.assemblyAxialForceN, isEn)}
@@ -364,7 +364,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                               <SourceChip source={assemblySource} isEn={isEn} />
                             </div>
                           )}
-                          <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-blue-200">
+                          <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-[var(--neo-hairline)]">
                             <span className="text-[13px] text-slate-400 block font-sans">{isEn ? 'Hold Time:' : '保持時間:'}</span>
                             <span className="font-bold text-slate-800">
                               {translateQuantitativeCondition(activeClause.preAssembly?.holdTimeSec || (isEn ? `${fmt('preAssemblyHold', { sep: ' - ' })}` : `${fmt('preAssemblyHold', { sep: ' - ', unit: ' 秒' })}`), isEn)}
