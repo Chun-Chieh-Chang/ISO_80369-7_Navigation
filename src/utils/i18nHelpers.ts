@@ -1020,6 +1020,14 @@ export const getClauseTestProcedureSteps = (clause: any, isEn: boolean): string[
   return ['Follow standard protocol per ISO 80369-20 test clause methodology.'];
 };
 
+/** Common non-conformances of a clause in the chosen language (the English list when the record has one). */
+export const getClauseCommonNonConformances = (clause: any, isEn: boolean): string[] => {
+  if (!clause) return [];
+  if (!isEn) return clause.commonNonConformancesZh || [];
+  if (clause.commonNonConformancesEn && clause.commonNonConformancesEn.length > 0) return clause.commonNonConformancesEn;
+  return (clause.commonNonConformancesZh || []).map((item: string) => translateHighlightText(item, true));
+};
+
 /**
  * Returns English or Chinese acceptance criteria for any clause.
  */

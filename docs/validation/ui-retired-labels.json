@@ -188,9 +188,39 @@
   ],
   "en": [
     {
+      "text": "(Intended Use)。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "(，； X.3， B.3.5、B.3.6)。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "(； ISO 80369-7 Clause 6)。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "0.018 ~ 0.020 N·m (Hold 10~15 s)",
+      "kind": "reworded",
+      "reason": "Same value, now worded \"0.018 – 0.020 N·m (hold 10–15 s)\"."
+    },
+    {
       "text": "1 more parameter not shown — show all 3",
       "kind": "control",
       "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "1. 充氣 (Fill)",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "10~15 min；ISO 80369-7",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
     },
     {
       "text": "2 more parameters not shown — show all 4",
@@ -198,9 +228,29 @@
       "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
     },
     {
+      "text": "2. 穩定 (Stabilize)",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "3 more parameters not shown — show all 5",
       "kind": "control",
       "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "3. 測試 (Test)",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "3D CMM 。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "4. 排氣 (Exhaust)",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
       "text": "5 more parameters not shown — show all 7",
@@ -211,6 +261,11 @@
       "text": "6 more parameters not shown — show all 8",
       "kind": "control",
       "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
+    },
+    {
+      "text": "6% 。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
     },
     {
       "text": "All Clauses",
@@ -228,9 +283,24 @@
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
     },
     {
+      "text": "Annex A 。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "Annex C ( / 0.15~0.20 mm，)。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
       "text": "Annex Standard Tree",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Clause 3 。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
     },
     {
       "text": "Close drawer",
@@ -318,6 +388,11 @@
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
     },
     {
+      "text": "EP 檢核表宣稱本標準完全涵蓋上述基本原則；Table H.1 註明僅部分涵蓋。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "Filter:",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
@@ -326,6 +401,11 @@
       "text": "Fixtures & Gauges",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "GSPR 檢核表引用本標準於 Table I.1 未列之 GSPR；未列者表示本文件未涵蓋。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
       "text": "Geometric Features & Measurement Callouts",
@@ -338,14 +418,79 @@
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
     },
     {
+      "text": "ISO 14971 ISO 80369-1 。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "ISO 80369-1 ISO 80369-20 。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "ISO 80369-20 Annex B 氣壓衰減洩漏試驗架構圖，包含 300~330 kPa 壓力源、調壓閥、±0.3% 精度傳感器與參考夾具。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "ISO 80369-20 Annex D 真空衰減法測試裝置圖，抽真空至 80~88 kPa 保持 15~20 秒，驗證無外界空氣吸入。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "ISO 80369-20 Annex E 48小時應力龜裂試驗圖",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "ISO 80369-20 Annex E 試驗圖，組裝件裝配於金屬參考接頭於 15–30°C 空氣環境中靜置 48 小時，驗證環向應力下無開裂，並需通過 Annex B/C (6.1.1) 正壓洩漏測試。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "ISO 80369-20 Annex F 萬能材料試驗機軸向拉拔示意圖。先以 26.5~27.5 N 進行預裝配推力，測試時施加 32~35 N (Lock 鎖定型) 或 23~25 N (Slip 滑動型) 軸向拉力持壓 10~15 秒。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "ISO 80369-20 Annex G (0.018~0.020 N·m 反向旋鬆持壓 10~15 秒) 試驗機構圖，對應 ISO 80369-7 6.5；並列之 Annex I (拆卸扭矩) 僅供參考，非 ISO 80369-7 要求。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "ISO 80369-20 Annex H 破壞性高扭矩 (0.15~0.17 N·m) 伺服電機驅動測試機台，展現套環環向張應力膨脹機制。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "ISO 80369-20 Standard。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "ISO 80369-7 。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
       "text": "Mechanical Strength",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Polycarbonate (PC) 射出殘留內應力高，靜置期間受裝配應力作用發生應力爆裂。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "Preconditioning 24 h。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "Preconditioning X.2 (Preconditioning)。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
     },
     {
       "text": "Search keywords (e.g., 300kPa, 6.6, C.3, override, cracking)...",
@@ -368,14 +513,39 @@
       "reason": "Expand, collapse or close control; the workspace shows that content in full, so the control is gone."
     },
     {
+      "text": "Standard (ISO 80369-7 )",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
       "text": "Standard Annex Figures Navigator",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
     },
     {
+      "text": "Standard。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "T-Port 或 Stopcock 分叉結構剛性不均勻產生橢圓化（Ovalization）。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "Table E.1 / E.2 ，。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
       "text": "Topic Database",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Torque。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
     },
     {
       "text": "Worst-Case Mechanical Challenge Rationale:",
@@ -393,6 +563,11 @@
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
     },
     {
+      "text": "公套環螺紋牙深不足，在軸向強拉下發生剪切失效。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "具備標準公鎖定套環內螺紋，提供均勻穩定的旋合介面。",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
@@ -408,12 +583,62 @@
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "在基本原則對照表中將 ISO 80369-20 宣稱為完全符合 5.3.3 / 5.5.1 / 5.5.5；Table L.1 明載僅部分涵蓋。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "塑膠材料加入過量脫模劑致錐面摩擦力不足。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "塑膠模具分模線毛邊（Parting Line Flash）導致錐面環狀密封點被切斷。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "壓降法正壓氣體洩漏測試裝置圖",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "射出成型保壓不足致 6% 錐度角度偏離，產生局部過盈與單點洩漏。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "射出成型保壓不足造成 6% 錐度縮水變形（Ovality/Sink marks）。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "將腸胃道餵食或神經軸麻醉管路誤劃分為 ISO 80369-7。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "將項目 17 之 23 N / 32 N（引用 ISO 594 試驗方法）當作 6.4 判定值；6.4 規定為滑動型 23~25 N、鎖定型 32~35 N，依 ISO 80369-20 Annex F。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "專為考驗母接頭外側螺紋或耳翼強度設計的最壞幾何配合件。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "工程圖面上混用商業俗稱而導致法規審查誤解。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "引用 type test、test method 時未注意出處為 ISO 80369-20:2015；2024 版之 type test 為 3.1（見 ISO 80369-20 Annex M）。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "引用已被廢止之舊版 ISO 594-1 / ISO 594-2 標準。",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
@@ -444,6 +669,21 @@
     },
     {
       "text": "提供正壓氣壓衰減法 (Annex B.4) 之時間-壓力響應特徵圖，標示目標壓力視窗 (300~330 kPa) 與壓降 ΔP (PL) 的實測區間。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "未經預處理直接進行吸濕塑膠測試。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "未能向公告機構證明安全邊限之合理性。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "未驗證數據常態性即套用容許限係數 k。",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
@@ -488,12 +728,47 @@
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "母鎖定耳翼根部抗剪切截面積不足，在 Fig.C.6 鋼製淺牙下發生局部剪切脫落。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "每次測試前以無塵布清潔金屬表面。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "氣壓衰減測試四階段壓力-時間變化曲線圖",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "水下目視氣泡法 (補充參考)",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "水中溶解氣體在負壓下釋放產生微小氣泡干擾判讀。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "水滴法正壓液體洩漏測試裝置圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "沿用 2015 版之 male / female 用語；2024 版已改為 cone / socket。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "混淆預裝配與測試加載狀態。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "測量母錐座開口直徑、最大與最小配合長度。",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
@@ -513,6 +788,11 @@
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "確保測試報告中名詞精確對齊。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "確立跨領域物理防呆基準，確保不同臨床用途之小口徑接頭無法相互誤接。",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
@@ -523,7 +803,22 @@
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "自訂衍生結構無意中落入 ISO 80369-3 (ENFit) 之包絡線公差。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "自訂非標準實驗程序導致數據不具比較性。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "萬能拉力機軸向拉拔分離測試裝置圖",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "術語無歧義。",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
@@ -533,12 +828,77 @@
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "試驗完全遵循通用測試方法執行。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "誤以 Annex I（拆卸峰值扭矩）取代 ISO 80369-7 6.5 規定之 Annex G 抗旋鬆分離測試。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "誤以 Annex K 取代 ISO 80369-7 6.2 規定之 Annex D 負壓衰減測試。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "誤以為本條規定儀器校正或實驗室認證要求；本條未含此類規定。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "誤將 Annex D 當作非互換性試驗方法引用；非互接特性試驗依 ISO 80369-1:2018 Annex B，參考接頭依 Annex C (Fig.C.1、C.2、C.4、C.5)。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "誤將 Annex E 當作性能測試矩陣；性能測試項目應依 ISO 80369-7 Clause 6 規劃。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "誤將 ISO 80369-20 Annex A 當作尺寸量測方法引用；ISO 80369-7 Clause 5 尺寸應依 ISO 80369-7 Annex B 圖表驗證。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "誤用未經尺寸驗證之加工夾具，耳翼尺寸不符 Annex C 圖面。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "負壓真空衰減空氣洩漏測試裝置圖",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
     {
+      "text": "軟質塑膠錐面在負壓吸力下內塌微幅脫離。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "選用 PP（標準聚丙烯）等低剛性材料，高扭力下套環受斜面分力影響膨脹（Hoop Expansion），2.71mm 窄耳翼瞬間脫開。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
       "text": "配合 Fig.C.3 縮窄耳翼極限考驗公套環抗過鎖滑牙強度。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "金屬件長期使用未校正，耳翼倒角磨損變圓。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "錐面過度緊咬造成卡死，拆卸扭矩過大致使用者無法徒手旋開。",
+      "kind": "language",
+      "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
+    },
+    {
+      "text": "風險管理檔案未納入 Table G.1 已知可能誤接（公魯爾 ↔ N1 公接頭）之風險評估。",
       "kind": "language",
       "reason": "Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation."
     },
@@ -621,6 +981,16 @@
       "text": "🛡️ Durability & Cracking",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "， 6% (C.1: 3.50mm / C.3: 2.71mm)。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
+    },
+    {
+      "text": "， Ra ≤ 0.8 μm(C.1)。",
+      "kind": "fragment",
+      "reason": "Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence."
     }
   ]
 }

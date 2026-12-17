@@ -16,6 +16,7 @@ import {
   getClauseRegulatoryTip,
   getClauseTestProcedureSteps,
   getClauseAcceptanceCriteria,
+  getClauseCommonNonConformances,
   translateQuantitativeCondition,
   getTopicDetailedDescription,
   translateHighlightText,
@@ -440,13 +441,13 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
               )}
 
               {/* Common Non-conformances */}
-              {activeClause.commonNonConformancesZh && activeClause.commonNonConformancesZh.length > 0 && (
+              {getClauseCommonNonConformances(activeClause, isEn).length > 0 && (
                 <div className="space-y-2">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
                     {isEn ? 'Common Engineering & Molding Failure Modes:' : '常見工程與射出失效模式 (Common Non-conformances):'}
                   </span>
                   <div className="bg-rose-50/50 border border-rose-200 rounded-xl p-3.5 space-y-1.5">
-                    {activeClause.commonNonConformancesZh.map((item, idx) => (
+                    {getClauseCommonNonConformances(activeClause, isEn).map((item, idx) => (
                       <div key={idx} className="flex items-start space-x-2 text-xs text-rose-950">
                         <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                         <span className="leading-relaxed">{item}</span>
@@ -521,8 +522,8 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono">
                           {figInfo.svgHighlights.map((hl, idx) => (
                             <div key={idx} className="neo-tray p-2.5 rounded-xl">
-                              <span className="text-[13px] text-slate-400 block font-sans">{translateHighlightText(hl.title, isEn)}</span>
-                              <span className="font-bold text-slate-800 mt-0.5 block">{translateHighlightText(hl.value, isEn)}</span>
+                              <span className="text-[13px] text-slate-400 block font-sans">{isEn ? (hl.titleEn || translateHighlightText(hl.title, true)) : hl.title}</span>
+                              <span className="font-bold text-slate-800 mt-0.5 block">{isEn ? (hl.valueEn || translateHighlightText(hl.value, true)) : hl.value}</span>
                             </div>
                           ))}
                         </div>

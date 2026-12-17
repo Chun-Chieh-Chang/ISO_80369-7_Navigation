@@ -138,11 +138,11 @@
   const headerButtons = () => [...document.querySelectorAll('header nav button')];
   const subTabButtons = () => [...document.querySelectorAll('header .neo-tray button')];
 
-  const crawlLanguage = async (lang, log) => {
+  const crawlLanguage = async (lang, log, onlyScreens) => {
     const texts = new Set();
     const views = [];
     if (!isLegacy()) {
-      await crawlWorkspace(lang, texts, views, log);
+      await crawlWorkspace(lang, texts, views, log, onlyScreens);
       return { texts: [...texts].sort(), views };
     }
     const hubs = headerButtons().length;
@@ -177,7 +177,20 @@
     ...[...document.querySelectorAll('[role="dialog"], .fixed')].filter(el => !el.closest('main') && !el.closest('header'))
   ].filter(Boolean);
 
-  const crawlWorkspace = async (lang, texts, views, log) => {
+  /** Items in the list: wait until the count stops changing, the list renders a moment after the address changes. */
+  const settledItemCount = async () => {
+    let last = -1;
+    for (let i = 0; i < 25; i++) {
+      const now = document.querySelectorAll('nav li button').length;
+      if (now > 0 && now === last) return now;
+      last = now;
+      await sleep(60);
+    }
+    return last;
+  };
+
+  const crawlWorkspace = async (lang, texts, views, log, onlyScreens) => {
+    if (onlyScreens) return crawlScreens(lang, onlyScreens, texts, views, log);
     // 1. The list itself: facets, categories, groups (item buttons open screens, crawled below).
     await go(`?lang=${lang}`);
     const listRoots = () => [document.querySelector('header'), document.querySelector('nav')].filter(Boolean);
@@ -197,14 +210,19 @@
     }
     for (const facet of ['clause', 'topic', 'fixture']) {
       await go(`?lang=${lang}&facet=${facet}`);
-      const count = document.querySelectorAll('nav li button').length;
+      const count = await settledItemCount();
       for (let i = 0; i < count; i++) {
         await go(`?lang=${lang}&facet=${facet}`);
+        await settledItemCount();
         document.querySelectorAll('nav li button')[i].click();
         await sleep(40);
         screens.push(location.search.replace(/&section=[^&]*/, ''));
       }
     }
+    await crawlScreens(lang, screens, texts, views, log);
+  };
+
+  const crawlScreens = async (lang, screens, texts, views, log) => {
     for (const search of screens) {
       await go(search);
       const home = screenOf();
@@ -219,9 +237,17 @@
   const languageButton = () =>
     [...document.querySelectorAll('header button')].find(b => /^\s*(中文|EN)\s*$/.test(norm(b.textContent)));
 
-  window.__uiCrawl = async ({ postTo } = {}) => {
+  window.__uiCrawl = async ({ postTo, lang: onlyLang, screens: onlyScreens } = {}) => {
     const log = [];
     window.__uiCrawlProgress = { actions: 0 };
+    if (onlyScreens) {
+      // Re-visit named screens (query strings, e.g. "?lang=zh&entity=fixture&id=ISO20-E.1") in one language.
+      const only = { url: location.pathname, generatedAt: new Date().toISOString(), languages: {}, log };
+      only.languages[onlyLang] = await crawlLanguage(onlyLang, log, onlyScreens);
+      window.__uiCrawlResult = only;
+      if (postTo) await fetch(postTo, { method: 'POST', body: JSON.stringify(only) });
+      return { [onlyLang]: { segments: only.languages[onlyLang].texts.length, views: only.languages[onlyLang].views } };
+    }
     const startedAs = norm(languageButton()?.textContent || '') === 'EN' ? 'zh' : 'en';
     const result = { url: location.pathname, generatedAt: new Date().toISOString(), languages: {}, log };
     result.languages[startedAs] = await crawlLanguage(startedAs, log);

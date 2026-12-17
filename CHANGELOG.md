@@ -4,6 +4,16 @@ All notable changes to the ISO 80369-7 & ISO 80369-20 Navigation App will be doc
 
 ## [Unreleased]
 
+### 修正：英文版仍顯示中文與殘缺句（第 3 步）
+
+- **常見失效模式**：條文抽屜在英文版一律顯示中文（沒有英文取值函式）。新增 `getClauseCommonNonConformances`，抽屜改用；有英文清單的條文（原本 12 個）現在會顯示英文。
+- **補齊英文**：27 個條文的 `testProcedureStepsEn` / `acceptanceCriteriaEn` / `commonNonConformancesEn` 共 52 組、70 句（`isoTopicsData.ts`）。原先這些項目在英文版走字典後備，會把中文刪掉後留下殘句（如「Standard。」「3D CMM 。」），爬取檢查看不出（沒有中文字元），本次一併修正。
+- **圖面**：抽屜的圖面重點改用 `titleEn` / `valueEn`（「水下目視氣泡法」）；DVP 頁圖面說明補傳 `descriptionEn`（Annex B/D/E/F/G/H 六段）；壓降四階段標籤（Fill / Stabilize / Test / Exhaust）英文化。
+- **防護**：新增 `src/utils/englishCoverage.test.ts`（每個條文的步驟、判定、失效模式在英文版無中文且無殘句；圖面說明無中文）。
+- **爬取程式**：項目數改為等清單穩定後再讀（先前中文版曾漏掉 6 個夾具畫面）；新增 `__uiCrawl({ lang, screens })` 只重訪指定畫面。
+- **除役標籤**：`build-retired-labels.cjs` 新增 `fragment`（舊後備留下的殘句）與 `reworded`（改寫但事實相同）兩類，英文共 161 筆、逐筆檢核。
+- 結果：英文版含中文的畫面片段 69 → 2（僅語言切換鈕「中文」「切換至繁體中文」，依設計保留中文）。
+
 ### 變更：已知缺口 82 → 0（第 2 步）
 
 - **投影片 12 張、材料評估矩陣頁**：新增資源頁爬取（`scripts/ui-resources-crawl.js`、`merge-resources-crawl.cjs`），把資源選單所連的靜態頁文字併入 `ui-content-current.json` 的 `resources`，13 筆缺口轉為可達。

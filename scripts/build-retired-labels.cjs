@@ -9,6 +9,12 @@
  *               when the title part is still on screen in the new crawl.
  *   language    Chinese text the old English pages showed untranslated. Kept only when
  *               the same text is still on screen in the new Chinese crawl.
+ *   fragment    English the old fallback left after stripping the Chinese out of a sentence
+ *               ("Standard。", "Torque。"): no letters worth reading, full-width punctuation or
+ *               empty brackets. The full English sentence replaces it (checked by
+ *               src/utils/englishCoverage.test.ts).
+ *   reworded    The same fact under new English wording; kept only when the new wording is
+ *               on screen.
  *
  *   node scripts/build-retired-labels.cjs <baseline.json> <new-crawl.json>
  */
@@ -49,6 +55,8 @@ const CONTROL = /^(另有 \d+ 項參數未顯示，點此展開全部 \d+ 項|�
 const CONTROL_REASON = 'Expand, collapse or close control; the workspace shows that content in full, so the control is gone.';
 
 const CJK = /[㐀-鿿]/;
+const FRAGMENT = /[。，；]|\(\s*\)|\s\)|\(\s+/;
+const REWORDED = { '0.018 ~ 0.020 N·m (Hold 10~15 s)': '0.018 – 0.020 N·m (hold 10–15 s)' };
 
 const out = {};
 const problems = [];
@@ -70,6 +78,12 @@ for (const lang of Object.keys(base.languages)) {
       if (corpus.includes(title)) {
         out[lang].push({ text, kind: 'composite', reason: `Caption prefix of the old figure page; the figure title "${title}" is still shown.` });
       } else problems.push(`[${lang}] composite title not found: ${text}`);
+    } else if (lang === 'en' && !CJK.test(text) && FRAGMENT.test(text)) {
+      out[lang].push({ text, kind: 'fragment', reason: 'Fragment of a sentence whose Chinese the old fallback stripped out; the English page now shows the full English sentence.' });
+    } else if (lang === 'en' && REWORDED[text]) {
+      if (corpus.includes(REWORDED[text])) {
+        out[lang].push({ text, kind: 'reworded', reason: `Same value, now worded "${REWORDED[text]}".` });
+      } else problems.push(`[en] reworded text not found: ${REWORDED[text]}`);
     } else if (lang === 'en' && CJK.test(text)) {
       if (zhCorpus.includes(text)) {
         out[lang].push({ text, kind: 'language', reason: 'Chinese text the old English page showed untranslated; it is still shown in Chinese, and the English page now shows the translation.' });

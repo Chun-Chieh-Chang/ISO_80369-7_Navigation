@@ -681,11 +681,21 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '核對醫療器材之預期用途（Intended Use）是否屬於血管或皮下輸液領域。',
       '確認產品連接介面是否採用 6% 魯爾錐度幾何結構。'
     ],
+    testProcedureStepsEn: [
+      'Check whether the intended use of the medical device falls in the vascular or subcutaneous infusion field.',
+      'Confirm that the connection interface uses the 6% Luer taper geometry.'
+    ],
     acceptanceCriteriaZh: [
       '預期用途與結構界定符合 ISO 80369-7 範疇。'
     ],
+    acceptanceCriteriaEn: [
+      'The intended use and the structure fall within the scope of ISO 80369-7.'
+    ],
     commonNonConformancesZh: [
       '將腸胃道餵食或神經軸麻醉管路誤劃分為 ISO 80369-7。'
+    ],
+    commonNonConformancesEn: [
+      'Enteral feeding or neuraxial anaesthesia lines wrongly assigned to ISO 80369-7.'
     ],
     regulatoryTipZh: '上市前申報（510k/CE）首要步驟：確定法規分類與標準適用範圍。'
   },
@@ -705,11 +715,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '確認引用之 ISO 80369-1 與 ISO 80369-20 為最新有效版本。'
     ],
+    testProcedureStepsEn: [
+      'Confirm that the cited ISO 80369-1 and ISO 80369-20 are the latest valid editions.'
+    ],
     acceptanceCriteriaZh: [
       '檢測報告明確引用有效標準版本。'
     ],
+    acceptanceCriteriaEn: [
+      'The test report cites valid editions of the standards.'
+    ],
     commonNonConformancesZh: [
       '引用已被廢止之舊版 ISO 594-1 / ISO 594-2 標準。'
+    ],
+    commonNonConformancesEn: [
+      'Citing the withdrawn earlier ISO 594-1 / ISO 594-2 standards.'
     ],
     regulatoryTipZh: 'ISO 594 系列已被 ISO 80369 系列取代（ISO 80369-20 A.2.7、A.2.13 稱之為 withdrawn ISO 594 series）。'
   },
@@ -729,11 +748,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '對照工程圖面標註之專有名詞與 Clause 3 定義一致。'
     ],
+    testProcedureStepsEn: [
+      'Check that the terms marked on the engineering drawings match the Clause 3 definitions.'
+    ],
     acceptanceCriteriaZh: [
       '名詞定義精確符合國際標準。'
     ],
+    acceptanceCriteriaEn: [
+      'Term definitions match the international standard exactly.'
+    ],
     commonNonConformancesZh: [
       '工程圖面上混用商業俗稱而導致法規審查誤解。'
+    ],
+    commonNonConformancesEn: [
+      'Using trade names on engineering drawings, which causes misunderstanding in regulatory review.'
     ],
     regulatoryTipZh: '建議於 DHF (Design History File) 專有名詞表統一對齊 Clause 3。'
   },
@@ -753,11 +781,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '研發團隊研讀 Annex A 以了解法規臨界參數之物理力學背景。'
     ],
+    testProcedureStepsEn: [
+      'The development team studies Annex A to understand the physical and mechanical background of the regulatory critical parameters.'
+    ],
     acceptanceCriteriaZh: [
       '設計管制文件符合 Annex A 原理邏輯。'
     ],
+    acceptanceCriteriaEn: [
+      'The design control documents conform to the rationale in Annex A.'
+    ],
     commonNonConformancesZh: [
       '未能向公告機構證明安全邊限之合理性。'
+    ],
+    commonNonConformancesEn: [
+      'Failing to justify the safety margin to the notified body.'
     ],
     regulatoryTipZh: '編寫 ISO 14971 風險分析報告時最佳的技術佐證依據。'
   },
@@ -779,11 +816,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '按 Fig./Table B.1~B.8 標註量測錐度、螺紋 Pitch、耳翼寬度與投影量（B.6~B.8 為母鎖定型耳翼垂直軸線之變體 A、B、C）。'
     ],
+    testProcedureStepsEn: [
+      'Measure the taper, thread pitch, lug width and projection against the Fig./Table B.1 to B.8 markings (B.6 to B.8 are variants A, B and C of the female lock lugs perpendicular to the axis).'
+    ],
     acceptanceCriteriaZh: [
       '尺寸數據 100% 落在 Annex B 公差範圍內。'
     ],
+    acceptanceCriteriaEn: [
+      '100% of the dimensional data fall within the Annex B tolerances.'
+    ],
     commonNonConformancesZh: [
       '射出保壓不足致錐度偏離 6%。'
+    ],
+    commonNonConformancesEn: [
+      'Insufficient injection holding pressure, so the taper deviates from 6%.'
     ],
     regulatoryTipZh: '送件實務建議（非標準要求）：可檢附完整 2D 尺寸標註與 3D 包核圖。'
   },
@@ -842,11 +888,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '以 Table E.1 / E.2 界定產品之使用者族群與使用情境，作為可用性工程檔案之輸入。'
     ],
+    testProcedureStepsEn: [
+      'Use Table E.1 / E.2 to define the user groups and use scenarios of the product, as input to the usability engineering file.'
+    ],
     acceptanceCriteriaZh: [
       '不適用（本附錄不設判定值；性能要求見 ISO 80369-7 Clause 6）。'
     ],
+    acceptanceCriteriaEn: [
+      'Not applicable (this annex sets no acceptance value; for performance requirements see ISO 80369-7 Clause 6).'
+    ],
     commonNonConformancesZh: [
       '誤將 Annex E 當作性能測試矩陣；性能測試項目應依 ISO 80369-7 Clause 6 規劃。'
+    ],
+    commonNonConformancesEn: [
+      'Treating Annex E as a performance test matrix; performance tests should be planned from ISO 80369-7 Clause 6.'
     ],
     regulatoryTipZh: '撰寫可用性工程檔案時可引用 Annex E 之使用者輪廓與使用情境；DVP 測試項目則依 Clause 6。'
   },
@@ -1057,11 +1112,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '確認試驗方法符合 ISO 80369-20 標準規範。'
     ],
+    testProcedureStepsEn: [
+      'Confirm that the test method conforms to the ISO 80369-20 standard.'
+    ],
     acceptanceCriteriaZh: [
       '試驗完全遵循通用測試方法執行。'
     ],
+    acceptanceCriteriaEn: [
+      'The test follows the general test methods in full.'
+    ],
     commonNonConformancesZh: [
       '自訂非標準實驗程序導致數據不具比較性。'
+    ],
+    commonNonConformancesEn: [
+      'A self-defined non-standard laboratory procedure makes the data non-comparable.'
     ],
     regulatoryTipZh: 'ISO 80369-20 未要求實驗室認證；是否採用 ISO/IEC 17025 實驗室屬公司或送件要求，非本標準規定。'
   },
@@ -1081,11 +1145,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '核對報告所引用之 ISO 14971 與 ISO 80369-1 版次。'
     ],
+    testProcedureStepsEn: [
+      'Check the editions of ISO 14971 and ISO 80369-1 cited in the report.'
+    ],
     acceptanceCriteriaZh: [
       '不適用（本條僅列引用文件，不設判定值；儀器精度要求見各附錄 X.3，如 B.3.5、B.3.6）。'
     ],
+    acceptanceCriteriaEn: [
+      'Not applicable (this clause only lists normative references and sets no acceptance value; for instrument accuracy see X.3 of each annex, e.g. B.3.5 and B.3.6).'
+    ],
     commonNonConformancesZh: [
       '誤以為本條規定儀器校正或實驗室認證要求；本條未含此類規定。'
+    ],
+    commonNonConformancesEn: [
+      'Wrongly assuming that this clause sets instrument calibration or laboratory accreditation requirements; it contains none.'
     ],
     regulatoryTipZh: '儀器精度要求見各附錄 X.3（例如 B.3.5 計時 ±1 s、B.3.6 壓力 ±0.3 %）；校正與追溯屬實驗室品質系統要求，非本條內容。'
   },
@@ -1105,11 +1178,20 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     testProcedureStepsZh: [
       '確保測試報告中名詞精確對齊。'
     ],
+    testProcedureStepsEn: [
+      'Make sure the terms in the test report are aligned precisely.'
+    ],
     acceptanceCriteriaZh: [
       '術語無歧義。'
     ],
+    acceptanceCriteriaEn: [
+      'The terminology is unambiguous.'
+    ],
     commonNonConformancesZh: [
       '混淆預裝配與測試加載狀態。'
+    ],
+    commonNonConformancesEn: [
+      'Confusing the pre-assembly state with the test-load state.'
     ],
     regulatoryTipZh: '報告品質合規基礎。'
   },
@@ -1134,11 +1216,21 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '試驗品置於恆溫恆濕箱預處理 24 小時。',
       '在標準室溫環境下執行後續測試。'
     ],
+    testProcedureStepsEn: [
+      'Precondition the specimens in a constant temperature and humidity chamber for 24 hours.',
+      'Carry out the following tests at standard room temperature.'
+    ],
     acceptanceCriteriaZh: [
       '預處理與環境條件紀錄符合各附錄 X.2 要求（非吸濕性材料可免預處理）。'
     ],
+    acceptanceCriteriaEn: [
+      'The preconditioning and environmental records meet X.2 of each annex (non-hygroscopic materials may skip preconditioning).'
+    ],
     commonNonConformancesZh: [
       '未經預處理直接進行吸濕塑膠測試。'
+    ],
+    commonNonConformancesEn: [
+      'Testing hygroscopic plastic without preconditioning.'
     ],
     regulatoryTipZh: '吸濕材料（如尼龍 PA）預處理為必查項目。'
   },
@@ -1211,6 +1303,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '塑膠模具分模線毛邊（Parting Line Flash）導致錐面環狀密封點被切斷。',
       '射出成型保壓不足造成 6% 錐度縮水變形（Ovality/Sink marks）。'
     ],
+    commonNonConformancesEn: [
+      'Parting-line flash on the plastic mould cuts the circular sealing line on the taper.',
+      'Insufficient injection holding pressure causes the 6% taper to shrink and deform (ovality / sink marks).'
+    ],
     regulatoryTipZh: '送件實務建議（非標準要求）：報告宜明確列出預裝配條件（鎖定型 0.08-0.12 N·m 扭矩 + 26.5-27.5 N 推力；滑動型 26.5-27.5 N 推力 + ≤0.10 N·m 微旋 ≤90°）與測試壓力數據。ISO 80369-7 與 ISO 80369-20 未規定樣本數（見 E.5 d、B.5 等報告要件），樣本數須自訂統計依據，可參考 ISO 80369-20 Annex J。',
     figureKey: 'ISO20-FIG-B2'
   },
@@ -1247,6 +1343,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '測試系統內部氣體熱脹冷縮造成假性壓力上升或驟降。',
       '自動化測試機台閥門微洩漏干擾數據。'
+    ],
+    commonNonConformancesEn: [
+      'Thermal expansion and contraction of the gas inside the test system causes a false pressure rise or sudden drop.',
+      'Micro-leakage at the valves of the automated test rig disturbs the data.'
     ],
     regulatoryTipZh: 'ISO 80369-20:2024 以壓力變化取代洩漏率作為判定依據（A.2.4）；壓力計精度 ±0.3%、計時 ±1 s（B.3.5、B.3.6）；報告須揭露測試容積 (B.5 k) 與測試期間之壓力變化 (B.5 m)。',
     figureKey: 'ISO20-FIG-B2',
@@ -1294,6 +1394,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '接頭外表未擦乾，前次測試殘留水痕誤判為洩漏（C.4 c 要求外表乾燥）。'
     ],
+    commonNonConformancesEn: [
+      'The outside of the connector was not wiped dry, so water marks left by the previous test are mistaken for leakage (C.4 c requires a dry exterior).'
+    ],
     regulatoryTipZh: '水可使用亞甲藍染色以利目視（C.3.7）；報告須揭露測試期間之壓力範圍與有無落滴（C.5 j、l）。',
     testProcedureStepsEn: [
       'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (C.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (C.2.2).',
@@ -1335,6 +1438,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '軟質塑膠錐面在負壓吸力下內塌微幅脫離。'
     ],
+    commonNonConformancesEn: [
+      'The soft plastic taper collapses inwards under vacuum suction and lifts slightly off the mating surface.'
+    ],
     regulatoryTipZh: '高海拔地區高程影響大氣壓，測試時須對環境大氣壓進行校正補償。'
   },
   'iso20-annex-d': {
@@ -1369,6 +1475,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '真空幫浦管路接頭自身洩漏。',
       '高海拔無法達到規定負壓時未提高受測接頭周圍環境壓力（D.3.4 要求）。'
+    ],
+    commonNonConformancesEn: [
+      'The vacuum pump line fittings leak by themselves.',
+      'At high altitude, where the specified vacuum cannot be reached, the ambient pressure around the connector under test was not raised (required by D.3.4).'
     ],
     regulatoryTipZh: 'ISO 80369-7:2021 6.2 僅引用 Annex D；2024 版新增之 Annex K（水下氣泡法）未被引用，不可取代本測試，僅可作為輸送液體產品之補充評估。',
     testProcedureStepsEn: [
@@ -1461,6 +1571,11 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'T-Port 或 Stopcock 分叉結構剛性不均勻產生橢圓化（Ovalization）。',
       '母鎖定耳翼根部抗剪切截面積不足，在 Fig.C.6 鋼製淺牙下發生局部剪切脫落。'
     ],
+    commonNonConformancesEn: [
+      'A low-stiffness material such as PP (standard polypropylene) is chosen; under high torque the collar expands (hoop expansion) under the force component of the taper, and the 2.71 mm narrow lugs disengage instantly.',
+      'The uneven stiffness of a T-port or stopcock branch structure causes ovalization.',
+      'The shear section at the root of the female lock lugs is too small, and local shearing occurs on the shallow steel threads of Fig. C.6.'
+    ],
     regulatoryTipZh: '以下為工程建議、非標準要求：低剛性材料較易在高扭矩下套環膨脹，可評估高剛性材料或加厚套環，母端耳翼根部宜強化抗剪截面。'
   },
   'iso20-annex-h': {
@@ -1497,6 +1612,11 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '加載不穩定造成瞬間扭矩超過 0.17 N·m 上限，使結果無法代表規定條件。',
       '未執行 H.4 a) 預裝配導致初始錐面未就位，偏心旋轉致螺牙早發性剪切。',
       'C.3 金屬夾具耳翼經多次測試後磨損變圓，未定期驗收尺寸。'
+    ],
+    commonNonConformancesEn: [
+      'Unstable loading makes the instantaneous torque exceed the 0.17 N·m upper limit, so the result does not represent the specified conditions.',
+      'The H.4 a) pre-assembly was not carried out, so the initial taper is not seated and eccentric rotation shears the threads early.',
+      'The lugs of the C.3 metal fixture are worn round after many tests, and the dimensions are not checked regularly.'
     ],
     regulatoryTipZh: 'DVP 測試計畫書必須明確載明 H.4 a) 之預裝配作業，切勿誤報為「免裝配直接過載」，否則將構成方法偏離；報告須揭露有無越過與有無歪斜（H.5 k、l）。',
     testProcedureStepsEn: [
@@ -1541,6 +1661,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '公套環螺紋牙深不足，在軸向強拉下發生剪切失效。'
     ],
+    commonNonConformancesEn: [
+      'The thread depth of the male collar is insufficient, and shear failure occurs under strong axial pull.'
+    ],
     regulatoryTipZh: '測試時拉力軸心同軸度要求高，偏心拉扯會產生額外彎矩導致早發性脫離。'
   },
   'iso20-annex-f': {
@@ -1574,6 +1697,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '氣動夾頭夾持力過大導致受測物本體變形。',
       '浮動套環接頭將拉力施加於套環而非含配合面之本體（違反 F.4 b）。'
+    ],
+    commonNonConformancesEn: [
+      'Excessive clamping force of the pneumatic chuck deforms the body of the specimen.',
+      'With a floating-collar connector the pull is applied to the collar instead of to the body that contains the mating surface (violates F.4 b).'
     ],
     regulatoryTipZh: '如需拉脫極限值，可依 Annex J.2.4 於測試期間後以約 10 N/s 持續加載至分離，取得變量數據。',
     testProcedureStepsEn: [
@@ -1616,6 +1743,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       '塑膠材料加入過量脫模劑致錐面摩擦力不足。'
     ],
+    commonNonConformancesEn: [
+      'Excessive mould release agent in the plastic leaves too little friction on the taper.'
+    ],
     regulatoryTipZh: '扭矩量測設備須能量測規定之旋鬆扭矩（ISO 80369-20 G.3.5）；標準未規定解析度，建議足以分辨 0.018~0.020 N·m 範圍。'
   },
   'iso20-annex-g': {
@@ -1645,6 +1775,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     ],
     commonNonConformancesZh: [
       '測試時夾持施力不勻產生側面彎矩（違反 G.4 c 不得施加其他方向輔助力）。'
+    ],
+    commonNonConformancesEn: [
+      'Uneven clamping force during the test produces a lateral bending moment (violates G.4 c, which forbids supplementary force in other directions).'
     ],
     regulatoryTipZh: 'ISO 80369-7:2021 6.5 僅引用本 Annex G；Annex I（旋鬆拆卸峰值扭矩）性質不同（量測拆卸易用性），不可取代本測試。',
     testProcedureStepsEn: [
@@ -1730,6 +1863,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       'PC 材質殘留內應力高，於 48 小時靜置期間受裝配過盈應力作用發生延遲性爆裂。'
     ],
+    commonNonConformancesEn: [
+      'PC material with high residual stress cracks with delay under the interference stress of assembly during the 48 h hold.'
+    ],
     regulatoryTipZh: '標準程序為乾燥裝配後靜置，未規定任何化學介質；若臨床需接觸脂質或消毒劑，應另行評估耐化學應力龜裂 (ESCR)，兩者不可混為一談。',
     testProcedureStepsEn: [
       'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (E.2.1; not needed for non-hygroscopic material); test at 15–30 °C and 10–70 % RH (E.2.2).',
@@ -1762,13 +1898,26 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '每次測試前以無塵布清潔金屬表面。',
       '搭配扭矩起子進一步旋合裝配。'
     ],
+    testProcedureStepsEn: [
+      'Inspect the calibration certificate of the metal fixture and confirm the 6% taper and the lug widths (C.1: 3.50 mm / C.3: 2.71 mm).',
+      'Clean the metal surface with a lint-free cloth before each test.',
+      'Tighten the assembly further with a torque driver.'
+    ],
     acceptanceCriteriaZh: [
       '參考接頭以耐腐蝕剛性材料製成，關鍵表面粗糙度 Ra ≤ 0.8 μm（C.1）。',
       '尺寸符合 Annex C 各圖所載尺寸與公差（如耳翼 / 螺紋外緣半徑 0.15~0.20 mm，除非另有註明）。'
     ],
+    acceptanceCriteriaEn: [
+      'The reference connector is made of corrosion-resistant rigid material, and the critical surface roughness is Ra ≤ 0.8 μm (C.1).',
+      'The dimensions conform to the dimensions and tolerances in the Annex C figures (for example a lug / thread outer-edge radius of 0.15 to 0.20 mm unless otherwise noted).'
+    ],
     commonNonConformancesZh: [
       '誤用未經尺寸驗證之加工夾具，耳翼尺寸不符 Annex C 圖面。',
       '金屬件長期使用未校正，耳翼倒角磨損變圓。'
+    ],
+    commonNonConformancesEn: [
+      'Using a machined fixture whose dimensions were not verified, so the lug dimensions do not match the Annex C drawings.',
+      'Metal parts used for a long time without recalibration; the lug chamfers are worn round.'
     ],
     regulatoryTipZh: '送件實務建議（非標準要求）：可隨附參考金屬件之量測報告與圖號追溯。'
   },
@@ -1802,6 +1951,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     commonNonConformancesZh: [
       'Polycarbonate (PC) 射出殘留內應力高，靜置期間受裝配應力作用發生應力爆裂。'
     ],
+    commonNonConformancesEn: [
+      'Polycarbonate (PC) has high residual stress from injection moulding and stress-cracks under assembly stress during the hold.'
+    ],
     regulatoryTipZh: 'ISO 80369-7 6.3 規定靜置後須符合 6.1.1（正壓洩漏），未引用 6.2 負壓。以下為工程建議、非標準要求：射出件殘留內應力偏高時，可於模具開發階段進行退火 (Annealing) 與偏光應力檢驗。'
   },
   'iso7-clause-5': {
@@ -1824,11 +1976,19 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '測量母錐座開口直徑、最大與最小配合長度。',
       '檢測鎖定螺紋牙深、Pitch (2.5mm) 及耳翼厚度。'
     ],
+    testProcedureStepsEn: [
+      'Measure the small-end diameter and the taper of the male cone with a 3D CMM or a high-precision optical projector.',
+      'Measure the opening diameter of the female socket and the maximum and minimum engagement length.',
+      'Inspect the lock thread depth, the pitch (2.5 mm) and the lug thickness.'
+    ],
     acceptanceCriteriaZh: [
       '所有幾何尺寸需 100% 落在 ISO 80369-7 Fig./Table B.1~B.8 公差範圍內。'
     ],
     commonNonConformancesZh: [
       '射出成型保壓不足致 6% 錐度角度偏離，產生局部過盈與單點洩漏。'
+    ],
+    commonNonConformancesEn: [
+      'Insufficient injection holding pressure deviates the 6% taper angle, causing local interference and single-point leakage.'
     ],
     regulatoryTipZh: '送件實務建議（非標準要求）：可提供全尺寸量測報告 (Full Dimensional Inspection Report)。'
   },
@@ -1858,6 +2018,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     ],
     commonNonConformancesZh: [
       '自訂衍生結構無意中落入 ISO 80369-3 (ENFit) 之包絡線公差。'
+    ],
+    commonNonConformancesEn: [
+      'A custom derivative structure unintentionally falls within the envelope tolerances of ISO 80369-3 (ENFit).'
     ],
     regulatoryTipZh: '需於 ISO 14971 風險管理報告中檢附跨領域 Misconnection 危害分析紀錄，並納入 Annex G Table G.1 之已知可能誤接。',
     testProcedureStepsEn: [
@@ -2000,11 +2163,22 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '鎖定型先旋至 0.08~0.12 N·m 扭矩再施加 26.5~27.5 N 推力；滑動型先施加 26.5~27.5 N 推力再以 ≤0.10 N·m 扭矩微旋 ≤90°，維持 5~6 秒後釋放。',
       '保持推力與扭矩 5–6 秒後鎖定測試狀態。'
     ],
+    testProcedureStepsEn: [
+      'Clean the specimen and the cone of the metal reference fixture.',
+      'Lock type: first turn to 0.08 to 0.12 N·m torque, then apply 26.5 to 27.5 N thrust. Slip type: first apply 26.5 to 27.5 N thrust, then turn slightly (≤ 90°) with ≤ 0.10 N·m torque. Hold for 5 to 6 s, then release.',
+      'Hold the thrust and torque for 5 to 6 s, then lock the test state.'
+    ],
     acceptanceCriteriaZh: [
       '不適用（ISO 80369-20 無通用判定值）；各測試之預裝配依其 X.4 a) 執行，判定依各附錄與應用標準。'
     ],
+    acceptanceCriteriaEn: [
+      'Not applicable (ISO 80369-20 has no general acceptance value); the pre-assembly of each test follows its X.4 a), and acceptance follows each annex and the application standard.'
+    ],
     commonNonConformancesZh: [
       '手動裝配扭矩不勻導致洩漏測試數據離散度過高。'
+    ],
+    commonNonConformancesEn: [
+      'Uneven manual assembly torque makes the leakage test data scatter too widely.'
     ],
     regulatoryTipZh: '以下為工程建議、非標準要求：自動化機台可記錄扭矩與軸向力曲線，作為預裝配已依 X.4 a) 執行之客觀證據。'
   }

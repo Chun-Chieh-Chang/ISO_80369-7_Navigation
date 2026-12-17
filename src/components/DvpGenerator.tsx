@@ -365,6 +365,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
                 standard={activeFigInfo?.standardOwner || 'ISO 80369-20:2024'}
                 figureTypeZh={activeFigInfo?.annexGroup || '測試方法圖解'}
                 descriptionZh={activeFigInfo?.descriptionZh || activeClauseObj?.passCriteriaZh || ''}
+                descriptionEn={activeFigInfo?.description || ''}
                 keyCallouts={activeFigInfo?.svgHighlights}
               />
             </div>

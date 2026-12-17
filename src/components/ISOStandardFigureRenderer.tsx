@@ -467,7 +467,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
               {/* Stage 1 */}
               <div className="bg-slate-800/80 p-3 rounded-xl border border-blue-500/30 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-blue-300">1. 充氣 (Fill)</span>
+                  <span className="font-bold text-blue-300">{isEn ? '1. Fill' : '1. 充氣 (Fill)'}</span>
                   <span className="font-mono text-[13px] text-blue-400 font-bold">0 ~ 5 s</span>
                 </div>
                 <p className="text-[13px] text-slate-300 leading-relaxed">
@@ -480,7 +480,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
               {/* Stage 2 */}
               <div className="bg-slate-800/80 p-3 rounded-xl border border-amber-500/30 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-amber-300">2. 穩定 (Stabilize)</span>
+                  <span className="font-bold text-amber-300">{isEn ? '2. Stabilize' : '2. 穩定 (Stabilize)'}</span>
                   <span className="font-mono text-[13px] text-amber-400 font-bold">5 ~ 15 s</span>
                 </div>
                 <p className="text-[13px] text-slate-300 leading-relaxed">
@@ -493,7 +493,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
               {/* Stage 3 */}
               <div className="bg-slate-800/80 p-3 rounded-xl border border-emerald-500/30 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-emerald-300">3. 測試 (Test)</span>
+                  <span className="font-bold text-emerald-300">{isEn ? '3. Test' : '3. 測試 (Test)'}</span>
                   <span className="font-mono text-[13px] text-emerald-400 font-bold">15 ~ 35 s</span>
                 </div>
                 <p className="text-[13px] text-slate-300 leading-relaxed">
@@ -506,7 +506,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
               {/* Stage 4 */}
               <div className="bg-slate-800/80 p-3 rounded-xl border border-purple-500/30 space-y-1">
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-purple-300">4. 排氣 (Exhaust)</span>
+                  <span className="font-bold text-purple-300">{isEn ? '4. Exhaust' : '4. 排氣 (Exhaust)'}</span>
                   <span className="font-mono text-[13px] text-purple-400 font-bold">35 s+</span>
                 </div>
                 <p className="text-[13px] text-slate-300 leading-relaxed">
