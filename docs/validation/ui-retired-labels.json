@@ -121,6 +121,11 @@
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
     },
     {
+      "text": "開啟獨立 HTML 報告檔",
+      "kind": "removed",
+      "reason": "Menu label renamed to describe the page (the material matrix), not its file format (user request, 2026-12-17)."
+    },
+    {
       "text": "💧 洩漏與氣密",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
@@ -486,6 +491,11 @@
       "text": "Mechanical Strength",
       "kind": "navigation",
       "reason": "Navigation or filter label of the old five pages; the workspace list, its six categories and its one search box replace it."
+    },
+    {
+      "text": "Open Standalone HTML Report",
+      "kind": "removed",
+      "reason": "Menu label renamed to describe the page (the material matrix), not its file format (user request, 2026-12-17)."
     },
     {
       "text": "Polycarbonate (PC) 射出殘留內應力高，靜置期間受裝配應力作用發生應力爆裂。",
