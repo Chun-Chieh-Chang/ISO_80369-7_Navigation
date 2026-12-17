@@ -129,4 +129,4 @@ npm run test
 
 ---
 
-*Created by Wesley Chang, QC Dept. @Mouldex · v8.45.1 · 2026-12-15*
+*Created by Wesley Chang · v8.45.1 · 2026-12-15*
