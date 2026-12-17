@@ -4,6 +4,14 @@ All notable changes to the ISO 80369-7 & ISO 80369-20 Navigation App will be doc
 
 ## [Unreleased]
 
+### 變更：已知缺口 82 → 0（第 2 步）
+
+- **投影片 12 張、材料評估矩陣頁**：新增資源頁爬取（`scripts/ui-resources-crawl.js`、`merge-resources-crawl.cjs`），把資源選單所連的靜態頁文字併入 `ui-content-current.json` 的 `resources`，13 筆缺口轉為可達。
+- **35 個無元件使用的 i18n 鍵**：逐鍵驗證沒有現行元件引用，連同理由記於 `docs/validation/ui-dead-keys.json`（由 `scripts/build-dead-keys.cjs` 產生）。字串保留在 `translations.ts`，未刪除。其中 `explorer.overloadAlert`（「免前置裝配」）與 ISO 80369-20 H.4 a) 相反；H.4 a) 的數值仍由主題資料顯示。
+- **33 筆英文對照表孤兒項**：`terms.*` 31 筆的中文原字串已不在任何現行檔案（逐筆驗證），`figures.B.7/B.8` 已被圖面自身的 descriptionEn 取代且無最壞情況敘述；記於 `docs/validation/ui-orphan-mirrors.json`（`scripts/build-orphan-mirrors.cjs`）。
+- `content-known-gaps.json` 為空；測試新增「孤兒清單須維持緊縮」一項。
+- 已知限制：英文版仍有 69 個含中文的畫面片段（改版前 87 個），屬原本就未翻譯的內容，不在 82 缺口之內。
+
 ### 修正：啟用 React 型別檢查
 
 - 安裝 `@types/react`、`@types/react-dom`（^19）。此前 React 型別為 any，tsc 不檢查元件屬性。

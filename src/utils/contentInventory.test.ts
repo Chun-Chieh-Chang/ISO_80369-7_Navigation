@@ -27,6 +27,8 @@ const BASELINE_PATH = fileURLToPath(new URL('../../docs/validation/content-basel
  */
 const UI_CURRENT_PATH = fileURLToPath(new URL('../../docs/validation/ui-content-current.json', import.meta.url));
 const RETIRED_LABELS_PATH = fileURLToPath(new URL('../../docs/validation/ui-retired-labels.json', import.meta.url));
+const DEAD_KEYS_PATH = fileURLToPath(new URL('../../docs/validation/ui-dead-keys.json', import.meta.url));
+const ORPHAN_MIRRORS_PATH = fileURLToPath(new URL('../../docs/validation/ui-orphan-mirrors.json', import.meta.url));
 const KNOWN_GAPS_PATH = fileURLToPath(new URL('../../docs/validation/content-known-gaps.json', import.meta.url));
 const read = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
 
@@ -163,13 +165,15 @@ describe('TC-QS-REACH content reachable in the interface', () => {
   it('leaves no unit unreachable beyond the recorded known gaps and retired labels (the list may only shrink)', () => {
     const known = new Set(JSON.parse(readFileSync(KNOWN_GAPS_PATH, 'utf8')) as string[]);
     const retiredFile = JSON.parse(readFileSync(RETIRED_LABELS_PATH, 'utf8')) as Record<string, Array<{ text: string }>>;
-    const retired = new Set(Object.values(retiredFile).flat().map(e => e.text));
+    const deadKeys = JSON.parse(readFileSync(DEAD_KEYS_PATH, 'utf8')) as Array<{ zh: string; en: string }>;
+    const retired = new Set([...Object.values(retiredFile).flat().map(e => e.text), ...deadKeys.flatMap(d => [d.zh, d.en])]);
     const texts = uiTexts();
     const corpus = texts.join('\n');
     const units = inventory();
+    const orphans = new Set((JSON.parse(readFileSync(ORPHAN_MIRRORS_PATH, 'utf8')) as Array<{ id: string }>).map(o => 'i18n-mirror:' + o.id));
     const unreachable = findUnreachableUnits(units, texts);
     const unexplained = unreachable.filter(id => {
-      if (known.has(id)) return false;
+      if (known.has(id) || orphans.has(id)) return false;
       const unit = units.find(u => u.id === id);
       return !(unit && isRetiredLabelKey(unit, retired, corpus));
     });
@@ -191,6 +195,12 @@ describe('TC-QS-REACH content reachable in the interface', () => {
     const known = JSON.parse(readFileSync(KNOWN_GAPS_PATH, 'utf8')) as string[];
     const unreachable = new Set(findUnreachableUnits(inventory(), uiTexts()));
     expect(known.filter(id => !unreachable.has(id))).toEqual([]);
+  });
+
+  it('keeps the orphan-mirror list tight: every listed mirror exists and is still unreachable', () => {
+    const orphans = (JSON.parse(readFileSync(ORPHAN_MIRRORS_PATH, 'utf8')) as Array<{ id: string }>).map(o => 'i18n-mirror:' + o.id);
+    const unreachable = new Set(findUnreachableUnits(inventory(), uiTexts()));
+    expect(orphans.filter(id => !unreachable.has(id))).toEqual([]);
   });
 
   it('flags a unit whose text appears nowhere in the interface', () => {

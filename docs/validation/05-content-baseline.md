@@ -139,3 +139,15 @@
 
 - `src/components/Header.tsx`
 - `src/components/TopicClauseExplorer.tsx`
+
+## 7. 第 2 步：已知缺口 82 → 0
+
+| 類別 | 筆數 | 處理 | 證據 |
+|---|---|---|---|
+| slide / static-page | 13 | 資源頁爬取併入 `ui-content-current.json`（`languages.resources`） | 全數可達 |
+| i18n-key | 35 | 無現行元件引用，列入 `ui-dead-keys.json`（附理由，字串保留） | `build-dead-keys.cjs` 逐鍵驗證 |
+| i18n-mirror | 33 | 孤兒項，列入 `ui-orphan-mirrors.json`（附理由） | `build-orphan-mirrors.cjs` 逐筆驗證 |
+
+檢核：資料層 681 單元／3,668 事實不變；介面 zh、en 各遺失 0；tsc 0 錯誤；vitest 312/312；build 成功。
+
+未涵蓋：英文版仍有 69 個含中文的畫面片段（改版前 87），為原本就未翻譯的內容，另案處理。

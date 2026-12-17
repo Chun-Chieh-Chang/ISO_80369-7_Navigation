@@ -1,0 +1,212 @@
+[
+  {
+    "key": "app.subtitle",
+    "zh": "醫療級魯爾連接器主題檢索、規範條文對照、實驗室測試細則與最壞情況夾具導航",
+    "en": "Medical Luer Connector Topic Explorer, Dual-Standard Clause Matrix, Test Protocol & Worst-Case Fixture Guide",
+    "reason": "Subtitle of the retired header."
+  },
+  {
+    "key": "connectors.colCorrosion",
+    "zh": "水壓測試防銹性",
+    "en": "Corrosion Resistance (Water Test)",
+    "reason": "Column heading of a fixture table no screen has."
+  },
+  {
+    "key": "connectors.colWear",
+    "zh": "耐磨損與抗咬合",
+    "en": "Wear & Galling Resistance",
+    "reason": "Column heading of a fixture table no screen has."
+  },
+  {
+    "key": "dvp.checkExample",
+    "zh": "規範範例數值說明",
+    "en": "Example Value / Format",
+    "reason": "Column heading of a DVP checklist table no screen has."
+  },
+  {
+    "key": "dvp.checkFieldName",
+    "zh": "欄位名稱",
+    "en": "Field Name",
+    "reason": "Column heading of a DVP checklist table no screen has."
+  },
+  {
+    "key": "dvp.checkRequirement",
+    "zh": "法規規範與填寫要求",
+    "en": "Regulatory Requirement & Details",
+    "reason": "Column heading of a DVP checklist table no screen has."
+  },
+  {
+    "key": "dvp.checkStandardClause",
+    "zh": "標準條款",
+    "en": "Standard Clause",
+    "reason": "Column heading of a DVP checklist table no screen has."
+  },
+  {
+    "key": "explorer.auditFocus",
+    "zh": "📋 審查與確效重點 (Audit & Validation Focus):",
+    "en": "📋 Audit & Regulatory Validation Focus:",
+    "reason": "Section heading of the retired Topic Explorer page; the same records are shown with the drawer headings."
+  },
+  {
+    "key": "explorer.badge",
+    "zh": "主題與條文檢索標靶",
+    "en": "Topic & Clause Target Explorer",
+    "reason": "Heading of the retired Topic Explorer page; the workspace list and topic screen do that job."
+  },
+  {
+    "key": "explorer.copied",
+    "zh": "已複製！",
+    "en": "Copied!",
+    "reason": "Copy button of the retired Topic Explorer page; the clause drawer keeps its own copy button."
+  },
+  {
+    "key": "explorer.copySummary",
+    "zh": "複製檢索條文摘要",
+    "en": "Copy Clause Summary",
+    "reason": "Copy button of the retired Topic Explorer page; the clause drawer keeps its own copy button."
+  },
+  {
+    "key": "explorer.engineeringRisk",
+    "zh": "⚠️ 工程與製造風險 (Engineering Risk):",
+    "en": "⚠️ Engineering & Manufacturing Risk:",
+    "reason": "Section heading of the retired Topic Explorer page; the same records are shown with the drawer headings."
+  },
+  {
+    "key": "explorer.keyParamsTitle",
+    "zh": "關鍵定量條件矩陣 (KEY PARAMETERS)",
+    "en": "KEY QUANTITATIVE PARAMETERS",
+    "reason": "Section heading of the retired Topic Explorer page; the same records are shown with the drawer headings."
+  },
+  {
+    "key": "explorer.overloadAlert",
+    "zh": "⚡ 免前置裝配，直接連續旋緊至破壞扭矩",
+    "en": "⚡ No pre-assembly required; tighten directly to breaking torque",
+    "reason": "Says no pre-assembly is needed before breaking torque, which contradicts ISO 80369-20 H.4 a); the ISO text does not contain it."
+  },
+  {
+    "key": "explorer.preAssemblyPhase1",
+    "zh": "階段一：前置預裝配條件 (Phase 1: Pre-assembly)",
+    "en": "Phase 1: Pre-assembly Condition",
+    "reason": "Pre-assembly wording of the retired Topic Explorer page; the H.4 a) values (0.08–0.12 N·m, 26.5–27.5 N, 5–6 s) are shown by the topic data."
+  },
+  {
+    "key": "explorer.standardPreAssemblyNotice",
+    "zh": "⚠️ 依據 ISO 80369-20 Annex H.4 a 規範：抗過旋測試強制要求先進行標準預裝配（0.08–0.12 N·m + 26.5–27.5 N，維持 5–6 秒後釋放），嚴禁未經預裝配直接硬加破壞扭矩！",
+    "en": "⚠️ Per ISO 80369-20 Annex H.4 a: Resistance to overriding mandatorily requires standard pre-assembly (0.08–0.12 N·m + 26.5–27.5 N, hold 5–6 s then release). Applying direct torque without pre-assembly is a non-compliance deviation!",
+    "reason": "Pre-assembly wording of the retired Topic Explorer page; the H.4 a) values (0.08–0.12 N·m, 26.5–27.5 N, 5–6 s) are shown by the topic data."
+  },
+  {
+    "key": "explorer.subtitle",
+    "zh": "點擊特定測試主題輸入關鍵字，即時調閱連動之 ISO 80369-7 規格條文、ISO 80369-20 實驗室測試方法、定量參數與合格判定標準。",
+    "en": "Click any test topic or enter keywords to retrieve linked ISO 80369-7 specification clauses, ISO 80369-20 test methods, quantitative test parameters, and pass criteria.",
+    "reason": "Heading of the retired Topic Explorer page; the workspace list and topic screen do that job."
+  },
+  {
+    "key": "explorer.testLoadPhase2",
+    "zh": "階段二：實測考驗負載 (Phase 2: Applied Test Load)",
+    "en": "Phase 2: Applied Test Load",
+    "reason": "Pre-assembly wording of the retired Topic Explorer page; the H.4 a) values (0.08–0.12 N·m, 26.5–27.5 N, 5–6 s) are shown by the topic data."
+  },
+  {
+    "key": "explorer.title",
+    "zh": "ISO 80369-7 / ISO 80369-20 主題導向條文對照庫",
+    "en": "ISO 80369-7 / ISO 80369-20 Topic-Guided Clause Database",
+    "reason": "Heading of the retired Topic Explorer page; the workspace list and topic screen do that job."
+  },
+  {
+    "key": "explorer.topicDetailBadge",
+    "zh": "主題詳情",
+    "en": "Topic Details",
+    "reason": "Heading of the retired Topic Explorer page; the workspace list and topic screen do that job."
+  },
+  {
+    "key": "explorer.topicListSub",
+    "zh": "點選主題卡片查看詳情",
+    "en": "Click card for details",
+    "reason": "Heading of the retired Topic Explorer page; the workspace list and topic screen do that job."
+  },
+  {
+    "key": "explorer.topicListTitle",
+    "zh": "可檢索主題列表",
+    "en": "Searchable Topics",
+    "reason": "Heading of the retired Topic Explorer page; the workspace list and topic screen do that job."
+  },
+  {
+    "key": "figureTier.fullBadge",
+    "zh": "📖 深度規格",
+    "en": "📖 Deep-Dive Spec",
+    "reason": "Badge of the retired figure page."
+  },
+  {
+    "key": "nav.comparisonMatrix",
+    "zh": "⚖️ 雙標準對照矩陣",
+    "en": "⚖️ Comparison Matrix",
+    "reason": "Page-tab label of the retired five-page layout; the workspace opens every screen from one list."
+  },
+  {
+    "key": "nav.connectors",
+    "zh": "🔧 參考金屬夾具庫",
+    "en": "🔧 Reference Fixtures",
+    "reason": "Page-tab label of the retired five-page layout; the workspace opens every screen from one list."
+  },
+  {
+    "key": "nav.dvpReport",
+    "zh": "📋 設計驗證矩陣表",
+    "en": "📋 DVP Test Matrix",
+    "reason": "Page-tab label of the retired five-page layout; the workspace opens every screen from one list."
+  },
+  {
+    "key": "nav.topicExplorer",
+    "zh": "🔍 主題與條文檢索",
+    "en": "🔍 Clause Explorer",
+    "reason": "Page-tab label of the retired five-page layout; the workspace opens every screen from one list."
+  },
+  {
+    "key": "nav.visualMap",
+    "zh": "🕸️ 條文脈絡圖表",
+    "en": "🕸️ Clause Network",
+    "reason": "Page-tab label of the retired five-page layout; the workspace opens every screen from one list."
+  },
+  {
+    "key": "visualMap.airHoldTime",
+    "zh": "壓降法持壓 Hold Time:",
+    "en": "Decay Method Hold Time:",
+    "reason": "Row label of the retired Visual Map page; the values are shown by the topic key parameters."
+  },
+  {
+    "key": "visualMap.assemblyTorque",
+    "zh": "裝配扭矩 Assembly Torque:",
+    "en": "Assembly Torque:",
+    "reason": "Row label of the retired Visual Map page; the values are shown by the topic key parameters."
+  },
+  {
+    "key": "visualMap.maxLeakRate",
+    "zh": "氣壓降極限 Max Leakage Rate:",
+    "en": "Max Leakage Rate:",
+    "reason": "Row label of the retired Visual Map page; the values are shown by the topic key parameters."
+  },
+  {
+    "key": "visualMap.passCriteriaTitle",
+    "zh": "🎯 合格 PASS 標準:",
+    "en": "🎯 Acceptance PASS Criteria:",
+    "reason": "Row label of the retired Visual Map page; the values are shown by the topic key parameters."
+  },
+  {
+    "key": "visualMap.testEnvironment",
+    "zh": "測試執行環境 Test Environment:",
+    "en": "Test Environment:",
+    "reason": "Row label of the retired Visual Map page; the values are shown by the topic key parameters."
+  },
+  {
+    "key": "visualMap.testPressure",
+    "zh": "測試壓力 Test Pressure:",
+    "en": "Test Pressure:",
+    "reason": "Row label of the retired Visual Map page; the values are shown by the topic key parameters."
+  },
+  {
+    "key": "visualMap.waterHoldTime",
+    "zh": "水滴法持壓 Hold Time:",
+    "en": "Water Method Hold Time:",
+    "reason": "Row label of the retired Visual Map page; the values are shown by the topic key parameters."
+  }
+]

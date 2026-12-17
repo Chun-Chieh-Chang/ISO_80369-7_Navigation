@@ -1,0 +1,167 @@
+[
+  {
+    "id": "figures.B.7",
+    "text": "Female Luer lock connector variant B with right-angled lugs, common in injection-molded components. | Female Luer lock connector with right-angled lugs CAD drawing: specifies right-angle profile, radius, and lug width.",
+    "reason": "Superseded: the figure record carries its own English description and has no worst-case line; this text adds claims (e.g. use cases) the ISO text does not contain."
+  },
+  {
+    "id": "figures.B.8",
+    "text": "Female Luer lock connector variant C with extended lugs for high-torque manual handling. | Female Luer lock connector variant C CAD drawing: specifies extended profile, grip tabs, and dimensional envelope.",
+    "reason": "Superseded: the figure record carries its own English description and has no worst-case line; this text adds claims (e.g. use cases) the ISO text does not contain."
+  },
+  {
+    "id": "terms.防呆互斥矩陣 Lockout",
+    "text": "Lockout Matrix",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.錐度斜率 Taper Angle",
+    "text": "Taper Angle (3.44°, auxiliary dimension)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.6% 內錐面",
+    "text": "6% Internal Cone",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.外螺紋 (Thread)",
+    "text": "External Thread",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.螺紋特徵",
+    "text": "Thread Characteristics",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.標稱全螺紋/雙線螺紋",
+    "text": "Nominal Full / Double-start Thread",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.最壞情況極限牙型",
+    "text": "Worst-case Limit Thread Profile",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.30° (外撐力更大)",
+    "text": "30° (higher outward hoop force)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.公金屬件",
+    "text": "Male Metal Fixture",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.母金屬件",
+    "text": "Female Metal Fixture",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.Fig.C.3 (公件受測) / Fig.C.6 (母件受測)",
+    "text": "Fig. C.3 (Male test) / Fig. C.6 (Female test)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.Fig.C.3 (公受測物最壞情況) / Fig.C.6 (母受測物最壞情況)",
+    "text": "Fig. C.3 (Male worst-case) / Fig. C.6 (Female worst-case)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.Fig.C.3 (公件: 2.71mm 窄耳翼) / Fig.C.6 (母件: 最壞情況公螺紋)",
+    "text": "Fig. C.3 (Male: 2.71mm narrow lug) / Fig. C.6 (Female: worst-case thread)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.表面粗糙度",
+    "text": "Surface Roughness (Ra)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.預裝配軸向力 Axial Force",
+    "text": "Pre-assembly Axial Force",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.預裝配時間 Hold Time",
+    "text": "Pre-assembly Hold Time",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.破壞扭矩 Over-torque",
+    "text": "Breaking Over-torque",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.伺服轉速",
+    "text": "Rotational Speed",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.Annex I 拆卸峰值",
+    "text": "Annex I Peak Removal Force",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.容許限 UTL/LTL",
+    "text": "Tolerance Limit (UTL/LTL)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.變量容差限度 UTL/LTL",
+    "text": "Tolerance Limit (UTL/LTL)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.最小樣本數 Min n",
+    "text": "Minimum Sample Size n",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.置信水準 / 遵從率 95/95",
+    "text": "Confidence / Conformance (95/95)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.測試矩陣 Summary Matrix",
+    "text": "Summary Matrix",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.靜置環境 Environment",
+    "text": "Conditioning Environment",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.必須先驗證數據符合常態分佈（如 Shapiro-Wilk）",
+    "text": "Verify data follows normal distribution (e.g. Shapiro-Wilk)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.單側公差上限 (Upper Tolerance Limit)",
+    "text": "Upper Tolerance Limit (UTL)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.依樣本數 n 與信心水準 (95%/99%) 查表決定",
+    "text": "Determined via table lookup for sample size n & confidence level (95%/99%)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.水下沉浸目視氣泡法",
+    "text": "Submerged Visual Bubble Method",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.0.02 N·m (持壓 10s)",
+    "text": "0.02 N·m (hold 10 s)",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  },
+  {
+    "id": "terms.靜置 10~15 分鐘後量測",
+    "text": "Measure after 10–15 min relaxation",
+    "reason": "Dictionary entry for a Chinese string no active file contains as a whole; the exact-match lookup can never fire."
+  }
+]
