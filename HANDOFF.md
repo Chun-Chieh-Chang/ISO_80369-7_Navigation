@@ -29,12 +29,22 @@ UI 範圍內的項目已全部完成並驗證（2026-12-17）：
 
 使用者已決定暫不做：深色模式、44px 點擊區、esbuild 警告。
 
+## 給另一台電腦的內容事項（本機不處理，只彙整既有文件已寫的內容）
+- 判據之獨立複核發現已修正，但**修正後的文字沒有再經第二次複核**；正式核准前須由品保人員抽查（見 [docs/validation/06-criteria-review.md](docs/validation/06-criteria-review.md) §3、§5）。
+- ISO 80369-7:2021 引用的是 ISO 80369-20:**2015**，本工具把數值對應到 20:2024 的子條次（如 G.4 d）、H.4 d)）是預設兩版相對應；2015 版原文未取得，無法查核（06 §4-1、04 §4）。
+- ISO 80369-20:2024 附錄 B~K 標題註記為 informative，但 Clause 4 / Table 1 將其列為試驗方法；工具把其程序步驟標為「標準要求」係依 Clause 4 與應用標準之引用（06 §4-2）。
+- 公開網站重現標準內容之版權與授權待法務評估（04 §4；02 §6）。
+- 內容改動後須重跑：`npm run content:baseline`（再還原 gaps 檔，見下方陷阱）與 `UPDATE_TRACEABILITY=1 npx vitest run src/utils/traceability.test.ts`，並更新 `DATA_VERIFIED_ON`（`src/data/appMeta.ts`）。
+
 ## 陷阱
 - 檔案在工作區是 CRLF、git 索引是 LF（`core.autocrlf=true`）。用腳本改檔時先把 `\r\n` 正規化，改完再寫回 CRLF；不要對帶 `\r` 的行直接 `join('\n')`。
 - `npm run content:baseline` 會把 `docs/validation/content-known-gaps.json` 覆寫成約 98 筆。執行後須 `git checkout -- docs/validation/content-known-gaps.json`（正確值為 `[]`）。
 - 追溯矩陣由程式產生：`UPDATE_TRACEABILITY=1 npx vitest run src/utils/traceability.test.ts`。
 - 開發伺服器請用 `.claude/launch.json` 的 `iso-nav-dev`（port 3000，網址 `/ISO_80369-7_Navigation/`）。瀏覽器窗格預設很窄，檢視桌面版先 resize 到約 1440×900。
 - `isodoc/` 內的 ISO PDF 不進 git，授權為單一使用者；公開網站重現標準內容之授權待法務評估（見 `docs/validation/04-validation-report.md` §4）。
+
+## 對比度量測
+改色票或面板樣式後，用 `scripts/contrast-audit.js` 量測實際渲染對比：把整份貼進瀏覽器 console，執行 `__audit()`（單頁）或參考檔頭範例逐頁量測。不加套件、不接進建置；漸層底的文字會略過，頁面剛點擊後的轉場瞬間會有假警報，等畫面靜止再量。
 
 ## 常用指令
 ```powershell

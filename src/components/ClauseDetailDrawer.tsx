@@ -287,13 +287,13 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
               {/* Specified Metal Reference Fixture (SSOT Standardized) */}
               {getClauseFixture(activeClause, isEn) && (
                 <div className="bg-amber-50/70 p-3.5 rounded-xl border border-amber-200 space-y-1.5 shadow-2xs">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-amber-900 flex items-center gap-1.5">
                       <Wrench className="w-4 h-4 text-amber-700 shrink-0" />
                       {isEn ? 'Specified Metal Reference Fixture:' : '必要金屬參考夾具 (Specified Metal Reference Fixture):'}
                     </span>
                     {activeClause.type !== 'general_principle' && (
-                      <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                      <span className="px-2 py-0.5 rounded-full text-[13px] font-bold shrink-0 whitespace-nowrap bg-amber-100 text-amber-800 border border-amber-300">
                         ISO 80369-7 Annex C
                       </span>
                     )}
@@ -313,23 +313,23 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                   
                   {/* Phase 1: Pre-assembly Condition */}
                   <div className="mac-box p-3.5 space-y-2 flex flex-col justify-between">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className={`font-bold flex items-center gap-1.5 ${activeClause.preAssembly?.status === 'not_applicable' ? 'text-slate-600' : 'text-blue-900'}`}>
                         <Wrench className={`w-3.5 h-3.5 ${activeClause.preAssembly?.status === 'not_applicable' ? 'text-slate-400' : 'text-blue-600'}`} />
                         {isEn ? 'Phase 1: Pre-assembly' : '階段一：前置預裝配條件'}
                       </span>
                       {activeClause.preAssembly?.status === 'direct_overload' && (
-                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold shrink-0 whitespace-nowrap bg-amber-100 text-amber-800 border border-amber-300">
                           {isEn ? 'Direct Overload' : '免預裝配 / 直加過載'}
                         </span>
                       )}
                       {(activeClause.preAssembly?.status === 'standard_lock' || activeClause.preAssembly?.status === 'slip') && (
-                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
+                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold shrink-0 whitespace-nowrap bg-blue-100 text-blue-800 border border-blue-200">
                           {isEn ? 'Standard' : '標準程序'}
                         </span>
                       )}
                       {activeClause.preAssembly?.status === 'not_applicable' && (
-                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-slate-200 text-slate-600 border border-slate-300">
+                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold shrink-0 whitespace-nowrap bg-slate-200 text-slate-600 border border-slate-300">
                           {isEn ? 'N/A' : '不適用'}
                         </span>
                       )}
@@ -381,12 +381,12 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
 
                   {/* Phase 2: Test Challenge Load */}
                   <div className="mac-box p-3.5 space-y-2 flex flex-col justify-between">
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-slate-800 flex items-center gap-1.5">
                         <Gauge className="w-3.5 h-3.5 text-indigo-600" />
                         {isEn ? 'Phase 2: Challenge Load' : '階段二：定量考驗負載'}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                      <span className="px-2 py-0.5 rounded-full text-[13px] font-bold shrink-0 whitespace-nowrap bg-indigo-50 text-indigo-700 border border-indigo-200">
                         {isEn ? 'Test Load' : '實測考驗'}
                       </span>
                     </div>
@@ -570,7 +570,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
               <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-xs">
                 {/* Controls */}
                 <div className="md:col-span-6 space-y-2 bg-slate-800/60 p-3 rounded-xl border border-slate-700/60">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <label className="text-slate-300 font-medium">{t.explorer.calcVolume}</label>
                     <input
                       type="number"
@@ -582,7 +582,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                       className="w-24 px-2 py-1 bg-slate-900 border border-slate-600 rounded text-right font-mono font-bold text-blue-300 focus:outline-none focus:border-blue-400"
                     />
                   </div>
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <label className="text-slate-300 font-medium">{t.explorer.calcTime}</label>
                     <input
                       type="number"
