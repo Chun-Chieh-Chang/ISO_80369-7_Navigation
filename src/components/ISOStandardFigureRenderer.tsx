@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import { translateHighlightText } from '../utils/i18nHelpers';
+import { fmt } from '../data/isoValues';
 
 export interface ISOStandardFigureRendererProps {
   svgKey?: string;
@@ -459,7 +460,7 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                 </h4>
               </div>
               <span className="text-[13px] font-mono text-emerald-400 font-bold">
-                Q<sub>max</sub> ≤ 0.005 Pa·m³/s ｜ Target: 300~330 kPa
+                Q<sub>max</sub>{` ${fmt('leakRateLimit')} ｜ Target: ${fmt('leakPressure', { sep: '~' })}`}
               </span>
             </div>
 
@@ -472,8 +473,8 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                 </div>
                 <p className="text-[13px] text-slate-300 leading-relaxed">
                   {isEn 
-                    ? 'Connect pressure source and rapid-fill test circuit to 300~330 kPa target window (Annex B.4 c).' 
-                    : '氣源快速充氣至 300~330 kPa 目標壓力視窗，建立基礎測試應力 (對應 Annex B.4 c)。'}
+                    ? `Connect pressure source and rapid-fill test circuit to ${fmt('leakPressure', { sep: '~' })} target window (Annex B.4 c).` 
+                    : `氣源快速充氣至 ${fmt('leakPressure', { sep: '~' })} 目標壓力視窗，建立基礎測試應力 (對應 Annex B.4 c)。`}
                 </p>
               </div>
 
@@ -498,8 +499,8 @@ export const ISOStandardFigureRenderer: React.FC<ISOStandardFigureRendererProps>
                 </div>
                 <p className="text-[13px] text-slate-300 leading-relaxed">
                   {isEn 
-                    ? 'Precision differential sensor (±0.3%) records ΔP over 15~20s hold period. Pass if leak decay rate ≤ 0.005 Pa·m³/s.' 
-                    : '持壓 15~20 秒，高精度感測器 (±0.3%) 連續記錄壓降 ΔP (對應 Annex B.4 d/e)，判定合格性。'}
+                    ? `Precision differential sensor (±0.3%) records ΔP over ${fmt('decayHold', { sep: '~', unit: 's' })} hold period. Pass if leak decay rate ${fmt('leakRateLimit')}.` 
+                    : `持壓 ${fmt('decayHold', { sep: '~', unit: ' 秒' })}，高精度感測器 (±0.3%) 連續記錄壓降 ΔP (對應 Annex B.4 d/e)，判定合格性。`}
                 </p>
               </div>
 

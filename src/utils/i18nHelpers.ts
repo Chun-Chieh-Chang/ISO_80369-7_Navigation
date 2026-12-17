@@ -3,6 +3,8 @@
  * Guarantees zero blindspots in English mode across all tabs, cards, modals, and figures.
  */
 
+import { fmt } from '../data/isoValues';
+
 export interface TopicI18nData {
   shortSummaryEn: string;
   detailedDescriptionEn: string;
@@ -27,40 +29,40 @@ export interface FigureI18nData {
 
 const TOPIC_I18N: Record<string, TopicI18nData> = {
   'fluid-leakage': {
-    shortSummaryEn: 'Evaluates sealing integrity of 6% Luer taper and threads under 300-330 kPa positive pressure (Water method: no falling drop / Air decay: leakage rate <= 0.005 Pa·m3/s).',
-    detailedDescriptionEn: 'Positive pressure fluid leakage testing is the fundamental cornerstone of medical Luer connector verification. After assembling to a standard metal reference fixture per ISO 80369-20:2024 X.4 b) (lock: collar torque 0.08-0.12 N.m then 26.5-27.5 N axial force; slip: 26.5-27.5 N axial force then rotation <= 90 deg at torque <= 0.10 N.m), test connectors are evaluated under 300 kPa to 330 kPa hydraulic or pneumatic pressure. Under the Pressure Decay Method (Annex B), pressure is maintained for 15-20 s with a maximum allowable leakage rate of 0.005 Pa·m3/s. Per ISO 80369-20:2024 revision, the formula for leakage rate Q has been retired in favor of directly recording differential pressure change (Delta P), calculated via Delta P_max = (Q_max * Delta t) / V. Under the Falling Drop Method (Annex C), pressure is held for 30-35 s with zero liquid drop formation or release allowed.',
+    shortSummaryEn: `Evaluates sealing integrity of 6% Luer taper and threads under ${fmt('leakPressure', { sep: '-' })} positive pressure (Water method: no falling drop / Air decay: leakage rate <= 0.005 Pa·m3/s).`,
+    detailedDescriptionEn: `Positive pressure fluid leakage testing is the fundamental cornerstone of medical Luer connector verification. After assembling to a standard metal reference fixture per ISO 80369-20:2024 X.4 b) (lock: collar torque ${fmt('preAssemblyTorqueLock', { sep: '-', unit: ' N.m' })} then ${fmt('preAssemblyForce', { sep: '-' })} axial force; slip: ${fmt('preAssemblyForce', { sep: '-' })} axial force then rotation <= 90 deg at torque <= 0.10 N.m), test connectors are evaluated under 300 kPa to 330 kPa hydraulic or pneumatic pressure. Under the Pressure Decay Method (Annex B), pressure is maintained for ${fmt('decayHold', { sep: '-' })} with a maximum allowable leakage rate of 0.005 Pa·m3/s. Per ISO 80369-20:2024 revision, the formula for leakage rate Q has been retired in favor of directly recording differential pressure change (Delta P), calculated via Delta P_max = (Q_max * Delta t) / V. Under the Falling Drop Method (Annex C), pressure is held for ${fmt('hydraulicHold', { sep: '-' })} with zero liquid drop formation or release allowed.`,
     engineeringRiskEn: 'Insufficient surface roughness on the 6% taper (Ra > 0.8 um), micro-flash along the mold parting line, or part ovality from uneven mold shrinkage will compromise cone seal lines and cause immediate leakage under 300 kPa pressure.',
-    auditFocusEn: 'Inspect pre-test conditioning documentation ((20 +/- 5) deg C, (50 +/- 10) % RH, >= 24 h; X.2.1). For pressure decay, audit whether test system internal volume V was calibrated per ISO 80369-20:2024 Figure B.1 and disclosed in Section .5.'
+    auditFocusEn: `Inspect pre-test conditioning documentation ((20 +/- 5) deg C, (50 +/- 10) % RH, >= ${fmt('preconditioning')}; X.2.1). For pressure decay, audit whether test system internal volume V was calibrated per ISO 80369-20:2024 Figure B.1 and disclosed in Section .5.`
   },
   'sub-atmospheric-air-leakage': {
-    shortSummaryEn: 'Evaluates air leakage under 80.0 to 88.0 kPa sub-atmospheric pressure held for 15-20 s (ISO 80369-20 Annex D vacuum decay; leakage rate <= 0.005 Pa·m3/s).',
-    detailedDescriptionEn: 'Sub-atmospheric pressure testing simulates clinical blood aspiration, vacuum tube blood collection, or infusion syringe pull-back. Under vacuum conditions, ambient atmospheric pressure compresses the connector from outside-in while internal negative pressure tends to draw air through micro-voids in the sealing taper. Evaluated per ISO 80369-7 clause 6.2 using ISO 80369-20 Annex D (vacuum decay method: 80.0 to 88.0 kPa vacuum held for 15-20 s, leakage rate <= 0.005 Pa·m3/s; a greater sub-atmospheric pressure may be used). Annex K (air leakage during aspiration), added in ISO 80369-20:2024, is not cited by ISO 80369-7:2021, which sets no pressure, period or criterion for it, so it cannot serve as clause 6.2 conformance evidence.',
+    shortSummaryEn: `Evaluates air leakage under ${fmt('vacuumPressure', { sep: ' to ' })} sub-atmospheric pressure held for ${fmt('decayHold', { sep: '-' })} (ISO 80369-20 Annex D vacuum decay; leakage rate <= 0.005 Pa·m3/s).`,
+    detailedDescriptionEn: `Sub-atmospheric pressure testing simulates clinical blood aspiration, vacuum tube blood collection, or infusion syringe pull-back. Under vacuum conditions, ambient atmospheric pressure compresses the connector from outside-in while internal negative pressure tends to draw air through micro-voids in the sealing taper. Evaluated per ISO 80369-7 clause 6.2 using ISO 80369-20 Annex D (vacuum decay method: ${fmt('vacuumPressure', { sep: ' to ' })} vacuum held for ${fmt('decayHold', { sep: '-' })}, leakage rate <= 0.005 Pa·m3/s; a greater sub-atmospheric pressure may be used). Annex K (air leakage during aspiration), added in ISO 80369-20:2024, is not cited by ISO 80369-7:2021, which sets no pressure, period or criterion for it, so it cannot serve as clause 6.2 conformance evidence.`,
     engineeringRiskEn: 'Plastic material creep relaxation or taper taper mismatch under negative pressure can suck air across the interface, resulting in fatal clinical air embolism during intravenous procedures.',
     auditFocusEn: 'Review laboratory calibration certificate for negative pressure sensors and verify vacuum line rigid tubing selection to prevent flexible tubing collapse from invalidating volume measurements.'
   },
   'overriding-torque': {
-    shortSummaryEn: 'Applies 0.15 to 0.17 N·m destructive over-torque with Figure C.3 worst-case 2.71 mm narrow lug fixture to evaluate collar hoop expansion resistance.',
-    detailedDescriptionEn: 'Clinical practitioners frequently over-tighten Luer connectors during emergency or intensive care procedures. Overriding resistance verification subjects assembled connectors to 0.15 to 0.17 N·m over-torque (1.5x standard assembly torque) for 5 to 10 s. Threads and lugs must not override, strip, or structurally crack. The standard pairs male lock connectors with Figure C.3 (2.71 mm narrowed lug) and female lock connectors with Figure C.6 (worst-case male thread) worst-case metal fixtures.',
-    engineeringRiskEn: 'Low material flexural modulus (e.g. unmodified polypropylene < 1200 MPa) allows collar dilation under hoop stress generated by thread flank incline, causing the 2.71 mm narrow lug to slip over thread crests.',
-    auditFocusEn: 'Verify that Figure C.3 (male) / Figure C.6 (female) reference connectors were utilized and inspect C.3 dimensional records of lug width (2.71 mm +0.025/0) and back flank angle (30 deg 0/-2).'
+    shortSummaryEn: `Applies ${fmt('overridingTorque', { sep: ' to ' })} destructive over-torque with Figure C.3 worst-case ${fmt('narrowLugWidth')} narrow lug fixture to evaluate collar hoop expansion resistance.`,
+    detailedDescriptionEn: `Clinical practitioners frequently over-tighten Luer connectors during emergency or intensive care procedures. Overriding resistance verification subjects assembled connectors to ${fmt('overridingTorque', { sep: ' to ' })} over-torque (1.5x standard assembly torque) for ${fmt('overridingHold', { sep: ' to ' })}. Threads and lugs must not override, strip, or structurally crack. The standard pairs male lock connectors with Figure C.3 (${fmt('narrowLugWidth')} narrowed lug) and female lock connectors with Figure C.6 (worst-case male thread) worst-case metal fixtures.`,
+    engineeringRiskEn: `Low material flexural modulus (e.g. unmodified polypropylene < 1200 MPa) allows collar dilation under hoop stress generated by thread flank incline, causing the ${fmt('narrowLugWidth')} narrow lug to slip over thread crests.`,
+    auditFocusEn: `Verify that Figure C.3 (male) / Figure C.6 (female) reference connectors were utilized and inspect C.3 dimensional records of lug width (${fmt('narrowLugWidth')} +0.025/0) and back flank angle (30 deg 0/-2).`
   },
   'axial-separation': {
-    shortSummaryEn: 'Applies 23-25 N (Slip) or 32-35 N (Lock) axial pull force for 10-15 s to ensure no separation from reference fixture.',
-    detailedDescriptionEn: 'Simulates tensile tension exerted by infusion line tugging or patient posture shifts. Evaluates connector retention strength following standard pre-assembly (0.08 to 0.12 N·m torque + 26.5 to 27.5 N axial push held for 5-6 s). Slip connectors undergo 23-25 N axial pull; Lock connectors undergo 32-35 N axial pull at 10 N/s ramp rate, held for 10-15 s.',
-    engineeringRiskEn: 'Inadequate collar thread root radius generates excessive stress concentration, leading to catastrophic thread shear fracture under 32 to 35 N axial pull on lock connectors.',
+    shortSummaryEn: `Applies ${fmt('separationForceSlip', { sep: '-' })} (Slip) or ${fmt('separationForceLock', { sep: '-' })} (Lock) axial pull force for ${fmt('loadHold', { sep: '-' })} to ensure no separation from reference fixture.`,
+    detailedDescriptionEn: `Simulates tensile tension exerted by infusion line tugging or patient posture shifts. Evaluates connector retention strength following standard pre-assembly (${fmt('preAssemblyTorqueLock', { sep: ' to ' })} torque + ${fmt('preAssemblyForce', { sep: ' to ' })} axial push held for ${fmt('preAssemblyHold', { sep: '-' })}). Slip connectors undergo ${fmt('separationForceSlip', { sep: '-' })} axial pull; Lock connectors undergo ${fmt('separationForceLock', { sep: '-' })} axial pull at 10 N/s ramp rate, held for ${fmt('loadHold', { sep: '-' })}.`,
+    engineeringRiskEn: `Inadequate collar thread root radius generates excessive stress concentration, leading to catastrophic thread shear fracture under ${fmt('separationForceLock', { sep: ' to ' })} axial pull on lock connectors.`,
     auditFocusEn: 'Verify the pull rate (approximately 10 N/s, Annex F.4 b) and that no force is applied in other directions.'
   },
   'unscrewing-separation': {
-    shortSummaryEn: 'Applies 0.018 to 0.020 N·m reverse unscrewing torque for 10-15 s to verify self-locking retention.',
-    detailedDescriptionEn: 'Evaluates anti-loosening security of threaded Luer connections subjected to patient movement and tubing torsional resonance. After standard assembly, a reverse unscrewing torque of 0.018 to 0.020 N·m is applied for 10 to 15 s. The male and female connectors must remain fully engaged without backing off.',
+    shortSummaryEn: `Applies ${fmt('unscrewTorque', { sep: ' to ' })} reverse unscrewing torque for ${fmt('loadHold', { sep: '-' })} to verify self-locking retention.`,
+    detailedDescriptionEn: `Evaluates anti-loosening security of threaded Luer connections subjected to patient movement and tubing torsional resonance. After standard assembly, a reverse unscrewing torque of ${fmt('unscrewTorque', { sep: ' to ' })} is applied for ${fmt('loadHold', { sep: ' to ' })}. The male and female connectors must remain fully engaged without backing off.`,
     engineeringRiskEn: 'Excessive taper lubricity (e.g. silicone oil migration) or sub-standard thread friction coefficients will cause spontaneous unscrewing and dislodgement under minor vibration.',
-    auditFocusEn: 'Check that the torque measuring means covers 0.018–0.020 N·m (Annex G.3.5; the standard sets no resolution) and that no supplementary force is applied in other directions (G.4 c).'
+    auditFocusEn: `Check that the torque measuring means covers ${fmt('unscrewTorque')} (Annex G.3.5; the standard sets no resolution) and that no supplementary force is applied in other directions (G.4 c).`
   },
   'stress-cracking': {
-    shortSummaryEn: 'Assembles connectors to reference fixtures and conditions at 15 to 30 deg C for not less than 48 h (Annex E) to evaluate mechanical stress cracking.',
-    detailedDescriptionEn: 'Evaluates sustained assembly hoop stress and creep resistance of polymer materials following assembly. Medical plastic Luer components experience high residual hoop stresses when assembled to rigid metal reference fixtures. Under ISO 80369-20 Annex E, specimens are held assembled at 15 to 30 deg C and 10 to 70 % RH for >= 48 h in air, then subjected to Clause 6.1.1 positive-pressure fluid leakage testing.',
+    shortSummaryEn: `Assembles connectors to reference fixtures and conditions at 15 to 30 deg C for not less than ${fmt('assemblyHold')} (Annex E) to evaluate mechanical stress cracking.`,
+    detailedDescriptionEn: `Evaluates sustained assembly hoop stress and creep resistance of polymer materials following assembly. Medical plastic Luer components experience high residual hoop stresses when assembled to rigid metal reference fixtures. Under ISO 80369-20 Annex E, specimens are held assembled at 15 to 30 deg C and 10 to 70 % RH for >= ${fmt('assemblyHold')} in air, then subjected to Clause 6.1.1 positive-pressure fluid leakage testing.`,
     engineeringRiskEn: 'Amorphous polymers (e.g. polycarbonate, acrylic) without proper annealing or design are susceptible to stress cracking under sustained assembly hoop strain.',
-    auditFocusEn: 'Inspect the environment log (15 to 30 deg C, 10 to 70 % RH, E.2.2) over the >= 48 h hold and review post-conditioning Clause 6.1.1 leakage pass/fail verification data.'
+    auditFocusEn: `Inspect the environment log (15 to 30 deg C, 10 to 70 % RH, E.2.2) over the >= ${fmt('assemblyHold')} hold and review post-conditioning Clause 6.1.1 leakage pass/fail verification data.`
   },
   'dimensional-taper': {
     shortSummaryEn: 'Inspects 6% (1:16.667) Luer taper geometry, socket depth, thread pitch, and lug envelope dimensions per Annex B drawings.',
@@ -70,13 +72,13 @@ const TOPIC_I18N: Record<string, TopicI18nData> = {
   },
   'reference-connectors': {
     shortSummaryEn: 'Provides hardened stainless steel reference connectors (Figures C.1-C.6) and calibration criteria (Ra <= 0.8 um, hardened to resist wear).',
-    detailedDescriptionEn: 'Defines standard reference connectors manufactured from hardened stainless steel (elastic modulus > 3,433 MPa, hardened to resist wear, surface roughness Ra <= 0.8 um) to serve as invariant counter-fixtures during compliance testing. Includes nominal connectors (C.1, C.2, C.4, C.5) and worst-case mechanical testing fixtures (C.3 with 2.71 mm narrow lug, C.6 with worst-case male thread profile, Ø8.0 mm root / Ø7.2 mm crest).',
+    detailedDescriptionEn: `Defines standard reference connectors manufactured from hardened stainless steel (elastic modulus > 3,433 MPa, hardened to resist wear, surface roughness Ra <= 0.8 um) to serve as invariant counter-fixtures during compliance testing. Includes nominal connectors (C.1, C.2, C.4, C.5) and worst-case mechanical testing fixtures (C.3 with ${fmt('narrowLugWidth')} narrow lug, C.6 with worst-case male thread profile, Ø8.0 mm root / Ø7.2 mm crest).`,
     engineeringRiskEn: 'Using unhardened soft stainless steel (e.g. annealed 316) causes galling and premature wear during repeated torque testing, altering test outcomes.',
     auditFocusEn: 'Audit fixture calibration certificates: verify hardness (>= 45 HRC for hardened grades), roughness Ra <= 0.8 um on sealing surfaces, and critical dimensions.'
   },
   'pre-assembly': {
-    shortSummaryEn: 'Standard pre-assembly, applied in the opposite order for the two connector styles: lock - collar torque 0.08-0.12 N.m then 26.5-27.5 N axial force; slip - 26.5-27.5 N axial force then rotate <= 90 deg with torque <= 0.10 N.m. Hold 5-6 s then release.',
-    detailedDescriptionEn: 'ISO 80369-20:2024 states the pre-assembly procedure at X.4 b) of each test-method annex, and the two connector styles use opposite orders. Locking: rotate the collar of the connector under test to a torque of 0.08 to 0.12 N.m, then, while continuing to apply that torque, apply an axial force of 26.5 to 27.5 N. Non-locking (slip): apply an axial force of 26.5 to 27.5 N, then, while continuing to apply it, rotate with a torque not exceeding 0.10 N.m to give a rotation not exceeding 90 degrees. Both hold for 5 to 6 s and then release. Only Annex G (unscrewing) and Annex H (overriding) are lock-only and define the locking branch alone.',
+    shortSummaryEn: `Standard pre-assembly, applied in the opposite order for the two connector styles: lock - collar torque ${fmt('preAssemblyTorqueLock', { sep: '-', unit: ' N.m' })} then ${fmt('preAssemblyForce', { sep: '-' })} axial force; slip - ${fmt('preAssemblyForce', { sep: '-' })} axial force then rotate <= 90 deg with torque <= 0.10 N.m. Hold ${fmt('preAssemblyHold', { sep: '-' })} then release.`,
+    detailedDescriptionEn: `ISO 80369-20:2024 states the pre-assembly procedure at X.4 b) of each test-method annex, and the two connector styles use opposite orders. Locking: rotate the collar of the connector under test to a torque of ${fmt('preAssemblyTorqueLock', { sep: ' to ', unit: ' N.m' })}, then, while continuing to apply that torque, apply an axial force of 26.5 to 27.5 N. Non-locking (slip): apply an axial force of ${fmt('preAssemblyForce', { sep: ' to ' })}, then, while continuing to apply it, rotate with a torque not exceeding 0.10 N.m to give a rotation not exceeding 90 degrees. Both hold for ${fmt('preAssemblyHold', { sep: ' to ' })} and then release. Only Annex G (unscrewing) and Annex H (overriding) are lock-only and define the locking branch alone.`,
     engineeringRiskEn: 'Applying the two loads in the wrong order, or torque-controlling a slip connector instead of limiting rotation to 90 degrees, seats the taper improperly and yields variable, unrepeatable test results.',
     auditFocusEn: 'Verify automated dual-axis pre-assembly apparatus calibration and ensure pre-assembly hold time was maintained strictly between 5 and 6 seconds.'
   },
@@ -100,7 +102,7 @@ const TOPIC_I18N: Record<string, TopicI18nData> = {
   },
   'annexes-rationale-summary': {
     shortSummaryEn: 'Summarizes ISO 80369-7 Annex A (rationale), Annex D (assessment of devices and their connection attributes) and Annex E (usability requirements summary), and ISO 80369-20 Annex A (rationale), Annex L (IMDRF essential principles) and Annexes I / K, which ISO 80369-7:2021 does not cite (Annex K is new in 2024).',
-    detailedDescriptionEn: 'Synthesizes clinical and engineering justifications behind ISO 80369-7 requirements. Details why 300–330 kPa was selected as the pressure limit (covering clinical infusion pump maximum operating pressures), why 32–35 N (Lock) and 23–25 N (Slip) represent clinical pulling resistance, and documents the transition from legacy ISO 594-1/2 to ISO 80369-7 and ISO 80369-20:2024.',
+    detailedDescriptionEn: `Synthesizes clinical and engineering justifications behind ISO 80369-7 requirements. Details why ${fmt('leakPressure')} was selected as the pressure limit (covering clinical infusion pump maximum operating pressures), why ${fmt('separationForceLock')} (Lock) and ${fmt('separationForceSlip')} (Slip) represent clinical pulling resistance, and documents the transition from legacy ISO 594-1/2 to ISO 80369-7 and ISO 80369-20:2024.`,
     engineeringRiskEn: 'Designing connectors without understanding clinical force limits leads to over-designed bulky fittings or under-designed prone-to-failure products.',
     auditFocusEn: 'Ensure risk management files (ISO 14971) cite ISO 80369-7 Annex rationales when establishing clinical hazard mitigations.'
   }
@@ -109,7 +111,7 @@ const TOPIC_I18N: Record<string, TopicI18nData> = {
 const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   'iso7-6.1': {
     titleEn: 'Fluid Leakage by Pressure',
-    objectiveEn: 'Verify that assembled Luer connectors exhibit no liquid leakage under 300-330 kPa positive pressure (Falling drop: no drop in 30-35 s / Pressure decay: rate <= 0.005 Pa·m3/s in 15-20 s).',
+    objectiveEn: `Verify that assembled Luer connectors exhibit no liquid leakage under ${fmt('leakPressure', { sep: '-' })} positive pressure (Falling drop: no drop in ${fmt('hydraulicHold', { sep: '-' })} / Pressure decay: rate <= 0.005 Pa·m3/s in ${fmt('decayHold', { sep: '-' })}).`,
     appliesToEn: 'Male & female Luer lock and slip connectors (vascular & subcutaneous)',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'Male Lock: Fig. C.1 / Female Lock: Fig. C.4 | Male Slip: Fig. C.5 / Female Slip: Fig. C.2',
@@ -117,7 +119,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso7-6.2': {
     titleEn: 'Sub-atmospheric Air Leakage',
-    objectiveEn: 'Verify that assembled Luer connectors prevent air ingress under 80.0 to 88.0 kPa sub-atmospheric pressure over 15-20 s (Annex D vacuum decay, leakage rate <= 0.005 Pa·m3/s).',
+    objectiveEn: `Verify that assembled Luer connectors prevent air ingress under ${fmt('vacuumPressure', { sep: ' to ' })} sub-atmospheric pressure over ${fmt('decayHold', { sep: '-' })} (Annex D vacuum decay, leakage rate <= 0.005 Pa·m3/s).`,
     appliesToEn: 'Male & female Luer lock and slip connectors',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'Male Lock: Fig. C.1 / Female Lock: Fig. C.4 | Male Slip: Fig. C.5 / Female Slip: Fig. C.2',
@@ -125,7 +127,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso7-6.3': {
     titleEn: 'Stress Cracking',
-    objectiveEn: 'Verify that connectors left assembled to the reference connector for not less than 48 h (ISO 80369-20 Annex E, 15-30 deg C) then meet the Clause 6.1.1 fluid leakage requirement. The leakage result is the sole acceptance criterion; the standard sets no visual crack criterion.',
+    objectiveEn: `Verify that connectors left assembled to the reference connector for not less than ${fmt('assemblyHold')} (ISO 80369-20 Annex E, 15-30 deg C) then meet the Clause 6.1.1 fluid leakage requirement. The leakage result is the sole acceptance criterion; the standard sets no visual crack criterion.`,
     appliesToEn: 'Male & female Luer lock and slip connectors made of polymer materials',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'Male Lock: Fig. C.1 / Female Lock: Fig. C.4 | Male Slip: Fig. C.5 / Female Slip: Fig. C.2',
@@ -133,15 +135,15 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso7-6.4': {
     titleEn: 'Resistance to Separation from Axial Load',
-    objectiveEn: 'Verify that assembled connectors remain joined without separation under 23-25 N (Slip) or 32-35 N (Lock) axial pull force held for 10-15 s.',
+    objectiveEn: `Verify that assembled connectors remain joined without separation under ${fmt('separationForceSlip', { sep: '-' })} (Slip) or ${fmt('separationForceLock', { sep: '-' })} (Lock) axial pull force held for ${fmt('loadHold', { sep: '-' })}.`,
     appliesToEn: 'Male & female Luer lock and slip connectors',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'Male Lock: Fig. C.3 (Worst-case) / Female Lock: Fig. C.6 (Worst-case) | Male Slip: Fig. C.5 / Female Slip: Fig. C.2',
-    regulatoryTipEn: 'For male lock connectors, testing MUST pair with Fig.C.3 (2.71 mm narrow lug worst-case fixture).'
+    regulatoryTipEn: `For male lock connectors, testing MUST pair with Fig.C.3 (${fmt('narrowLugWidth')} narrow lug worst-case fixture).`
   },
   'iso7-6.5': {
     titleEn: 'Resistance to Separation from Unscrewing',
-    objectiveEn: 'Verify that threaded Luer lock connections remain locked without unscrewing when subjected to 0.018 to 0.020 N·m reverse torque for 10-15 s.',
+    objectiveEn: `Verify that threaded Luer lock connections remain locked without unscrewing when subjected to ${fmt('unscrewTorque', { sep: ' to ' })} reverse torque for ${fmt('loadHold', { sep: '-' })}.`,
     appliesToEn: 'Male & female Luer lock connectors only',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'Male Lock: Fig. C.1 (Nominal) / Female Lock: Fig. C.4 (Nominal) (Lock only)',
@@ -149,11 +151,11 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso7-6.6': {
     titleEn: 'Resistance to Overriding',
-    objectiveEn: 'Verify that Luer lock threads and lugs do not strip, override, or cock under 0.15 to 0.17 N·m destructive over-torque held for 5-10 s.',
+    objectiveEn: `Verify that Luer lock threads and lugs do not strip, override, or cock under ${fmt('overridingTorque', { sep: ' to ' })} destructive over-torque held for ${fmt('overridingHold', { sep: '-' })}.`,
     appliesToEn: 'Male & female Luer lock connectors only',
     typeEn: 'Requirement',
-    fixtureRequiredEn: 'Male Lock: Fig. C.3 (2.71mm Worst-case) / Female Lock: Fig. C.6 (Worst-case) (Lock only)',
-    regulatoryTipEn: 'Standard strictly mandates pre-assembly (0.08-0.12 N·m + 27.5 N push for 5-6 s) prior to applying 0.17 N·m overriding torque. Over-tightening directly is non-compliant deviation.'
+    fixtureRequiredEn: `Male Lock: Fig. C.3 (${fmt('narrowLugWidth', { unit: 'mm' })} Worst-case) / Female Lock: Fig. C.6 (Worst-case) (Lock only)`,
+    regulatoryTipEn: `Standard strictly mandates pre-assembly (${fmt('preAssemblyTorqueLock', { sep: '-' })} + 27.5 N push for ${fmt('preAssemblyHold', { sep: '-' })}) prior to applying 0.17 N·m overriding torque. Over-tightening directly is non-compliant deviation.`
   },
   'iso7-annex-f': {
     objectiveEn: 'Table F.1 summarizes the Luer connector design requirements in 33 criteria (Clause 4.1 NOTE 3): fluid, pressure, flowrate, bore, temperature, layout, materials, labelling, reuse and incompatibility with other ISO 80369 parts. It contains no test procedure; acceptance values remain in Clauses 5 and 6.',
@@ -224,7 +226,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso20-annex-d': {
     titleEn: 'Annex D - Sub-atmospheric Air Leakage Test Method (Vacuum Decay)',
-    objectiveEn: 'Measures the change in subatmospheric pressure over time after vacuum is applied to the bore (D.1); test volume, period, start pressure and maximum pressure change come from the application part (ISO 80369-7 6.2: 80.0–88.0 kPa, 15–20 s).',
+    objectiveEn: `Measures the change in subatmospheric pressure over time after vacuum is applied to the bore (D.1); test volume, period, start pressure and maximum pressure change come from the application part (ISO 80369-7 6.2: ${fmt('vacuumPressure')}, ${fmt('decayHold')}).`,
     appliesToEn: 'All small-bore connectors',
     typeEn: 'Test Method',
     fixtureRequiredEn: 'Male Lock: Fig. C.1 / Female Lock: Fig. C.4 | Male Slip: Fig. C.5 / Female Slip: Fig. C.2',
@@ -232,11 +234,11 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso20-annex-e': {
     titleEn: 'Annex E - Stress Cracking Test Method',
-    objectiveEn: 'Leave the connector assembled to the reference connector for not less than 48 h at 15-30 deg C / 10-70 % RH, then confirm it seals by the leakage test of the application standard (ISO 80369-7: clause 6.1.1).',
+    objectiveEn: `Leave the connector assembled to the reference connector for not less than ${fmt('assemblyHold')} at 15-30 deg C / 10-70 % RH, then confirm it seals by the leakage test of the application standard (ISO 80369-7: clause 6.1.1).`,
     appliesToEn: 'Polymer small-bore connectors',
     typeEn: 'Test Method',
     fixtureRequiredEn: 'Male Lock: Fig. C.1 / Female Lock: Fig. C.4 | Male Slip: Fig. C.5 / Female Slip: Fig. C.2',
-    regulatoryTipEn: 'Log the ambient conditions (15-30 deg C, 10-70 % RH) and the elapsed time (accuracy +/- 10 min over at least 48 h, E.3.4); record any unusual features observed per E.5 h).'
+    regulatoryTipEn: `Log the ambient conditions (15-30 deg C, 10-70 % RH) and the elapsed time (accuracy +/- 10 min over at least ${fmt('assemblyHold')}, E.3.4); record any unusual features observed per E.5 h).`
   },
   'iso20-annex-f': {
     titleEn: 'Annex F - Resistance to Separation from Axial Load Test Method',
@@ -248,7 +250,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso20-annex-g': {
     titleEn: 'Annex G - Resistance to Separation from Unscrewing Test Method',
-    objectiveEn: 'Applies the unscrewing torque of the application part to the collar of a locking connector for the test period (ISO 80369-7 6.5: 0.018–0.020 N·m for 10–15 s); the connection shall be maintained (G.1, G.4).',
+    objectiveEn: `Applies the unscrewing torque of the application part to the collar of a locking connector for the test period (ISO 80369-7 6.5: ${fmt('unscrewTorque')} for ${fmt('loadHold')}); the connection shall be maintained (G.1, G.4).`,
     appliesToEn: 'Threaded small-bore connectors',
     typeEn: 'Test Method',
     fixtureRequiredEn: 'Male Lock: Fig. C.1 (Nominal) / Female Lock: Fig. C.4 (Nominal) (Lock only)',
@@ -256,10 +258,10 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso20-annex-h': {
     titleEn: 'Annex H - Resistance to Overriding Test Method',
-    objectiveEn: 'After the H.4 a) assembly, applies the torque of the application part (ISO 80369-7 6.6: 0.15–0.17 N·m for 5–10 s) and checks that the threads or lugs are not overridden and that there is no cocking (H.1, H.4).',
+    objectiveEn: `After the H.4 a) assembly, applies the torque of the application part (ISO 80369-7 6.6: ${fmt('overridingTorque')} for ${fmt('overridingHold')}) and checks that the threads or lugs are not overridden and that there is no cocking (H.1, H.4).`,
     appliesToEn: 'Threaded lock connectors',
     typeEn: 'Test Method',
-    fixtureRequiredEn: 'Male Lock: Fig. C.3 (2.71mm Worst-case) / Female Lock: Fig. C.6 (Worst-case) (Lock only)',
+    fixtureRequiredEn: `Male Lock: Fig. C.3 (${fmt('narrowLugWidth', { unit: 'mm' })} Worst-case) / Female Lock: Fig. C.6 (Worst-case) (Lock only)`,
     regulatoryTipEn: 'Document both pre-assembly conditions and final destructive torque hold parameters.'
   },
   'iso20-annex-j': {
@@ -280,7 +282,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
   },
   'iso7-annex-a': {
     titleEn: 'Rationale and Guidance',
-    objectiveEn: 'Details the clinical and scientific rationale for key test parameters: 300–330 kPa pressure, 32–35 N / 23–25 N axial pull force, and 0.15–0.17 N·m torque limits.',
+    objectiveEn: `Details the clinical and scientific rationale for key test parameters: ${fmt('leakPressure')} pressure, ${fmt('separationForceLock')} / ${fmt('separationForceSlip')} axial pull force, and ${fmt('overridingTorque')} torque limits.`,
     appliesToEn: 'R&D design validation and risk management documentation',
     typeEn: 'Requirement',
     fixtureRequiredEn: 'Technical background documentation',
@@ -299,7 +301,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     objectiveEn: 'Provides precise 3D geometry and material specifications for 6 standardized hardened stainless steel reference connectors as the globally unified test basis.',
     appliesToEn: 'All ISO 80369-7 physical and mechanical performance tests',
     typeEn: 'Reference Fixture',
-    fixtureRequiredEn: 'Corrosion-resistant rigid-material precision fixtures (ISO C.1: Ra ≤ 0.8 µm; rigid = E > 3,433 MPa / practice, not a requirement: 17-4PH ≥45 HRC or nitrided 316)',
+    fixtureRequiredEn: `Corrosion-resistant rigid-material precision fixtures (ISO C.1: ${fmt('roughnessRa')}; rigid = E > 3,433 MPa / practice, not a requirement: 17-4PH ≥45 HRC or nitrided 316)`,
     regulatoryTipEn: 'Submission practice (not a standard requirement): attach measurement reports and drawing traceability for the reference connectors.'
   },
   'iso7-annex-d': {
@@ -416,7 +418,7 @@ const CLAUSE_I18N: Record<string, ClauseI18nData> = {
     objectiveEn: 'Collects the assembly step repeated in the X.4 procedure of Annexes B-I and K (a summary by this tool; ISO 80369-20 has no separate general-procedure clause). Annexes G and H have the locking branch only.',
     appliesToEn: 'All ISO 80369-20 performance test annexes',
     typeEn: 'Test Method',
-    fixtureRequiredEn: 'Calibrated Torque Driver (0.08–0.12 N·m) & Axial Force Rig (26.5–27.5 N)',
+    fixtureRequiredEn: `Calibrated Torque Driver (${fmt('preAssemblyTorqueLock')}) & Axial Force Rig (${fmt('preAssemblyForce')})`,
     regulatoryTipEn: 'Engineering suggestion, not a standard requirement: an automated system can record the torque and axial-force curves as objective evidence that the X.4 a) pre-assembly was performed.'
   }
 };
@@ -448,7 +450,7 @@ const FIGURE_I18N: Record<string, FigureI18nData> = {
   },
   'B.6': {
     worstCaseReasonEn: 'Standard female Luer lock connector (L2) with dual symmetric lugs for secure thread engagement.',
-    descriptionEn: 'Female Luer lock connector with threaded lugs CAD drawing: specifies lug width 3.50 mm, lead chamfers, and external envelope.'
+    descriptionEn: `Female Luer lock connector with threaded lugs CAD drawing: specifies lug width ${fmt('nominalLugWidth')}, lead chamfers, and external envelope.`
   },
   'B.7': {
     worstCaseReasonEn: 'Female Luer lock connector variant B with right-angled lugs, common in injection-molded components.',
@@ -459,16 +461,16 @@ const FIGURE_I18N: Record<string, FigureI18nData> = {
     descriptionEn: 'Female Luer lock connector variant C CAD drawing: specifies extended profile, grip tabs, and dimensional envelope.'
   },
   'C.1': {
-    worstCaseReasonEn: 'Nominal female Luer lock reference connector (3.50 mm lug width, Ra <= 0.8 um) for standard leakage and durability testing.',
-    descriptionEn: 'Female Luer lock metal reference connector (Nominal, Fig.C.1): hardened stainless steel, 3.50 mm lug width, Ra <= 0.8 um, used for testing male lock connectors in 6.1/6.2 leakage, 6.3 stress cracking, 6.5 unscrewing and non-interconnectable characteristics.'
+    worstCaseReasonEn: `Nominal female Luer lock reference connector (${fmt('nominalLugWidth')} lug width, Ra <= 0.8 um) for standard leakage and durability testing.`,
+    descriptionEn: `Female Luer lock metal reference connector (Nominal, Fig.C.1): hardened stainless steel, ${fmt('nominalLugWidth')} lug width, Ra <= 0.8 um, used for testing male lock connectors in 6.1/6.2 leakage, 6.3 stress cracking, 6.5 unscrewing and non-interconnectable characteristics.`
   },
   'C.2': {
     worstCaseReasonEn: 'Nominal male Luer slip reference connector for evaluating female slip connectors.',
     descriptionEn: 'Male Luer slip metal reference connector (Nominal, Fig.C.2): hardened stainless steel, 6% precision ground taper, used for testing female slip connectors in 6.1/6.2 leakage, 6.3 stress cracking, 6.4 axial separation and non-interconnectable characteristics.'
   },
   'C.3': {
-    worstCaseReasonEn: 'Mandated worst-case female reference connector (narrowed 2.71 mm lug width, 30 deg flank angle). Severe stress concentration tests hoop expansion and shear resistance under 6.4 pull and 6.6 overriding!',
-    descriptionEn: 'Worst-case female reference connector (Fig.C.3): narrowed 2.71 mm lug width (-22% area), 30 deg back flank angle. Mandated for Clause 6.4 axial separation and Clause 6.6 overriding torque tests.'
+    worstCaseReasonEn: `Mandated worst-case female reference connector (narrowed ${fmt('narrowLugWidth')} lug width, 30 deg flank angle). Severe stress concentration tests hoop expansion and shear resistance under 6.4 pull and 6.6 overriding!`,
+    descriptionEn: `Worst-case female reference connector (Fig.C.3): narrowed ${fmt('narrowLugWidth')} lug width (-22% area), 30 deg back flank angle. Mandated for Clause 6.4 axial separation and Clause 6.6 overriding torque tests.`
   },
   'C.4': {
     worstCaseReasonEn: 'Nominal male Luer lock reference connector for evaluating female lock connectors under standard conditions.',
@@ -491,7 +493,7 @@ const FIGURE_I18N: Record<string, FigureI18nData> = {
     descriptionEn: 'ISO 80369-20 Figure B.1: Testing apparatus layout for pressure decay positive pressure leakage method, including air source, shut-off valve, precision transducer, and test volume.'
   },
   'ISO20-B.2': {
-    worstCaseReasonEn: 'Pressure decay test curve stages: Charge -> Settle (Thermal equalization) -> Measure (15-20 s) -> Exhaust.',
+    worstCaseReasonEn: `Pressure decay test curve stages: Charge -> Settle (Thermal equalization) -> Measure (${fmt('decayHold', { sep: '-' })}) -> Exhaust.`,
     descriptionEn: 'ISO 80369-20 Annex B.4 pressure decay process curve diagram: illustrates pressurization, stabilization, differential pressure measurement (Delta P), and exhaust cycle.'
   },
   'ISO20-C.1': {
@@ -504,7 +506,7 @@ const FIGURE_I18N: Record<string, FigureI18nData> = {
   },
   'ISO20-E.1': {
     worstCaseReasonEn: 'Stress cracking test setup schematic.',
-    descriptionEn: 'ISO 80369-20 Annex E stress cracking test procedure schematic: assembled connector held assembled at 15 to 30 deg C for >= 48 h, followed by Clause 6.1.1 fluid leakage testing.'
+    descriptionEn: `ISO 80369-20 Annex E stress cracking test procedure schematic: assembled connector held assembled at 15 to 30 deg C for >= ${fmt('assemblyHold')}, followed by Clause 6.1.1 fluid leakage testing.`
   },
   'ISO20-F.1': {
     worstCaseReasonEn: 'Universal tensile testing machine setup for axial pull load separation tests.',
@@ -520,7 +522,7 @@ const FIGURE_I18N: Record<string, FigureI18nData> = {
   },
   'ISO20-J.1': {
     worstCaseReasonEn: 'Dual-axis pre-assembly apparatus concept schematic (Enersol S15A concept).',
-    descriptionEn: 'Pre-assembly schematic for the X.4 assembly step of ISO 80369-20:2024 (not an ISO figure). Lock: collar torque 0.08-0.12 N·m, then 26.5-27.5 N axial force; slip: 26.5-27.5 N axial force, then rotate ≤ 90° at ≤ 0.10 N·m; hold 5-6 s and release.'
+    descriptionEn: `Pre-assembly schematic for the X.4 assembly step of ISO 80369-20:2024 (not an ISO figure). Lock: collar torque ${fmt('preAssemblyTorqueLock', { sep: '-' })}, then ${fmt('preAssemblyForce', { sep: '-' })} axial force; slip: ${fmt('preAssemblyForce', { sep: '-' })} axial force, then rotate ≤ 90° at ${fmt('preAssemblyTorqueSlip', { prefix: '≤ ' })}; hold ${fmt('preAssemblyHold', { sep: '-' })} and release.`
   },
   'ISO20-K.1': {
     worstCaseReasonEn: 'Aspiration bubble detection test apparatus schematic.',
@@ -579,12 +581,12 @@ const TERM_DICTIONARY_EN: Record<string, string> = {
   '耳翼寬度 (Tab Width)': 'Lug Width (Tab Width)',
   '背側角度 (Flank Angle)': 'Flank Angle (30°)',
   '標準耳翼寬度 Tab Width': 'Standard Lug Width',
-  '標稱母耳翼 C.1 Tab Width': 'Nominal Lug Width (C.1 3.50mm)',
-  '極限母耳翼 C.3 Tab Width': 'Worst-Case Lug Width (C.3 2.71mm)',
-  '3.50 (C.1 標稱)': '3.50 mm (C.1 Nominal)',
-  '3.50 mm (標稱)': '3.50 mm (Nominal)',
-  '2.71 (縮窄 22%)': '2.71 mm (-22% narrowed)',
-  '2.71 mm (縮窄 22%)': '2.71 mm (-22% narrowed)',
+  '標稱母耳翼 C.1 Tab Width': `Nominal Lug Width (C.1 ${fmt('nominalLugWidth', { unit: 'mm' })})`,
+  '極限母耳翼 C.3 Tab Width': `Worst-Case Lug Width (C.3 ${fmt('narrowLugWidth', { unit: 'mm' })})`,
+  '3.50 (C.1 標稱)': `${fmt('nominalLugWidth')} (C.1 Nominal)`,
+  '3.50 mm (標稱)': `${fmt('nominalLugWidth')} (Nominal)`,
+  '2.71 (縮窄 22%)': `${fmt('narrowLugWidth')} (-22% narrowed)`,
+  '2.71 mm (縮窄 22%)': `${fmt('narrowLugWidth')} (-22% narrowed)`,
   '30° (外撐力更大)': '30° (higher outward hoop force)',
   '僅 2 顆對稱耳翼 ("ears")': '2 symmetric lugs ("ears")',
   '特徵結構': 'Structural Features',
@@ -612,16 +614,16 @@ const TERM_DICTIONARY_EN: Record<string, string> = {
   '最壞夾具': 'Worst-Case Fixture',
   '最壞情況夾具': 'Worst-Case Fixture',
   '極限夾具 Critical Fixture': 'Critical Fixture',
-  'Fig.C.3 (2.71mm 耳翼)': 'Fig. C.3 (2.71mm narrow lug)',
+  'Fig.C.3 (2.71mm 耳翼)': `Fig. C.3 (${fmt('narrowLugWidth', { unit: 'mm' })} narrow lug)`,
   'Fig.C.3 (公件) / Fig.C.6 (母件)': 'Fig. C.3 (Male) / Fig. C.6 (Female)',
   'Fig.C.3 (公件受測) / Fig.C.6 (母件受測)': 'Fig. C.3 (Male test) / Fig. C.6 (Female test)',
   'Fig.C.3 (公受測) / Fig.C.6 (母受測)': 'Fig. C.3 (Male) / Fig. C.6 (Female)',
   'Fig.C.3 (公受測物最壞情況) / Fig.C.6 (母受測物最壞情況)': 'Fig. C.3 (Male worst-case) / Fig. C.6 (Female worst-case)',
-  'Fig.C.3 (公件: 2.71mm 窄耳翼) / Fig.C.6 (母件: 最壞情況公螺紋)': 'Fig. C.3 (Male: 2.71mm narrow lug) / Fig. C.6 (Female: worst-case thread)',
+  'Fig.C.3 (公件: 2.71mm 窄耳翼) / Fig.C.6 (母件: 最壞情況公螺紋)': `Fig. C.3 (Male: ${fmt('narrowLugWidth', { unit: 'mm' })} narrow lug) / Fig. C.6 (Female: worst-case thread)`,
   '材質要求 Material': 'Material Requirement',
-  '表面粗糙度 Surface Finish': 'Surface Roughness (Ra ≤ 0.8 µm)',
+  '表面粗糙度 Surface Finish': `Surface Roughness (${fmt('roughnessRa')})`,
   '表面粗糙度': 'Surface Roughness (Ra)',
-  'ISO C.1: 耐腐蝕剛性材料、Ra ≤ 0.8 μm（鋼種與硬度未規定；17-4PH 等屬實務選擇）': 'Corrosion-resistant rigid material, Ra ≤ 0.8 µm (steel grade and hardness not specified; 17-4PH etc. is practice)',
+  'ISO C.1: 耐腐蝕剛性材料、Ra ≤ 0.8 μm（鋼種與硬度未規定；17-4PH 等屬實務選擇）': `Corrosion-resistant rigid material, ${fmt('roughnessRa')} (steel grade and hardness not specified; 17-4PH etc. is practice)`,
 
   // Quantitative Test Parameters & Conditions
   '裝配扭矩 Assembly Torque': 'Assembly Torque',
@@ -660,8 +662,8 @@ const TERM_DICTIONARY_EN: Record<string, string> = {
   '軸向拉力 Pull Force': 'Axial Pull Force',
   '鎖定型軸向力 Lock Force': 'Lock Axial Pull Force',
   '滑動型軸向力 Slip Force': 'Slip Axial Pull Force',
-  'Lock 測試拉力': 'Lock Pull Force (32–35 N)',
-  'Slip 測試拉力': 'Slip Pull Force (23–25 N)',
+  'Lock 測試拉力': `Lock Pull Force (${fmt('separationForceLock')})`,
+  'Slip 測試拉力': `Slip Pull Force (${fmt('separationForceSlip')})`,
   '預旋扭矩 Pre-Torque': 'Pre-Torque',
   '反向扭矩 Reverse Torque': 'Reverse Torque',
   '反向扭矩 Unscrewing Torque': 'Unscrewing Torque',
@@ -724,13 +726,13 @@ const TERM_DICTIONARY_EN: Record<string, string> = {
   '5 ~ 15 秒 (隔離氣源熱平衡與蠕變穩定)': '5 – 15 s (Thermal equilibrium & stabilization)',
   '15 ~ 35 秒 (對應 Annex B.4 d/e 量測 ΔP)': '15 – 35 s (ΔP differential measurement per Annex B.4 d/e)',
   '35 秒後 (測試結束釋放壓力)': 'After 35 s (Test complete, exhaust pressure)',
-  '15 ~ 20 秒': '15 – 20 s',
-  '30 ~ 35 秒': '30 – 35 s',
-  '5 ~ 6 秒': '5 – 6 s',
-  '5 - 6 秒': '5 – 6 s',
-  '≥ 48 小時': '≥ 48 h',
-  '32 ~ 35 N (10-15秒)': '32 – 35 N (10–15 s)',
-  '23 ~ 25 N (10-15秒)': '23 – 25 N (10–15 s)',
+  '15 ~ 20 秒': `${fmt('decayHold', { sep: ' – ' })}`,
+  '30 ~ 35 秒': `${fmt('hydraulicHold', { sep: ' – ' })}`,
+  '5 ~ 6 秒': `${fmt('preAssemblyHold', { sep: ' – ' })}`,
+  '5 - 6 秒': `${fmt('preAssemblyHold', { sep: ' – ' })}`,
+  '≥ 48 小時': `≥ ${fmt('assemblyHold')}`,
+  '32 ~ 35 N (10-15秒)': `${fmt('separationForceLock', { sep: ' – ' })} (${fmt('loadHold')})`,
+  '23 ~ 25 N (10-15秒)': `${fmt('separationForceSlip', { sep: ' – ' })} (${fmt('loadHold')})`,
   '0.02 N·m (持壓 10s)': '0.02 N·m (hold 10 s)',
   '靜置 10~15 分鐘後量測': 'Measure after 10–15 min relaxation',
   '去離子水 (De-aerated Water)': 'De-aerated Distilled Water',
@@ -898,7 +900,7 @@ export const translateQuantitativeCondition = (text?: string, isEn?: boolean): s
 
   // Specific common patterns
   if (trimmed.includes('(Lock)') && trimmed.includes('微旋')) {
-    return '0.08–0.12 N·m (Lock) / ≤ 0.10 N·m (Slip, rotate ≤ 90°)';
+    return `${fmt('preAssemblyTorqueLock')} (Lock) / ${fmt('preAssemblyTorqueSlip', { prefix: '≤ ' })} (Slip, rotate ≤ 90°)`;
   }
   if (trimmed.startsWith('標準未規定') && trimmed.includes('尺寸量測溫度')) {
     return 'Not specified by the standard (measuring temperature per the laboratory procedure)';
@@ -906,27 +908,27 @@ export const translateQuantitativeCondition = (text?: string, isEn?: boolean): s
   if (trimmed.includes('預處理') && trimmed.includes('20 ± 5') && trimmed.includes('15°C – 30°C')) {
     return 'Preconditioning: (20 ± 5)°C / Test: 15°C – 30°C (each annex X.2, e.g. B.2.1 / B.2.2)';
   }
-  if (trimmed.includes('≥ 24 小時')) return '≥ 24 h (Preconditioning)';
+  if (trimmed.includes(`≥ ${fmt('preconditioning', { unit: ' 小時' })}`)) return `≥ ${fmt('preconditioning')} (Preconditioning)`;
   if (trimmed.includes('相對濕度 RH')) {
     return 'RH: Preconditioning (50 ± 10)% / Test 10% – 70%';
   }
   if (trimmed.includes('水滴法') && trimmed.includes('壓降法')) {
-    return '30–35 s (Hydraulic) / 15–20 s (Pneumatic)';
+    return `${fmt('hydraulicHold')} (Hydraulic) / ${fmt('decayHold')} (Pneumatic)`;
   }
   if (trimmed === '水或空氣') return 'Water or Air';
   if (trimmed.includes('蒸餾水') || trimmed.includes('亞甲藍')) {
     return 'Distilled / potable water (methylene blue dye optional)';
   }
   if (trimmed.includes('80.0') && trimmed.includes('真空負壓')) {
-    return '80.0–88.0 kPa (Vacuum)';
+    return `${fmt('vacuumPressure')} (Vacuum)`;
   }
   if (trimmed.includes('80.0') && trimmed.includes('負壓')) {
-    return '80.0–88.0 kPa (Vacuum)';
+    return `${fmt('vacuumPressure')} (Vacuum)`;
   }
   if (trimmed.includes('指定測試時間')) return 'Designated test duration';
   if (trimmed.includes('透明水容器')) return 'Transparent water vessel (~1/3 filled)';
   if (trimmed.includes('0.018') && trimmed.includes('反向')) {
-    return '0.018–0.020 N·m (Reverse)';
+    return `${fmt('unscrewTorque')} (Reverse)`;
   }
   if (trimmed.includes('10 - 15 分鐘') && trimmed.includes('靜置')) {
     return '10–15 min (Relaxation)';
@@ -934,14 +936,14 @@ export const translateQuantitativeCondition = (text?: string, isEn?: boolean): s
   if (trimmed.includes('按產品規格上限')) {
     return 'Per the application part limit (ISO 80369-7:2021 sets none)';
   }
-  if (trimmed.includes('26.5 - 27.5 N') && trimmed.includes('軸向推力')) {
-    return '26.5–27.5 N (Axial Push Force)';
+  if (trimmed.includes(`${fmt('preAssemblyForce', { sep: ' - ' })}`) && trimmed.includes('軸向推力')) {
+    return `${fmt('preAssemblyForce')} (Axial Push Force)`;
   }
-  if (trimmed.includes('30 - 35 秒')) return '30–35 s';
-  if (trimmed.includes('15 - 20 秒') || trimmed.includes('15 秒 - 20 秒')) return '15–20 s';
-  if (trimmed.includes('10 - 15 秒') || trimmed.includes('10 秒 - 15 秒')) return '10–15 s';
-  if (trimmed.includes('5 - 10 秒') || trimmed.includes('5 秒 - 10 秒')) return '5–10 s';
-  if (trimmed.includes('5 - 6 秒')) return '5–6 s';
+  if (trimmed.includes(`${fmt('hydraulicHold', { sep: ' - ', unit: ' 秒' })}`)) return `${fmt('hydraulicHold')}`;
+  if (trimmed.includes(`${fmt('decayHold', { sep: ' - ', unit: ' 秒' })}`) || trimmed.includes('15 秒 - 20 秒')) return `${fmt('decayHold')}`;
+  if (trimmed.includes(`${fmt('loadHold', { sep: ' - ', unit: ' 秒' })}`) || trimmed.includes('10 秒 - 15 秒')) return `${fmt('loadHold')}`;
+  if (trimmed.includes(`${fmt('overridingHold', { sep: ' - ', unit: ' 秒' })}`) || trimmed.includes('5 秒 - 10 秒')) return `${fmt('overridingHold')}`;
+  if (trimmed.includes(`${fmt('preAssemblyHold', { sep: ' - ', unit: ' 秒' })}`)) return `${fmt('preAssemblyHold')}`;
 
   return translateHighlightText(trimmed, true);
 };
@@ -960,27 +962,27 @@ export const getClauseTestProcedureSteps = (clause: any, isEn: boolean): string[
   const id = clause.id || '';
   if (id === 'iso7-6.1' || id === '6.1') {
     return [
-      'Condition connector at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (ISO 80369-20:2024, X.2.1).',
-      'Pre-assemble to the reference connector per ISO 80369-20:2024 X.4 b): lock - collar torque 0.08-0.12 N.m first, then 26.5-27.5 N axial force; slip - 26.5-27.5 N axial force first, then rotate <= 90 deg with torque <= 0.10 N.m. Hold 5-6 s then release.',
+      `Condition connector at (20 ± 5) °C and (50 ± 10) % RH for not less than ${fmt('preconditioning')} (ISO 80369-20:2024, X.2.1).`,
+      `Pre-assemble to the reference connector per ISO 80369-20:2024 X.4 b): lock - collar torque ${fmt('preAssemblyTorqueLock', { sep: '-', unit: ' N.m' })} first, then ${fmt('preAssemblyForce', { sep: '-' })} axial force; slip - ${fmt('preAssemblyForce', { sep: '-' })} axial force first, then rotate <= 90 deg with torque <= 0.10 N.m. Hold ${fmt('preAssemblyHold', { sep: '-' })} then release.`,
       'Connect assembled test specimen to pressure test apparatus and purge internal air (hydraulic) or connect to dry pneumatic circuit with known system volume V.',
-      'Apply (300 to 330) kPa test pressure and maintain for designated hold time: 30–35 s for hydraulic falling drop or 15–20 s for pneumatic pressure decay.',
+      `Apply (300 to 330) kPa test pressure and maintain for designated hold time: ${fmt('hydraulicHold')} for hydraulic falling drop or ${fmt('decayHold')} for pneumatic pressure decay.`,
       'Inspect for falling drop of liquid or record differential pressure change ΔP and verify compliance with acceptance criteria.'
     ];
   }
   if (id === 'iso7-6.2' || id === '6.2') {
     return [
-      'Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than 24 h (ISO 80369-20:2024 D.2.1).',
-      'Pre-assemble to the reference connector per ISO 80369-20:2024 X.4 b): lock - collar torque 0.08-0.12 N.m first, then 26.5-27.5 N axial force; slip - 26.5-27.5 N axial force first, then rotate <= 90 deg with torque <= 0.10 N.m. Hold 5-6 s then release.',
+      `Precondition connectors of hygroscopic material at (20 ± 5) °C and (50 ± 10) % RH for not less than ${fmt('preconditioning')} (ISO 80369-20:2024 D.2.1).`,
+      `Pre-assemble to the reference connector per ISO 80369-20:2024 X.4 b): lock - collar torque ${fmt('preAssemblyTorqueLock', { sep: '-', unit: ' N.m' })} first, then ${fmt('preAssemblyForce', { sep: '-' })} axial force; slip - ${fmt('preAssemblyForce', { sep: '-' })} axial force first, then rotate <= 90 deg with torque <= 0.10 N.m. Hold ${fmt('preAssemblyHold', { sep: '-' })} then release.`,
       'Connect specimen to the ISO 80369-20 Annex D vacuum decay test system.',
-      'Draw sub-atmospheric vacuum of (80.0 to 88.0) kPa and maintain for 15–20 s.',
-      'Record the pressure change ΔP over the 15–20 s hold and convert it to a leakage rate.'
+      `Draw sub-atmospheric vacuum of (80.0 to 88.0) kPa and maintain for ${fmt('decayHold')}.`,
+      `Record the pressure change ΔP over the ${fmt('decayHold')} hold and convert it to a leakage rate.`
     ];
   }
   if (id === 'iso7-6.3' || id === '6.3') {
     return [
-      'Pre-assemble to the reference connector per ISO 80369-20:2024 X.4 b): lock - collar torque 0.08-0.12 N.m first, then 26.5-27.5 N axial force; slip - 26.5-27.5 N axial force first, then rotate <= 90 deg with torque <= 0.10 N.m. Hold 5-6 s then release.',
-      'Leave the connector under test and reference connector assembled at 15–30 °C and 10–70 % RH for not less than 48 h per ISO 80369-20 Annex E (E.2.2, E.4 b).',
-      'Without disassembling, perform the Clause 6.1.1 fluid leakage test (6.1.2 pressure decay or 6.1.3 positive-pressure liquid leakage, 300–330 kPa). Do not use the 6.2 sub-atmospheric test. The leakage test preconditioning need not be repeated.',
+      `Pre-assemble to the reference connector per ISO 80369-20:2024 X.4 b): lock - collar torque ${fmt('preAssemblyTorqueLock', { sep: '-', unit: ' N.m' })} first, then ${fmt('preAssemblyForce', { sep: '-' })} axial force; slip - ${fmt('preAssemblyForce', { sep: '-' })} axial force first, then rotate <= 90 deg with torque <= 0.10 N.m. Hold ${fmt('preAssemblyHold', { sep: '-' })} then release.`,
+      `Leave the connector under test and reference connector assembled at ${fmt('holdTemperature')} and 10–70 % RH for not less than ${fmt('assemblyHold')} per ISO 80369-20 Annex E (E.2.2, E.4 b).`,
+      `Without disassembling, perform the Clause 6.1.1 fluid leakage test (6.1.2 pressure decay or 6.1.3 positive-pressure liquid leakage, ${fmt('leakPressure')}). Do not use the 6.2 sub-atmospheric test. The leakage test preconditioning need not be repeated.`,
       'Record any unusual features observed in the test report per Annex E.5 h); these observations are not an acceptance criterion.'
     ];
   }
@@ -988,26 +990,26 @@ export const getClauseTestProcedureSteps = (clause: any, isEn: boolean): string[
     return [
       'Pre-assemble connector to the designated reference connector per ISO 80369-20 Annex F.4 (lock: Figure C.3 for male, Figure C.6 for female; slip: Figure C.5 for male, Figure C.2 for female).',
       'Mount assembled specimen in universal tensile testing machine using self-aligning grips.',
-      'Apply the axial pull force at approximately 10 N/s (Annex F.4 b), with no force in other directions, until reaching 23–25 N for slip connectors or 32–35 N for lock connectors.',
-      'Maintain peak axial pull load for 10–15 s.',
+      `Apply the axial pull force at approximately 10 N/s (Annex F.4 b), with no force in other directions, until reaching ${fmt('separationForceSlip')} for slip connectors or ${fmt('separationForceLock')} for lock connectors.`,
+      `Maintain peak axial pull load for ${fmt('loadHold')}.`,
       'Verify that connector remains completely assembled without separating from reference connector.'
     ];
   }
   if (id === 'iso7-6.5' || id === '6.5') {
     return [
-      'Assemble the Luer lock connector to the Figure C.1 (male) / C.4 (female) reference connector per Annex G.4 a): collar torque 0.08–0.12 N·m, then, keeping the torque, 26.5–27.5 N axial force; hold 5–6 s and release.',
+      `Assemble the Luer lock connector to the Figure C.1 (male) / C.4 (female) reference connector per Annex G.4 a): collar torque ${fmt('preAssemblyTorqueLock')}, then, keeping the torque, ${fmt('preAssemblyForce')} axial force; hold ${fmt('preAssemblyHold')} and release.`,
       'Mount specimen in low-torque torsional test bench with axis strictly aligned.',
-      'Apply an unscrewing torque of 0.018 to 0.020 N·m to the collar, with no supplementary force in other directions (Annex G.4 b, c).',
-      'Maintain reverse unscrewing torque for 10–15 s.',
+      `Apply an unscrewing torque of ${fmt('unscrewTorque', { sep: ' to ' })} to the collar, with no supplementary force in other directions (Annex G.4 b, c).`,
+      `Maintain reverse unscrewing torque for ${fmt('loadHold')}.`,
       'Verify that threaded connection remains engaged without unscrewing or separating.'
     ];
   }
   if (id === 'iso7-6.6' || id === '6.6') {
     return [
-      'Mandatory assembly to the reference connector (Figure C.3 for male, Figure C.6 for female) per Annex H.4 a): collar torque 0.08–0.12 N·m, then, keeping the torque, 26.5–27.5 N axial force; hold 5–6 s and release.',
+      `Mandatory assembly to the reference connector (Figure C.3 for male, Figure C.6 for female) per Annex H.4 a): collar torque ${fmt('preAssemblyTorqueLock')}, then, keeping the torque, ${fmt('preAssemblyForce')} axial force; hold ${fmt('preAssemblyHold')} and release.`,
       'Mount assembly into rotary torque testing bench.',
-      'Apply 0.15 to 0.17 N·m; for a floating or rotatable collar apply the unscrewing torque to the collar (Annex H.4 b). The standard sets no loading rate.',
-      'Maintain (0.15 to 0.17) N·m torque for 5 to 10 s.',
+      `Apply ${fmt('overridingTorque', { sep: ' to ' })}; for a floating or rotatable collar apply the unscrewing torque to the collar (Annex H.4 b). The standard sets no loading rate.`,
+      `Maintain (0.15 to 0.17) N·m torque for ${fmt('overridingHold', { sep: ' to ' })}.`,
       'Confirm that the threads or lugs of the reference connector have not completely extended past those of the connector under test and that there is no cocking (Annex H.4 d).'
     ];
   }
@@ -1042,19 +1044,19 @@ export const getClauseAcceptanceCriteria = (clause: any, isEn: boolean): string[
   if (id === 'iso7-6.1' || id === '6.1') {
     return [
       'Hydraulic method (6.1.3): No falling drop of water formed or released over (30 to 35) s at (300 to 330) kPa.',
-      'Pneumatic pressure decay (6.1.2): Maximum leakage rate shall not exceed 0.005 Pa·m³/s over (15 to 20) s at (300 to 330) kPa.',
+      `Pneumatic pressure decay (6.1.2): Maximum leakage rate shall not exceed ${fmt('leakRateLimit', { prefix: '' })} over (15 to 20) s at (300 to 330) kPa.`,
       'Either hydraulic or pneumatic method may be used; passing either satisfies ISO 80369-7 6.1.1 requirements.'
     ];
   }
   if (id === 'iso7-6.2' || id === '6.2') {
     return [
-      'Vacuum decay method (Annex D): Maximum leakage rate shall not exceed 0.005 Pa·m³/s over (15 to 20) s at (80.0 to 88.0) kPa negative pressure.',
+      `Vacuum decay method (Annex D): Maximum leakage rate shall not exceed ${fmt('leakRateLimit', { prefix: '' })} over (15 to 20) s at (80.0 to 88.0) kPa negative pressure.`,
       'A greater applied sub-atmospheric pressure may be used. (ISO 80369-20 Annex K is not cited by ISO 80369-7:2021 and cannot replace this test.)'
     ];
   }
   if (id === 'iso7-6.3' || id === '6.3') {
     return [
-      'Statutory Acceptance: Shall meet the requirements of Clause 6.1.1 (6.1.2 pressure decay or 6.1.3 positive-pressure liquid leakage at 300 to 330 kPa) after not less than 48 h assembly hold. This is the sole acceptance criterion; the standard sets no visual crack or crazing criterion (unusual features are only a report item, E.5 h).'
+      `Statutory Acceptance: Shall meet the requirements of Clause 6.1.1 (6.1.2 pressure decay or 6.1.3 positive-pressure liquid leakage at ${fmt('leakPressure', { sep: ' to ' })}) after not less than ${fmt('assemblyHold')} assembly hold. This is the sole acceptance criterion; the standard sets no visual crack or crazing criterion (unusual features are only a report item, E.5 h).`
     ];
   }
   if (id === 'iso7-6.4' || id === '6.4') {

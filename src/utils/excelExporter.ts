@@ -3,6 +3,7 @@ import { ISO20_MANDATORY_REPORT_ITEMS, ISO20_PRECONDITIONING, ISO_CLAUSES, Manda
 import { TestConfigState } from '../types';
 import { getRequiredReferenceConnector, formatPreAssembly } from './isoHelpers';
 import { stampWorkbook } from './exportStamp';
+import { fmt } from '../data/isoValues';
 
 /**
  * Configures A4 Landscape page setup, print margins, and single-page width scaling.
@@ -248,28 +249,28 @@ export const exportMedicalGradeExcelReport = async (config: TestConfigState, lan
     const preAssemblyStr = formatPreAssembly(config.connectorType, isEn);
 
     let activeLoadStr = 'N/A';
-    if (clause.id === '6.1') activeLoadStr = isEn ? '300–330 kPa (Hydraulic or Pneumatic either/or)' : '300–330 kPa (水壓法或氣壓法二選一)';
-    else if (clause.id === '6.2') activeLoadStr = isEn ? '80.0–88.0 kPa (Vacuum Negative Pressure)' : '80.0–88.0 kPa (真空負壓)';
-    else if (clause.id === '6.3') activeLoadStr = isEn ? 'N/A (Air rest 48h then test 6.1.1)' : 'N/A (靜置48h後測6.1.1)';
+    if (clause.id === '6.1') activeLoadStr = isEn ? `${fmt('leakPressure')} (Hydraulic or Pneumatic either/or)` : `${fmt('leakPressure')} (水壓法或氣壓法二選一)`;
+    else if (clause.id === '6.2') activeLoadStr = isEn ? `${fmt('vacuumPressure')} (Vacuum Negative Pressure)` : `${fmt('vacuumPressure')} (真空負壓)`;
+    else if (clause.id === '6.3') activeLoadStr = isEn ? `N/A (Air rest ${fmt('assemblyHold', { unit: 'h' })} then test 6.1.1)` : `N/A (靜置${fmt('assemblyHold', { unit: 'h' })}後測6.1.1)`;
     else if (clause.id === '6.4') activeLoadStr = isEn
-      ? ((config.connectorType === 'slip') ? '23–25 N (Slip L1 Load)' : '32–35 N (Lock L2 Load)')
-      : ((config.connectorType === 'slip') ? '23–25 N (滑動型拉力)' : '32–35 N (鎖定型拉力)');
-    else if (clause.id === '6.5') activeLoadStr = isEn ? '0.018–0.020 N·m (Unscrewing Torque)' : '0.018–0.020 N·m (反向旋鬆扭矩)';
-    else if (clause.id === '6.6') activeLoadStr = isEn ? '0.15–0.17 N·m (Pure Overriding Torque)' : '0.15–0.17 N·m (純扭矩，無其他方向外力)';
+      ? ((config.connectorType === 'slip') ? `${fmt('separationForceSlip')} (Slip L1 Load)` : `${fmt('separationForceLock')} (Lock L2 Load)`)
+      : ((config.connectorType === 'slip') ? `${fmt('separationForceSlip')} (滑動型拉力)` : `${fmt('separationForceLock')} (鎖定型拉力)`);
+    else if (clause.id === '6.5') activeLoadStr = isEn ? `${fmt('unscrewTorque')} (Unscrewing Torque)` : `${fmt('unscrewTorque')} (反向旋鬆扭矩)`;
+    else if (clause.id === '6.6') activeLoadStr = isEn ? `${fmt('overridingTorque')} (Pure Overriding Torque)` : `${fmt('overridingTorque')} (純扭矩，無其他方向外力)`;
     else if (clause.testTorqueNm) activeLoadStr = `${clause.testTorqueNm.min}–${clause.testTorqueNm.max} N·m`;
     else if (clause.testForceN) activeLoadStr = `${clause.testForceN.min}–${clause.testForceN.max} N`;
 
     const holdTimeStr = clause.id === '6.1'
-      ? (isEn ? 'Pneumatic: 15–20 s / Hydraulic: 30–35 s (Choose one)' : '氣壓法 15–20 秒 / 水壓法 30–35 秒 (二選一)')
+      ? (isEn ? `Pneumatic: ${fmt('decayHold')} / Hydraulic: ${fmt('hydraulicHold')} (Choose one)` : `氣壓法 ${fmt('decayHold', { unit: ' 秒' })} / 水壓法 ${fmt('hydraulicHold', { unit: ' 秒' })} (二選一)`)
       : clause.id === '6.3'
-      ? (isEn ? '≥ 48 h assembled at 15–30 °C (Annex E)' : '≥ 48 小時 15–30°C 組裝靜置 (Annex E)')
+      ? (isEn ? `≥ ${fmt('assemblyHold')} assembled at ${fmt('holdTemperature')} (Annex E)` : `≥ ${fmt('assemblyHold', { unit: ' 小時' })} ${fmt('holdTemperature', { unit: '°C' })} 組裝靜置 (Annex E)`)
       : clause.holdTimeSec
       ? `${clause.holdTimeSec.min}–${clause.holdTimeSec.max} ${isEn ? 's' : '秒'}`
       : 'N/A';
 
     const worstCaseText = isEn
-      ? (requiredRef?.isWorstCase ? '★ Mandated Worst-Case (2.71mm Lug)' : 'Nominal Standard Fixture (3.50mm Lug)')
-      : (requiredRef?.isWorstCase ? '★ 強制最壞情況 (2.71mm 窄耳翼極限)' : '標稱標準接頭 (3.50mm 耳翼)');
+      ? (requiredRef?.isWorstCase ? `★ Mandated Worst-Case (${fmt('narrowLugWidth', { unit: 'mm' })} Lug)` : `Nominal Standard Fixture (${fmt('nominalLugWidth', { unit: 'mm' })} Lug)`)
+      : (requiredRef?.isWorstCase ? `★ 強制最壞情況 (${fmt('narrowLugWidth', { unit: 'mm' })} 窄耳翼極限)` : `標稱標準接頭 (${fmt('nominalLugWidth', { unit: 'mm' })} 耳翼)`);
 
     const refFixtureText = isEn
       ? `Fig.${requiredRefId} (${requiredRef?.name || ''})`
@@ -281,14 +282,14 @@ export const exportMedicalGradeExcelReport = async (config: TestConfigState, lan
           : clause.id === '6.6'
           ? 'Shall not override the threads or lugs when subjected to a torque of 0.15 N·m to 0.17 N·m for 5 s to 10 s, and no cocking shall occur (ISO 80369-20 Annex H.4 d).'
           : clause.id === '6.3'
-          ? 'Condition assembled to reference connector for 48 h per ISO 80369-20 Annex E, then meet Clause 6.1.1 leakage requirements.'
+          ? `Condition assembled to reference connector for ${fmt('assemblyHold')} per ISO 80369-20 Annex E, then meet Clause 6.1.1 leakage requirements.`
           : clause.passCriteria)
       : (clause.id === '6.4'
-          ? (config.connectorType === 'slip' ? '在 23 N–25 N（Slip 滑動型）軸向拉力下維持 10–15 秒，接頭不得脫開分離。' : '在 32 N–35 N（Lock 鎖定型）軸向拉力下維持 10–15 秒，接頭不得脫開分離。')
+          ? (config.connectorType === 'slip' ? `在 23 N–25 N（Slip 滑動型）軸向拉力下維持 ${fmt('loadHold', { unit: ' 秒' })}，接頭不得脫開分離。` : `在 32 N–35 N（Lock 鎖定型）軸向拉力下維持 ${fmt('loadHold', { unit: ' 秒' })}，接頭不得脫開分離。`)
           : clause.id === '6.6'
-          ? '施加 0.15 N·m–0.17 N·m 破壞性扭矩維持 5–10 秒，螺紋或耳翼不得越過滑脫（不滑牙），且接頭無歪斜 (No cocking)（ISO 80369-20 Annex H.4 d）。'
+          ? `施加 0.15 N·m–0.17 N·m 破壞性扭矩維持 ${fmt('overridingHold', { unit: ' 秒' })}，螺紋或耳翼不得越過滑脫（不滑牙），且接頭無歪斜 (No cocking)（ISO 80369-20 Annex H.4 d）。`
           : clause.id === '6.3'
-          ? '依 ISO 80369-20 Annex E 裝配於金屬參考接頭於環境中靜置 48 小時後，依 6.1.1 執行洩漏測試並符合其要求。'
+          ? `依 ISO 80369-20 Annex E 裝配於金屬參考接頭於環境中靜置 ${fmt('assemblyHold', { unit: ' 小時' })}後，依 6.1.1 執行洩漏測試並符合其要求。`
           : clause.passCriteriaZh);
 
     const values = [
@@ -369,19 +370,19 @@ export const exportMedicalGradeExcelReport = async (config: TestConfigState, lan
   });
 
   const annexARows = isEn ? [
-    ['Clause 4 / .2.1', 'Sample Preconditioning Temp', '20.0 °C', '± 5.0 °C (15.0 °C ~ 25.0 °C)', 'Specimens and reference connectors preconditioned for not less than 24 h.'],
+    ['Clause 4 / .2.1', 'Sample Preconditioning Temp', '20.0 °C', '± 5.0 °C (15.0 °C ~ 25.0 °C)', `Specimens and reference connectors preconditioned for not less than ${fmt('preconditioning')}.`],
     ['Clause 4 / .2.1', 'Preconditioning Humidity (RH)', '50.0 %', '± 10.0 % (40.0 % ~ 60.0 %)', 'Prevents moisture variation or dimension changes prior to test assembly.'],
     ['Clause 4 / .2.1', 'Conditioning Duration', '24 Hours', '≥ 24.0 Hours', 'Mandatory for hygroscopic materials; non-hygroscopic polymers exempt.'],
     ['Clause 4 / .2.2', 'Environmental Test Temp', '15 °C ~ 30 °C', 'Nominal ~20–25 °C Range', 'Ambient test execution laboratory temperature range per ISO 80369-20:2024.'],
     ['Clause 4 / .2.2', 'Environmental Test RH', '10 % ~ 70 %', 'Standard Ambient Range', 'Ambient laboratory relative humidity range during physical testing execution.'],
-    ['Clause 6.3 / E.4', 'Stress Cracking Exposure', '48 Hours', '≥ 48.0 Hours (at 15–30 °C)', 'Leave assembled for not less than 48 h per ISO 80369-20 Annex E.4 b, then test 6.1.1.']
+    ['Clause 6.3 / E.4', 'Stress Cracking Exposure', '48 Hours', `≥ 48.0 Hours (at ${fmt('holdTemperature')})`, `Leave assembled for not less than ${fmt('assemblyHold')} per ISO 80369-20 Annex E.4 b, then test 6.1.1.`]
   ] : [
-    ['Clause 4 / .2.1', '樣品狀態預處理溫度', '20.0 °C', '± 5.0 °C (15.0 °C ~ 25.0 °C)', '受測樣品與金屬參考接頭於測試前置靜置於標準大氣環境至少 24 小時。'],
+    ['Clause 4 / .2.1', '樣品狀態預處理溫度', '20.0 °C', '± 5.0 °C (15.0 °C ~ 25.0 °C)', `受測樣品與金屬參考接頭於測試前置靜置於標準大氣環境至少 ${fmt('preconditioning', { unit: ' 小時' })}。`],
     ['Clause 4 / .2.1', '預處理相對濕度 (RH)', '50.0 %', '± 10.0 % (40.0 % ~ 60.0 %)', '大氣濕度調節管制，防止親水高分子材料吸濕變形。'],
-    ['Clause 4 / .2.1', '狀態調節靜置時間', '24 小時', '≥ 24.0 小時', '吸濕性材料強制要求；非吸濕性材料可豁免 (ISO 80369-20 Section .2.1)。'],
+    ['Clause 4 / .2.1', '狀態調節靜置時間', `${fmt('preconditioning', { unit: ' 小時' })}`, `≥ ${fmt('preconditioning', { unit: ' 小時', dec: 1 })}`, '吸濕性材料強制要求；非吸濕性材料可豁免 (ISO 80369-20 Section .2.1)。'],
     ['Clause 4 / .2.2', '測試執行環境溫度', '15 °C ~ 30 °C', '常溫區間 (15.0 °C ~ 30.0 °C)', '物理測試執行全程實驗室環境溫度管制範圍 (ISO 80369-20:2024 Section .2.2)。'],
     ['Clause 4 / .2.2', '測試執行環境濕度', '10 % ~ 70 %', '常規濕度 (10.0 % ~ 70.0 % RH)', '物理測試執行期間實驗室環境相對濕度管制範圍。'],
-    ['Clause 6.3 / E.4', '應力龜裂組裝靜置時間', '48 小時', '≥ 48.0 小時 (於 15–30 °C 環境)', '依 ISO 80369-20 Annex E.4 b 裝配後靜置保持至少 48 小時，再測 6.1.1 洩漏。']
+    ['Clause 6.3 / E.4', '應力龜裂組裝靜置時間', `${fmt('assemblyHold', { unit: ' 小時' })}`, `≥ ${fmt('assemblyHold', { unit: ' 小時', dec: 1 })} (於 ${fmt('holdTemperature')} 環境)`, `依 ISO 80369-20 Annex E.4 b 裝配後靜置保持至少 ${fmt('assemblyHold', { unit: ' 小時' })}，再測 6.1.1 洩漏。`]
   ];
 
   annexARows.forEach((r, idx) => {

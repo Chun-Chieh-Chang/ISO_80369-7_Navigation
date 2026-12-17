@@ -7,6 +7,7 @@ import { findTopicForClause } from '../hooks/useClauseDetailDrawer';
 import { Table, FileSpreadsheet, CheckCircle2, AlertTriangle, ChevronDown, ChevronUp, Eye, Sparkles, BookOpen } from 'lucide-react';
 import ExcelJS from 'exceljs';
 import { stampWorkbook } from '../utils/exportStamp';
+import { fmt } from '../data/isoValues';
 
 interface ClauseComparisonMatrixProps {
   /** Rows to show, in index order; the workspace search and category filter decide. All when omitted. */
@@ -222,7 +223,7 @@ export const ClauseComparisonMatrix: React.FC<ClauseComparisonMatrixProps> = ({ 
                             {t.comparisonMatrix.filterSlip}
                           </button>
                         </div>
-                        <span className="font-mono text-slate-800 block">{selectedType64 === 'slip' ? '23–25 N (Slip/L1)' : '32–35 N (Lock/L2)'}</span>
+                        <span className="font-mono text-slate-800 block">{selectedType64 === 'slip' ? `${fmt('separationForceSlip')} (Slip/L1)` : `${fmt('separationForceLock')} (Lock/L2)`}</span>
                       </div>
                     ) : (
                       <span className="font-mono text-slate-800">{clause.testPressure !== '-' ? (language === 'en' ? `Pressure ${clause.testPressure}` : `壓力 ${clause.testPressure}`) : clause.testForce !== '-' ? (language === 'en' ? `Force ${clause.testForce}` : `拉力 ${clause.testForce}`) : clause.testTorque !== '-' ? (language === 'en' ? `Torque ${clause.testTorque}` : `扭矩 ${clause.testTorque}`) : (clause.testLoadNote || '—')}</span>
@@ -363,7 +364,7 @@ export const ClauseComparisonMatrix: React.FC<ClauseComparisonMatrixProps> = ({ 
                               </button>
                             </div>
                             <span className={selectedType64 === 'slip' ? 'text-cyan-600' : 'text-blue-600'}>
-                              {selectedType64 === 'slip' ? '23–25 N (L1)' : '32–35 N (L2)'}
+                              {selectedType64 === 'slip' ? `${fmt('separationForceSlip')} (L1)` : `${fmt('separationForceLock')} (L2)`}
                             </span>
                           </div>
                         ) : (

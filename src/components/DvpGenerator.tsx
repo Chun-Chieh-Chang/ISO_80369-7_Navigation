@@ -7,6 +7,7 @@ import { exportMedicalGradeExcelReport } from '../utils/excelExporter';
 import { DISCLAIMER, versionLabel } from '../data/appMeta';
 import { useLanguage } from '../i18n/LanguageContext';
 import { FileSpreadsheet, Eye, Info, FileCheck, Calendar, ShieldCheck, Thermometer, FileText } from 'lucide-react';
+import { fmt } from '../data/isoValues';
 
 interface DvpGeneratorProps {
   config: TestConfigState;
@@ -117,7 +118,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
     if (clause.id === '6.1') {
       return (
         <div>
-          <div className="font-bold text-slate-900">300–330 kPa</div>
+          <div className="font-bold text-slate-900">{fmt('leakPressure')}</div>
           <div className="text-[13px] text-slate-500">
             {language === 'en' ? 'Hydraulic or Pneumatic (Either/Or)' : '水壓或氣壓 (二選一)'}
           </div>
@@ -127,7 +128,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
     if (clause.id === '6.2') {
       return (
         <div>
-          <div className="font-bold text-slate-900">80.0–88.0 kPa</div>
+          <div className="font-bold text-slate-900">{fmt('vacuumPressure')}</div>
           <div className="text-[13px] text-slate-500">{t.dvp.vacuumPressureLabel}</div>
         </div>
       );
@@ -143,12 +144,12 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
     if (clause.id === '6.4') {
       return selectedType === 'slip' ? (
         <div>
-          <div className="font-bold text-blue-700">23–25 N</div>
+          <div className="font-bold text-blue-700">{fmt('separationForceSlip')}</div>
           <div className="text-[13px] text-slate-500">{t.dvp.slipForceLabel}</div>
         </div>
       ) : (
         <div>
-          <div className="font-bold text-indigo-700">32–35 N</div>
+          <div className="font-bold text-indigo-700">{fmt('separationForceLock')}</div>
           <div className="text-[13px] text-slate-500">{t.dvp.lockForceLabel}</div>
         </div>
       );
@@ -156,7 +157,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
     if (clause.id === '6.5') {
       return (
         <div>
-          <div className="font-bold text-slate-900">0.018–0.020 N·m</div>
+          <div className="font-bold text-slate-900">{fmt('unscrewTorque')}</div>
           <div className="text-[13px] text-slate-500">{t.dvp.unscrewingTorqueLabel}</div>
         </div>
       );
@@ -164,7 +165,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
     if (clause.id === '6.6') {
       return (
         <div>
-          <div className="font-bold text-slate-900">0.15–0.17 N·m</div>
+          <div className="font-bold text-slate-900">{fmt('overridingTorque')}</div>
           <div className="text-[13px] text-slate-500">{t.dvp.pureTorqueLabel}</div>
         </div>
       );
@@ -188,7 +189,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
         return 'Shall not override the threads or lugs when subjected to a torque of 0.15 N·m to 0.17 N·m for 5 s to 10 s, and no cocking shall occur (ISO 80369-20 Annex H.4 d).';
       }
       if (clause.id === '6.3') {
-        return 'Condition assembled to reference connector for 48 h per ISO 80369-20 Annex E, then meet Clause 6.1.1 leakage requirements.';
+        return `Condition assembled to reference connector for ${fmt('assemblyHold')} per ISO 80369-20 Annex E, then meet Clause 6.1.1 leakage requirements.`;
       }
       return clause.passCriteria;
     }
@@ -196,14 +197,14 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
     // Chinese (Default)
     if (clause.id === '6.4') {
       return selectedType === 'slip'
-        ? '在 23 N–25 N（Slip 滑動型）軸向拉力下維持 10–15 秒，接頭不得脫開分離。'
-        : '在 32 N–35 N（Lock 鎖定型）軸向拉力下維持 10–15 秒，接頭不得脫開分離。';
+        ? `在 23 N–25 N（Slip 滑動型）軸向拉力下維持 ${fmt('loadHold', { unit: ' 秒' })}，接頭不得脫開分離。`
+        : `在 32 N–35 N（Lock 鎖定型）軸向拉力下維持 ${fmt('loadHold', { unit: ' 秒' })}，接頭不得脫開分離。`;
     }
     if (clause.id === '6.6') {
-      return '施加 0.15 N·m–0.17 N·m 破壞性扭矩維持 5–10 秒，螺紋或耳翼不得越過滑脫（不滑牙），且接頭無歪斜 (No cocking)（ISO 80369-20 Annex H.4 d）。';
+      return `施加 0.15 N·m–0.17 N·m 破壞性扭矩維持 ${fmt('overridingHold', { unit: ' 秒' })}，螺紋或耳翼不得越過滑脫（不滑牙），且接頭無歪斜 (No cocking)（ISO 80369-20 Annex H.4 d）。`;
     }
     if (clause.id === '6.3') {
-      return '依 ISO 80369-20 Annex E 裝配於金屬參考接頭於環境中靜置 48 小時後，依 6.1.1 執行洩漏測試並符合其要求。';
+      return `依 ISO 80369-20 Annex E 裝配於金屬參考接頭於環境中靜置 ${fmt('assemblyHold', { unit: ' 小時' })}後，依 6.1.1 執行洩漏測試並符合其要求。`;
     }
     return clause.passCriteriaZh;
   };
@@ -485,7 +486,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
                 </div>
                 <p className="text-xs text-blue-900 mt-1 leading-relaxed">
                   {language === 'en' 
-                    ? 'Prior to testing, test specimens shall be conditioned for not less than 24 h at (20 ± 5) °C and (50 ± 10) % relative humidity in accordance with ISO 80369-20:2024 Clause 4 and Section .2 (B.2, C.2, D.2, E.2, F.2, G.2, H.2).'
+                    ? `Prior to testing, test specimens shall be conditioned for not less than ${fmt('preconditioning')} at (20 ± 5) °C and (50 ± 10) % relative humidity in accordance with ISO 80369-20:2024 Clause 4 and Section .2 (B.2, C.2, D.2, E.2, F.2, G.2, H.2).`
                     : ISO20_PRECONDITIONING.descriptionZh}
                 </p>
               </div>

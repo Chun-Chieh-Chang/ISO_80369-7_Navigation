@@ -25,6 +25,7 @@ import {
 import { getAnnexCFigure } from '../utils/isoHelpers';
 import { APP_VERSION, DISCLAIMER } from '../data/appMeta';
 import { getQuantSource, QuantSource, QuantSourceKind } from '../data/quantitativeSources';
+import { fmt } from '../data/isoValues';
 
 const KIND_STYLE: Record<QuantSourceKind, { zh: string; en: string; cls: string }> = {
   requirement: { zh: '標準要求', en: 'Requirement', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
@@ -334,7 +335,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
 
                     {activeClause.preAssembly?.status === 'direct_overload' ? (
                       <p className="text-[13px] text-amber-900 leading-relaxed bg-[var(--neo-pill)]/80 p-2.5 rounded-lg border border-amber-200">
-                        {isEn ? (activeClause.preAssembly.descriptionEn || 'Directly tighten to 0.15-0.17 N·m without 27.5 N pre-assembly push force.') : (activeClause.preAssembly.descriptionZh || '考核公套環極限抗滑牙能力，由未旋緊初始狀態直接連續旋緊至 0.15~0.17 N·m，不執行前置 27.5 N 軸向推力預裝配。')}
+                        {isEn ? (activeClause.preAssembly.descriptionEn || `Directly tighten to ${fmt('overridingTorque', { sep: '-' })} without 27.5 N pre-assembly push force.`) : (activeClause.preAssembly.descriptionZh || `考核公套環極限抗滑牙能力，由未旋緊初始狀態直接連續旋緊至 ${fmt('overridingTorque', { sep: '~' })}，不執行前置 27.5 N 軸向推力預裝配。`)}
                       </p>
                     ) : activeClause.preAssembly?.status === 'not_applicable' ? (
                       <p className="text-[13px] text-slate-500 leading-relaxed bg-[var(--neo-pill)]/70 p-2.5 rounded-lg border border-[var(--neo-border)] italic">
@@ -364,13 +365,13 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                           <div className="bg-[var(--neo-surface)] px-2 py-1.5 rounded-lg border border-blue-200">
                             <span className="text-[13px] text-slate-400 block font-sans">{isEn ? 'Hold Time:' : '保持時間:'}</span>
                             <span className="font-bold text-slate-800">
-                              {translateQuantitativeCondition(activeClause.preAssembly?.holdTimeSec || (isEn ? '5 - 6 s' : '5 - 6 秒'), isEn)}
+                              {translateQuantitativeCondition(activeClause.preAssembly?.holdTimeSec || (isEn ? `${fmt('preAssemblyHold', { sep: ' - ' })}` : `${fmt('preAssemblyHold', { sep: ' - ', unit: ' 秒' })}`), isEn)}
                             </span>
                             <SourceChip source={assemblySource} isEn={isEn} />
                           </div>
                         </div>
                         <p className="text-[13px] text-blue-900/80 leading-relaxed">
-                          💡 {isEn ? (activeClause.preAssembly?.descriptionEn || 'Lock: collar torque 0.08–0.12 N·m first (to engage threads), then 26.5–27.5 N axial force while maintaining torque. Slip: 26.5–27.5 N axial force first, then rotate ≤90° at ≤0.10 N·m while maintaining axial force. Both loads held simultaneously for 5–6 s then fully released.') : (activeClause.preAssembly?.descriptionZh || '鎖定型：先旋至 0.08~0.12 N·m 扭矩（螺紋咬合），再於維持該扭矩下施加 26.5~27.5 N 推力。滑動型：先施加 26.5~27.5 N 推力，再於維持推力下以 ≤0.10 N·m 扭矩微旋 ≤90°。兩力同時維持 5~6 秒後完全釋放。')}
+                          💡 {isEn ? (activeClause.preAssembly?.descriptionEn || `Lock: collar torque ${fmt('preAssemblyTorqueLock')} first (to engage threads), then ${fmt('preAssemblyForce')} axial force while maintaining torque. Slip: ${fmt('preAssemblyForce')} axial force first, then rotate ≤90° at ${fmt('preAssemblyTorqueSlip')} while maintaining axial force. Both loads held simultaneously for ${fmt('preAssemblyHold')} then fully released.`) : (activeClause.preAssembly?.descriptionZh || `鎖定型：先旋至 ${fmt('preAssemblyTorqueLock', { sep: '~' })} 扭矩（螺紋咬合），再於維持該扭矩下施加 ${fmt('preAssemblyForce', { sep: '~' })} 推力。滑動型：先施加 ${fmt('preAssemblyForce', { sep: '~' })} 推力，再於維持推力下以 ${fmt('preAssemblyTorqueSlip')} 扭矩微旋 ≤90°。兩力同時維持 ${fmt('preAssemblyHold', { sep: '~', unit: ' 秒' })}後完全釋放。`)}
                         </p>
                       </div>
                     )}
@@ -549,7 +550,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                     {t.explorer.calculatorTitle}
                   </h4>
                 </div>
-                <span className="text-[13px] text-blue-300 font-mono">Q<sub>max</sub> = 0.005 Pa·m³/s</span>
+                <span className="text-[13px] text-blue-300 font-mono">Q<sub>max</sub>{` = ${fmt('leakRateLimit', { prefix: '' })}`}</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center text-xs">
