@@ -15,7 +15,7 @@
 - 未做：階段方塊內每個數值小格仍帶舊的淡綠 Requirement 標籤色；其他畫面尚未套用 Mac 風版面；深色模式、44px 點擊區、esbuild 警告依使用者決定暫不處理。
 - 舊 v2.0 SVG 差異清單已標註「已被取代」（圖面現為官方圖面影像）。
 - 注意：`npm run content:baseline` 會把 `content-known-gaps.json` 覆寫成約 98 筆，執行後須 `git checkout -- docs/validation/content-known-gaps.json`（正確值為 `[]`）。
-- 本專案沒有獨立的 handoff 檔，交接以此 DEV_LOG 為準。
+- 交接摘要另見根目錄 HANDOFF.md（以最新狀態為準）。
 
 ---
 ## 版本：v8.45.2 判據對應條次與桌面版 Apple 質感第一輪 (2026-12-17)
