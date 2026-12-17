@@ -5,6 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 import { Network, Sparkles, Filter, Info, ArrowRight, CheckCircle2, ShieldAlert, Layers } from 'lucide-react';
 
 import { 
+  getFigureDescription,
   getTopicShortSummary, 
   getClauseObjective, 
   getClauseAppliesTo, 
@@ -282,7 +283,7 @@ export const TopicVisualMap: React.FC<TopicVisualMapProps> = ({ topicId }) => {
                     </span>
                   </div>
                   <p className="text-[13px] text-slate-700">
-                    {isEn ? (fig.descriptionEn || fig.name) : fig.descriptionZh}
+                    {getFigureDescription(fig, isEn)}
                   </p>
                 </div>
               ))}

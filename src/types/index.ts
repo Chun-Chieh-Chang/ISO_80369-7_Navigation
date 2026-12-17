@@ -106,7 +106,7 @@ export interface ISOTopic {
   shortSummaryEn?: string;
   detailedDescriptionZh: string;
   detailedDescriptionEn?: string;
-  keyParameters: { label: string; labelEn?: string; value: string; unit?: string; unitEn?: string }[];
+  keyParameters: { label: string; labelEn?: string; value: string; valueEn?: string; unit?: string; unitEn?: string }[];
   relatedISO7Clauses: string[];
   relatedISO20Annexes: string[];
   relatedRefConnectors: AnnexCFigureId[];

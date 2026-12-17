@@ -19,7 +19,8 @@ interface ConnectorInspectorProps {
 export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, setConfig, figureId }) => {
   const { language, t } = useLanguage();
   const isEn = language === 'en';
-  const [selectedGroup, setSelectedGroup] = useState<'all' | 'ISO 80369-7' | 'ISO 80369-20' | 'Annex A' | 'Annex B' | 'Annex C'>('all');
+  type GroupFilter = 'all' | 'ISO 80369-7' | 'ISO 80369-20' | 'Annex A' | 'Annex B' | 'Annex C';
+  const [selectedGroup, setSelectedGroup] = useState<GroupFilter>('all');
   const selectedFigId = figureId || config.selectedRefConnectorId || 'C.3';
   const embedded = Boolean(figureId);
   const selectedFig = ANNEX_C_FIGURES[selectedFigId] || ANNEX_C_FIGURES['C.3'];
@@ -57,13 +58,13 @@ export const ConnectorInspector: React.FC<ConnectorInspectorProps> = ({ config, 
 
           {/* Group Filter Tabs */}
           {!embedded && <div className="neo-tray flex flex-wrap items-center gap-1.5 text-xs p-1.5 rounded-xl w-full sm:w-auto">
-            {[
+            {([
               { id: 'all', label: t.connectors.filterAll },
               { id: 'ISO 80369-7', label: t.connectors.filterIso7 },
               { id: 'Annex B', label: t.connectors.filterAnnexB },
               { id: 'Annex C', label: t.connectors.filterAnnexC },
               { id: 'ISO 80369-20', label: t.connectors.filterIso20 }
-            ].map(group => (
+            ] satisfies { id: GroupFilter; label: string }[]).map(group => (
               <button
                 key={group.id}
                 onClick={() => setSelectedGroup(group.id)}

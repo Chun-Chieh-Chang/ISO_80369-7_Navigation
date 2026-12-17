@@ -4,6 +4,15 @@ All notable changes to the ISO 80369-7 & ISO 80369-20 Navigation App will be doc
 
 ## [Unreleased]
 
+### 修正：啟用 React 型別檢查
+
+- 安裝 `@types/react`、`@types/react-dom`（^19）。此前 React 型別為 any，tsc 不檢查元件屬性。
+- 啟用後發現並修正 5 個型別錯誤：
+  - 主題關聯圖的英文夾具卡片誤讀不存在的 `fig.descriptionEn`，一律退回顯示圖名；改用 `getFigureDescription()`，6 張卡片現顯示英文說明。
+  - `keyParameters` 型別補上選用欄位 `valueEn`（3 處讀取；現有資料皆無此欄，顯示不變）。
+  - 夾具庫分組按鈕的 id 改為具名型別 `GroupFilter`。
+- 驗收：tsc 0 errors（未新增任何 ts-ignore）；以錯誤屬性的探針確認 tsc 會報錯；vitest 311/311；build 成功；中英文 Console 0 錯誤。
+
 ### 變更：單一入口工作區（第 1 步）
 
 #### 背景
@@ -27,7 +36,6 @@ tsc 0 errors；vitest 311/311；vite build 成功（唯一警告為既有 chunk 
 
 #### 已知限制
 - `Header.tsx`、`TopicClauseExplorer.tsx` 已不被載入，檔案保留待決定。
-- 專案未安裝 `@types/react`，tsc 不檢查 JSX 屬性；本次屬性正確性以瀏覽器實測確認。
 
 ### 新增：單一入口改版前的內容基準（零遺失檢核）
 
