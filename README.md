@@ -22,7 +22,7 @@ ISO_80369-7_Navigation/
 │   ├── build_standalone.cjs    ← 靜態投影片離線打包工具（零 npm 依賴）
 │   └── generate_icons.cjs      ← PWA 圖示生成工具
 ├── .github/workflows/deploy.yml ← GitHub Pages 自動部署（Vite + PWA）
-├── package.json                ← v8.45.1
+├── package.json                ← v8.45.2
 ├── CHANGELOG.md                ← 完整版本歷程
 └── DEV_LOG.md                  ← 技術決策日誌
 ```
@@ -126,7 +126,19 @@ npm run test
 2. [確效計畫](docs/validation/02-validation-plan.md)（風險評估、URS → 測試對應、變更管制）
 3. [追溯矩陣](docs/validation/03-traceability-matrix.md)（自動產生）
 4. [確效報告](docs/validation/04-validation-report.md)
+5. [內容基準](docs/validation/05-content-baseline.md)（零遺失檢核）
+6. [判據獨立複核](docs/validation/06-criteria-review.md)（逐條對照原文）
+
+### 新增或修改條文卡片時的檢核
+
+卡片文字曾混入原文沒有的判據與實務推測，因此每次新增或修改卡片都要做到：
+
+1. **每條法定允收標準判據都要登錄來源**：在 `src/data/criterionSources.ts` 依 `acceptanceCriteriaZh` 的順序加入一筆（條次與類別）。中、英文條數與順序必須一致。
+2. **只寫原文有的**：判據只能是標準的 shall 條文或程序中的確認步驟；原文沒有的作法，要標示為「工程建議」或「標準未規定」，不得放進判據。條文、附錄若不設判定值，寫「不適用」並說明原因。
+3. **每個定量數值**要在 `src/data/quantitativeSources.ts` 登錄來源與類別，標準要求之數值另須通過金值比對。
+4. 修改後執行 `npm test`；追溯矩陣有變動時執行 `UPDATE_TRACEABILITY=1 npx vitest run src/utils/traceability.test.ts`。
+5. 測試只能確認判據有登錄、寫出的條次有包含於來源內；**判據內容是否忠於原文仍須人工對照 ISO 原文**，PR 說明請逐項列出對應條次。
 
 ---
 
-*Created by Wesley Chang · v8.45.1 · 2026-12-15*
+*Created by Wesley Chang · v8.45.2 · 2026-12-17*

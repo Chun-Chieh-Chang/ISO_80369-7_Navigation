@@ -686,10 +686,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Confirm that the connection interface uses the 6% Luer taper geometry.'
     ],
     acceptanceCriteriaZh: [
-      '預期用途與結構界定符合 ISO 80369-7 範疇。'
+      '不適用（本條為範疇說明，不設判定值；符合性依 4.2 以型式試驗判定，判定值見 Clause 4、5、6）。'
     ],
     acceptanceCriteriaEn: [
-      'The intended use and the structure fall within the scope of ISO 80369-7.'
+      'Not applicable (this clause is a scope statement and sets no acceptance value; conformance is determined by type tests per 4.2 against Clauses 4, 5 and 6).'
     ],
     commonNonConformancesZh: [
       '將腸胃道餵食或神經軸麻醉管路誤劃分為 ISO 80369-7。'
@@ -719,10 +719,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Confirm that the cited ISO 80369-1 and ISO 80369-20 are the latest valid editions.'
     ],
     acceptanceCriteriaZh: [
-      '檢測報告明確引用有效標準版本。'
+      '註明年份之引用文件僅適用所列版次；未註明年份者適用最新版（含修訂）（Clause 2）。'
     ],
     acceptanceCriteriaEn: [
-      'The test report cites valid editions of the standards.'
+      'For dated references only the edition cited applies; for undated references the latest edition, including amendments, applies (Clause 2).'
     ],
     commonNonConformancesZh: [
       '引用已被廢止之舊版 ISO 594-1 / ISO 594-2 標準。'
@@ -752,10 +752,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Check that the terms marked on the engineering drawings match the Clause 3 definitions.'
     ],
     acceptanceCriteriaZh: [
-      '名詞定義精確符合國際標準。'
+      '不適用（本條為術語與定義，不設判定值）。'
     ],
     acceptanceCriteriaEn: [
-      'Term definitions match the international standard exactly.'
+      'Not applicable (this clause gives terms and definitions and sets no acceptance value).'
     ],
     commonNonConformancesZh: [
       '工程圖面上混用商業俗稱而導致法規審查誤解。'
@@ -785,10 +785,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'The development team studies Annex A to understand the physical and mechanical background of the regulatory critical parameters.'
     ],
     acceptanceCriteriaZh: [
-      '設計管制文件符合 Annex A 原理邏輯。'
+      '不適用（資訊性附錄，為原理與指引，不設判定值）。'
     ],
     acceptanceCriteriaEn: [
-      'The design control documents conform to the rationale in Annex A.'
+      'Not applicable (informative annex giving rationale and guidance; it sets no acceptance value).'
     ],
     commonNonConformancesZh: [
       '未能向公告機構證明安全邊限之合理性。'
@@ -820,10 +820,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Measure the taper, thread pitch, lug width and projection against the Fig./Table B.1 to B.8 markings (B.6 to B.8 are variants A, B and C of the female lock lugs perpendicular to the axis).'
     ],
     acceptanceCriteriaZh: [
-      '尺寸數據 100% 落在 Annex B 公差範圍內。'
+      '尺寸與公差須符合 Annex B 對應之圖與表（Clause 5）；標準未規定抽樣數量或統計判定方式。'
     ],
     acceptanceCriteriaEn: [
-      '100% of the dimensional data fall within the Annex B tolerances.'
+      'Dimensions and tolerances shall conform to the corresponding figure and table of Annex B (Clause 5); the standard sets no sample size or statistical rule.'
     ],
     commonNonConformancesZh: [
       '射出保壓不足致錐度偏離 6%。'
@@ -1116,10 +1116,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Confirm that the test method conforms to the ISO 80369-20 standard.'
     ],
     acceptanceCriteriaZh: [
-      '試驗完全遵循通用測試方法執行。'
+      '不適用（本條為範疇說明，不設判定值；判定值由應用標準規定，如 ISO 80369-7 Clause 6）。'
     ],
     acceptanceCriteriaEn: [
-      'The test follows the general test methods in full.'
+      'Not applicable (this clause is a scope statement and sets no acceptance value; values are set by the application standard, e.g. ISO 80369-7 Clause 6).'
     ],
     commonNonConformancesZh: [
       '自訂非標準實驗程序導致數據不具比較性。'
@@ -1182,10 +1182,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Make sure the terms in the test report are aligned precisely.'
     ],
     acceptanceCriteriaZh: [
-      '術語無歧義。'
+      '不適用（本條為術語與定義，不設判定值）。'
     ],
     acceptanceCriteriaEn: [
-      'The terminology is unambiguous.'
+      'Not applicable (this clause gives terms and definitions and sets no acceptance value).'
     ],
     commonNonConformancesZh: [
       '混淆預裝配與測試加載狀態。'
@@ -1221,10 +1221,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Carry out the following tests at standard room temperature.'
     ],
     acceptanceCriteriaZh: [
-      '預處理與環境條件紀錄符合各附錄 X.2 要求（非吸濕性材料可免預處理）。'
+      '預處理與環境條件依各附錄 X.2 執行並於試驗報告記載（非吸濕性材料可免預處理）。'
     ],
     acceptanceCriteriaEn: [
-      'The preconditioning and environmental records meet X.2 of each annex (non-hygroscopic materials may skip preconditioning).'
+      'Preconditioning and environmental conditions follow X.2 of each annex and are recorded in the test report (non-hygroscopic materials may skip preconditioning).'
     ],
     commonNonConformancesZh: [
       '未經預處理直接進行吸濕塑膠測試。'
@@ -1252,7 +1252,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '依 J.3 計算平均值、標準差與容許限係數 k，求得單側容許限。'
     ],
     acceptanceCriteriaZh: [
-      '統計容許限 (UTL/LTL) 符合應用標準（如 ISO 80369-7 Clause 6）規定之判定值。'
+      '統計容許限 (UTL/LTL) 符合應用標準（如 ISO 80369-7 Clause 6）規定之判定值（Annex J 為資訊性附錄，供選擇做變量測試者使用）。'
     ],
     commonNonConformancesZh: [
       '未驗證數據常態性即套用容許限係數 k。'
@@ -1263,7 +1263,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Per J.3, calculate the mean, standard deviation and tolerance-limit factor k to obtain the one-sided tolerance limit.'
     ],
     acceptanceCriteriaEn: [
-      'The statistical tolerance limit (UTL/LTL) meets the acceptance value of the application standard (e.g. ISO 80369-7 Clause 6).'
+      'The statistical tolerance limit (UTL/LTL) meets the acceptance value of the application standard (e.g. ISO 80369-7 Clause 6). Annex J is informative and applies only to those who choose variable testing.'
     ],
     commonNonConformancesEn: [
       'Applying the tolerance factor k without verifying normality of the data.'
@@ -1295,9 +1295,9 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '維持壓力：水滴法 30–35 秒（目視無水滴形成或脫落）；壓降法 15–20 秒（記錄壓降換算洩漏率）。'
     ],
     acceptanceCriteriaZh: [
-      '【6.1.3 正壓水壓滴落法（程序：ISO 80369-20 Annex C）】於 300 kPa–330 kPa 水壓持壓 30–35 秒，目視配合錐面與表面無足以形成落滴之水滴洩漏。',
+      '【6.1.3 正壓水壓滴落法（程序：ISO 80369-20 Annex C）】於 300 kPa–330 kPa 水壓持壓 30–35 秒，無足以形成落滴之水洩漏（目視檢查依 ISO 80369-20 C.4 f)）。',
       '【6.1.2 正壓氣壓壓降法（程序：ISO 80369-20 Annex B）】於 300 kPa–330 kPa 氣壓持壓 15–20 秒，壓力衰減量換算之極限洩漏率必須 ≤ 0.005 Pa·m³/s。',
-      '兩法皆可採用更高的施加壓力；壓力、持壓時間與判定值由 ISO 80369-7 6.1.2 / 6.1.3 條文規定（非 ISO 80369-20 附錄）。'
+      '兩法皆可採用更高的施加壓力（6.1.2、6.1.3）；以任一方法評估並符合即滿足 6.1.1。壓力、持壓時間與判定值由 ISO 80369-7 6.1.2 / 6.1.3 條文規定（非 ISO 80369-20 附錄）。'
     ],
     commonNonConformancesZh: [
       '塑膠模具分模線毛邊（Parting Line Flash）導致錐面環狀密封點被切斷。',
@@ -1432,8 +1432,8 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '關閉閥門，持壓 15~20 秒，紀錄負壓衰減值。'
     ],
     acceptanceCriteriaZh: [
-      '洩漏率不超過 0.005 Pa·m³/s（程序：ISO 80369-20 Annex D）。',
-      '可採用更高的負壓；壓力、持壓時間與判定值由 ISO 80369-7 6.2 條文規定（非 ISO 80369-20 附錄）。'
+      '於 80.0–88.0 kPa 負壓持壓 15–20 秒，洩漏率不超過 0.005 Pa·m³/s（程序：ISO 80369-20 Annex D）。',
+      '可採用更高的負壓；壓力、持壓時間與判定值由 ISO 80369-7 6.2 條文規定（非 ISO 80369-20 附錄）。ISO 80369-7:2021 未引用 ISO 80369-20 Annex K。'
     ],
     commonNonConformancesZh: [
       '軟質塑膠錐面在負壓吸力下內塌微幅脫離。'
@@ -1564,7 +1564,8 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '確認參考接頭之螺紋或耳翼未完全越過受測接頭之螺紋或耳翼，且接頭無歪斜 (Cocking)（ISO 80369-20 H.4 d）。'
     ],
     acceptanceCriteriaZh: [
-      '在 0.15–0.17 N·m 下維持 5–10 秒，參考接頭之螺紋或耳翼不得完全越過受測接頭之螺紋或耳翼（不滑牙），且接頭無歪斜 (No cocking)（ISO 80369-20 H.4 d）。'
+      '鎖定型接頭 (Luer lock)：在 0.15–0.17 N·m 下維持 5–10 秒，參考接頭之螺紋或耳翼不得完全越過受測接頭之螺紋或耳翼（不滑牙）（ISO 80369-7 6.6；ISO 80369-20 H.4 d）。',
+      '另依 ISO 80369-20:2024 H.4 d) 確認接頭無歪斜 (No cocking)、維持軸向對正（ISO 80369-7:2021 6.6 本身未寫此項）。'
     ],
     commonNonConformancesZh: [
       '選用 PP（標準聚丙烯）等低剛性材料，高扭力下套環受斜面分力影響膨脹（Hoop Expansion），2.71mm 窄耳翼瞬間脫開。',
@@ -1655,8 +1656,8 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '維持指定拉力載荷 10 至 15 秒。'
     ],
     acceptanceCriteriaZh: [
-      '【鎖定型接頭 (Lock)】在 32 N 至 35 N 軸向拉力下維持 10–15 秒，接頭與參考夾具不得脫開分離。',
-      '【滑動型接頭 (Slip)】在 23 N 至 25 N 軸向拉力下維持 10–15 秒，接頭與參考夾具不得脫開分離。'
+      '【滑動型接頭 (Slip)】在 23 N 至 25 N 軸向拉力下維持 10–15 秒，接頭與參考夾具不得脫開分離。',
+      '【鎖定型接頭 (Lock)】在 32 N 至 35 N 軸向拉力下維持 10–15 秒，接頭與參考夾具不得脫開分離。'
     ],
     commonNonConformancesZh: [
       '公套環螺紋牙深不足，在軸向強拉下發生剪切失效。'
@@ -1738,7 +1739,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       '維持反向扭矩 10~15 秒，檢查接頭是否分離。'
     ],
     acceptanceCriteriaZh: [
-      '在 0.018~0.020 N·m 旋鬆扭矩下保持 10~15 秒，接頭未完全分離（ISO 80369-20 G.4 d）。'
+      '鎖定型接頭 (Luer lock)：在 0.018~0.020 N·m 旋鬆扭矩下保持 10~15 秒，接頭未完全分離（ISO 80369-7 6.5；ISO 80369-20 G.4 d）。'
     ],
     commonNonConformancesZh: [
       '塑膠材料加入過量脫模劑致錐面摩擦力不足。'
@@ -1875,7 +1876,7 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     ],
     acceptanceCriteriaEn: [
       'Statutory acceptance: after not less than 48 h the connection passes the leakage test of the application part (ISO 80369-7 6.3: meets 6.1.1).',
-      'Test report: record unusual features observed (e.g. cracks), the leakage test method used and its results per E.5; the leakage result is the acceptance criterion.'
+      'Test report item, not an acceptance value: record any unusual features observed (E.5 h), and disclose the leakage test method used and its results (E.5 i, l); the leakage test result decides acceptance.'
     ]
   },
   'iso7-annex-c': {
@@ -1905,11 +1906,11 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
     ],
     acceptanceCriteriaZh: [
       '參考接頭以耐腐蝕剛性材料製成，關鍵表面粗糙度 Ra ≤ 0.8 μm（C.1）。',
-      '尺寸符合 Annex C 各圖所載尺寸與公差（如耳翼 / 螺紋外緣半徑 0.15~0.20 mm，除非另有註明）。'
+      '尺寸符合 Annex C 各圖所載尺寸與公差（如圖 C.1、C.3 註記之耳翼 / 螺紋外緣半徑 0.15~0.20 mm，除非另有註明）。'
     ],
     acceptanceCriteriaEn: [
       'The reference connector is made of corrosion-resistant rigid material, and the critical surface roughness is Ra ≤ 0.8 μm (C.1).',
-      'The dimensions conform to the dimensions and tolerances in the Annex C figures (for example a lug / thread outer-edge radius of 0.15 to 0.20 mm unless otherwise noted).'
+      'The dimensions conform to the dimensions and tolerances in the Annex C figures (for example the lug / thread outer-edge radius of 0.15 to 0.20 mm noted for Figures C.1 and C.3, unless otherwise noted).'
     ],
     commonNonConformancesZh: [
       '誤用未經尺寸驗證之加工夾具，耳翼尺寸不符 Annex C 圖面。',
@@ -1982,7 +1983,8 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Inspect the lock thread depth, the pitch (2.5 mm) and the lug thickness.'
     ],
     acceptanceCriteriaZh: [
-      '所有幾何尺寸需 100% 落在 ISO 80369-7 Fig./Table B.1~B.8 公差範圍內。'
+      '尺寸與公差須符合 ISO 80369-7 Fig./Table B.1~B.8（Clause 5）；標準未規定抽樣數量或統計判定方式。',
+      '錐面標稱 6 % (Luer) 錐度（輔助錐角 (3,44°) 見 Table B.1、B.2）。'
     ],
     commonNonConformancesZh: [
       '射出成型保壓不足致 6% 錐度角度偏離，產生局部過盈與單點洩漏。'
@@ -2169,10 +2171,10 @@ export const STANDARD_CLAUSE_DETAILS: Record<string, StandardClauseDetail> = {
       'Hold the thrust and torque for 5 to 6 s, then lock the test state.'
     ],
     acceptanceCriteriaZh: [
-      '不適用（ISO 80369-20 無通用判定值）；各測試之預裝配依其 X.4 a) 執行，判定依各附錄與應用標準。'
+      '不適用（ISO 80369-20 無通用判定值）；各測試之預裝配依其 X.4 之裝配步驟執行（C、E、F、G、H、I 為 a)；B、D、K 為 b)），判定依各附錄與應用標準。'
     ],
     acceptanceCriteriaEn: [
-      'Not applicable (ISO 80369-20 has no general acceptance value); the pre-assembly of each test follows its X.4 a), and acceptance follows each annex and the application standard.'
+      'Not applicable (ISO 80369-20 has no general acceptance value); the pre-assembly of each test follows the assembly step of its X.4 (step a) in C, E, F, G, H, I; step b) in B, D, K), and acceptance follows each annex and the application standard.'
     ],
     commonNonConformancesZh: [
       '手動裝配扭矩不勻導致洩漏測試數據離散度過高。'

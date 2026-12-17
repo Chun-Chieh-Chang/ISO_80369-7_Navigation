@@ -25,6 +25,7 @@ import {
 import { getAnnexCFigure } from '../utils/isoHelpers';
 import { APP_VERSION, DISCLAIMER } from '../data/appMeta';
 import { getQuantSource, QuantSource, QuantSourceKind } from '../data/quantitativeSources';
+import { getCriterionSource, CRITERION_KIND_NOTE } from '../data/criterionSources';
 import { fmt } from '../data/isoValues';
 
 const KIND_STYLE: Record<QuantSourceKind, { zh: string; en: string; cls: string }> = {
@@ -434,7 +435,19 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                     {getClauseAcceptanceCriteria(activeClause, isEn).map((criteria, idx) => (
                       <div key={idx} className="flex items-start space-x-2 text-xs text-emerald-950">
                         <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span className="leading-relaxed font-semibold">{criteria}</span>
+                        <span className="leading-relaxed font-semibold">
+                          {criteria}
+                          {(() => {
+                            const src = getCriterionSource(activeClause.id, idx);
+                            if (!src || src.kind === 'not-applicable') return null;
+                            const note = CRITERION_KIND_NOTE[src.kind];
+                            return (
+                              <span className="block text-[13px] font-normal text-slate-500 mt-0.5">
+                                {isEn ? 'Source: ' : '依據：'}{src.ref}{note ? ` · ${isEn ? note.en : note.zh}` : ''}
+                              </span>
+                            );
+                          })()}
+                        </span>
                       </div>
                     ))}
                   </div>
@@ -580,7 +593,7 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                       className="w-24 px-2 py-1 bg-slate-900 border border-slate-600 rounded text-right font-mono font-bold text-blue-300 focus:outline-none focus:border-blue-400"
                     />
                   </div>
-                  <div className="text-[13px] text-slate-400 font-mono pt-1">
+                  <div className="text-[13px] text-slate-300 font-mono pt-1">
                     {isEn ? 'Formula: ΔP max (Pa) = (5000 × Δt) / V (mL)' : '換算公式: ΔP max (Pa) = (5000 × Δt) / V (mL)'}
                   </div>
                 </div>
@@ -590,15 +603,15 @@ ${isEn ? 'Acceptance Criteria' : '法定允收標準'}: ${getClauseAcceptanceCri
                   <span className="text-[13px] text-blue-200 font-semibold">{t.explorer.calcAllowableDecay}</span>
                   <div className="grid grid-cols-3 gap-2 text-center font-mono">
                     <div className="bg-slate-900/80 p-2 rounded-lg border border-blue-500/30">
-                      <span className="text-[13px] text-slate-400 block">Pa</span>
+                      <span className="text-[13px] text-slate-300 block">Pa</span>
                       <span className="text-xs font-black text-amber-300">{Math.round((5000 * calcTime) / calcVolume).toLocaleString()}</span>
                     </div>
                     <div className="bg-slate-900/80 p-2 rounded-lg border border-blue-500/30">
-                      <span className="text-[13px] text-slate-400 block">kPa</span>
+                      <span className="text-[13px] text-slate-300 block">kPa</span>
                       <span className="text-xs font-black text-emerald-300">{((5 * calcTime) / calcVolume).toFixed(2)}</span>
                     </div>
                     <div className="bg-slate-900/80 p-2 rounded-lg border border-blue-500/30">
-                      <span className="text-[13px] text-slate-400 block">mbar</span>
+                      <span className="text-[13px] text-slate-300 block">mbar</span>
                       <span className="text-xs font-black text-sky-300">{(((5000 * calcTime) / calcVolume) / 100).toFixed(1)}</span>
                     </div>
                   </div>

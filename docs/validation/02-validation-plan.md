@@ -34,6 +34,7 @@
 | URS-09 | 對照表各列可開啟正確之詳細規格 | `isoConformance.test.ts` · Comparison matrix -> detail drawer bridge |
 | URS-10 | 所有文字不小於 13px | `readability.test.ts` · TC-UI-13PX |
 | URS-11 | 介面改版不遺失任何內容單元或工程事實，且不可達內容只減不增 | `contentInventory.test.ts` · TC-QS-CONTENT、TC-QS-REACH；介面爬取比對 `scripts/compare-ui-content.cjs`（見 `05-content-baseline.md`） |
+| URS-12 | 每條法定允收標準判據標示來源條次與類別，畫面顯示，且不得有原文未規定之泛稱判據 | `criterionSources.test.ts` · TC-CS-SOURCE、TC-CS-REF、TC-CS-NA、TC-CS-REPORT、TC-CS-CITE；`traceability.test.ts` · TC-TM-SYNC（判據區段） |
 
 ## 3. 允收標準
 

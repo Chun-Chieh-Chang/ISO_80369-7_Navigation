@@ -32,7 +32,7 @@ export const WorkspaceHeader: React.FC<WorkspaceHeaderProps> = ({
           </span>
           <span className="min-w-0 leading-none">
             <span className="block text-[14px] font-semibold text-white tracking-tight truncate">{t.app.title}</span>
-            <span className="text-[13px] text-slate-400 mt-0.5 hidden sm:block truncate">ISO 80369-7:2021 · ISO 80369-20:2024</span>
+            <span className="text-[13px] text-slate-300 mt-0.5 hidden sm:block truncate">ISO 80369-7:2021 · ISO 80369-20:2024</span>
           </span>
         </button>
 
@@ -45,21 +45,21 @@ export const WorkspaceHeader: React.FC<WorkspaceHeaderProps> = ({
           }}
         >
           <label htmlFor="workspace-search" className="sr-only">{t.workspace.searchLabel}</label>
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-slate-300 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             id="workspace-search"
             type="search"
             value={query}
             onChange={e => onQueryChange(e.target.value)}
             placeholder={t.workspace.searchPlaceholder}
-            className="w-full pl-9 pr-9 py-2 rounded-lg text-[13px] bg-white/10 text-white placeholder:text-slate-400 border border-white/15 focus:border-purple-300/60 focus:bg-white/15 outline-none transition"
+            className="w-full pl-9 pr-9 py-2 rounded-lg text-[13px] bg-white/10 text-white placeholder:text-slate-300 border border-white/15 focus:border-purple-300/60 focus:bg-white/15 outline-none transition"
           />
           {query && (
             <button
               type="button"
               onClick={() => onQueryChange('')}
               aria-label={isEn ? 'Clear search' : '清除搜尋'}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-slate-300 hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>

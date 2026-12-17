@@ -10,7 +10,7 @@ export const APP_VERSION = version;
 export const STANDARD_EDITIONS = ['ISO 80369-7:2021', 'ISO 80369-20:2024'] as const;
 
 /** Date the clause data was last verified against the original standard text. */
-export const DATA_VERIFIED_ON = '2026-12-15';
+export const DATA_VERIFIED_ON = '2026-12-17';
 
 /**
  * Intended use: a reference tool. Conformance is never decided by this tool, and the

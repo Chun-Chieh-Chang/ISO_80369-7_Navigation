@@ -92,7 +92,7 @@ export const PwaInstallPrompt: React.FC = () => {
             </div>
             <button
               onClick={() => setShowPrompt(false)}
-              className="text-slate-400 hover:text-white p-1 rounded-lg transition"
+              className="text-slate-300 hover:text-white p-1 rounded-lg transition"
             >
               <X className="w-4 h-4" />
             </button>

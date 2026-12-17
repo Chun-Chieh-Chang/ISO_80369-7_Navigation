@@ -10,7 +10,7 @@
   --color-slate-100: #f8ecda;
   --color-slate-200: #efd9bc;
   --color-slate-300: #c09070;
-  --color-slate-400: #8a6040;
+  --color-slate-400: #704c2e;
   --color-slate-500: #6b4828;
   --color-slate-600: #523418;
   --color-slate-700: #3d2510;
@@ -23,6 +23,14 @@
   --color-brand-600: #856840;
   --color-brand-700: #6f542c;
   --color-brand-900: #4a3420;
+
+  /* Status and link colors darkened so text on the cream surfaces reaches 4.5:1 and white on fill reaches 4.5:1 */
+  --color-blue-600: #1e40af;
+  --color-amber-600: #92400e;
+  --color-emerald-600: #065f46;
+  --color-rose-600: #9f1239;
+  --color-indigo-500: #4338ca;
+  --color-indigo-600: #3730a3;
 }
 
 /* ── Inset Focus Design System ──────────────────────────────────────
@@ -44,6 +52,13 @@
   /* Accent & type */
   --neo-accent:   #8b6840;
   --neo-border:   rgba(139, 104, 64, 0.32);
+
+  /* Apple-style flat elevation: a hairline plus one soft shadow, no paired light/dark cast */
+  --neo-hairline: rgba(92, 65, 35, 0.14);
+  --neo-lift-1:   0 1px 2px rgba(92, 65, 35, 0.10), 0 2px 8px rgba(92, 65, 35, 0.08);
+  --neo-lift-2:   0 2px 4px rgba(92, 65, 35, 0.10), 0 8px 24px rgba(92, 65, 35, 0.12);
+  --neo-focus:    #2f5fd0;   /* focus ring, 4.5:1 or more on every surface */
+  --neo-ease:     cubic-bezier(0.32, 0.72, 0, 1);
   --neo-text:     #2c1a0e;
   --neo-muted:    #4a2e10;
 }
@@ -84,16 +99,13 @@
 /* Elevated card — floats above the page ground */
 .neo-card {
   background-color: var(--neo-surface);
-  box-shadow:
-     6px  6px 15px var(--neo-sd),
-    -6px -6px 15px var(--neo-sl);
-  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  border: 1px solid var(--neo-hairline);
+  box-shadow: var(--neo-lift-1);
+  transition: box-shadow 0.3s var(--neo-ease), transform 0.3s var(--neo-ease);
 }
 .neo-card:hover {
-  transform: translateY(-4px);
-  box-shadow:
-     9px  9px 22px var(--neo-sd),
-    -9px -9px 22px var(--neo-sl);
+  transform: translateY(-1px);
+  box-shadow: var(--neo-lift-2);
 }
 
 /* Opt-out: cards that host a full-screen overlay (position: fixed) or a large
@@ -104,25 +116,19 @@
    then flips back, producing an endless ~30 Hz flash loop. */
 .neo-card.no-lift:hover {
   transform: none;
-  box-shadow:
-     6px  6px 15px var(--neo-sd),
-    -6px -6px 15px var(--neo-sl);
+  box-shadow: var(--neo-lift-2);
 }
 
 /* Inset tray — sunken container for groups or tabs */
 .neo-tray {
   background-color: var(--neo-inset);
-  box-shadow:
-    inset  3px  3px  8px var(--neo-sd),
-    inset -3px -3px  8px var(--neo-sl);
+  box-shadow: inset 0 0 0 1px var(--neo-hairline);
 }
 
 /* Active pill — elevated button sitting inside a tray or card */
 .neo-pill-active {
   background-color: var(--neo-pill);
-  box-shadow:
-     3px  3px  8px var(--neo-sd),
-    -3px -3px  8px var(--neo-sl);
+  box-shadow: 0 1px 2px rgba(92, 65, 35, 0.18), 0 0 0 0.5px var(--neo-hairline);
 }
 
 /* Inset input field */
@@ -130,20 +136,25 @@
   background-color: var(--neo-inset);
   color: var(--neo-text);
   border: 1px solid var(--neo-border);
-  box-shadow:
-    inset  2px  2px  6px var(--neo-sd),
-    inset -2px -2px  6px var(--neo-sl);
-  transition: box-shadow 0.18s ease;
+  box-shadow: inset 0 1px 2px rgba(92, 65, 35, 0.14);
+  transition: box-shadow 0.18s var(--neo-ease), border-color 0.18s var(--neo-ease);
 }
 .neo-input::placeholder {
   color: var(--neo-muted);
 }
-.neo-input:focus {
+.neo-input:focus,
+.neo-input:focus-visible {
   outline: none;
+  border-color: var(--neo-focus);
   box-shadow:
-    inset  2px  2px  6px var(--neo-sd),
-    inset -2px -2px  6px var(--neo-sl),
-    0 0 0 2.5px rgba(55, 100, 215, 0.22);
+    inset 0 1px 2px rgba(92, 65, 35, 0.14),
+    0 0 0 3px rgba(47, 95, 208, 0.40);
+}
+
+/* Keyboard focus on every control: a visible ring, never removed (HIG accessibility › Mobility) */
+:where(button, a, [role="tab"], [role="button"], summary, select, input, textarea):focus-visible {
+  outline: 2px solid var(--neo-focus);
+  outline-offset: 2px;
 }
 
 /* Custom Slim Scrollbars */
@@ -243,6 +254,17 @@
 .pill-slider {
   transition: left 0.25s cubic-bezier(0.4, 0, 0.2, 1),
               width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Respect the system setting: no movement or fade-in when reduced motion is on */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .neo-card:hover { transform: none; }
 }
 
 /* A4 Landscape Print Page Setup */

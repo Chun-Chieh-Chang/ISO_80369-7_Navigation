@@ -527,7 +527,7 @@ export const DvpGenerator: React.FC<DvpGeneratorProps> = ({ config, setConfig })
                         {language === 'en' ? item.titleEn : item.titleZh}
                       </h4>
                       {language !== 'en' && (
-                        <span className="text-[13px] font-mono text-slate-400 font-semibold">{item.titleEn}</span>
+                        <span className="text-[13px] font-mono text-slate-500 font-semibold">{item.titleEn}</span>
                       )}
                     </div>
                   </div>

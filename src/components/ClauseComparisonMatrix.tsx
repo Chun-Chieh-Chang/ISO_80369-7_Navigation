@@ -321,7 +321,7 @@ export const ClauseComparisonMatrix: React.FC<ClauseComparisonMatrixProps> = ({ 
                     >
                       <td className="py-3 px-4 font-bold text-slate-900">
                         <div>{clause.title}</div>
-                        <span className="text-[13px] font-mono text-slate-400 font-normal block mt-0.5">
+                        <span className="text-[13px] font-mono text-slate-500 font-normal block mt-0.5">
                           {clause.type}
                         </span>
                       </td>

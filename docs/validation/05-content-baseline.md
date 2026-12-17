@@ -1,6 +1,8 @@
 # 05 內容基準與零遺失檢核 (Content Baseline)
 
-建立日期：2026-12-16　適用版本：v8.45.1（介面改版前凍結）　對應需求：URS-11
+建立日期：2026-12-16　適用版本：v8.45.1（介面改版前凍結）；2026-12-17 於 v8.45.2 經使用者核准重建資料層基準（見下）　對應需求：URS-11
+
+> **2026-12-17 重建紀錄（v8.45.2）**：判據逐條對照原文後，移除原文沒有的「100%」（Clause 5、Annex B 之判據），故資料層基準少 3 處事實「100」；其餘 +28 個單元為先前新增之工作區介面字串。已知缺口清單未重建，仍為 0。核准：使用者於 2026-12-17 以「move forward」確認，並於待裁事項第 3 題再次選擇維持。
 
 ## 1. 目的
 
@@ -13,7 +15,7 @@
 
 | 層 | 檔案 | 內容 | 檢核方式 |
 |---|---|---|---|
-| 資料層 | `content-baseline.json` | 681 個內容單元、3,668 個工程事實 | `contentInventory.test.ts` · TC-QS-CONTENT（每次 `npm test` 自動執行） |
+| 資料層 | `content-baseline.json` | 709 個內容單元、3,684 個工程事實（2026-12-17 重建） | `contentInventory.test.ts` · TC-QS-CONTENT（每次 `npm test` 自動執行） |
 | 介面層 | `ui-content-baseline.json` | 實際點擊介面後可見的文字：中文 1,852 段、英文 1,746 段 | `scripts/compare-ui-content.cjs`（改版後重新爬取再比對） |
 | 介面層（現行） | `ui-content-current.json` | 現行介面的爬取結果（單一入口改版後：中文 1,997 段、英文 1,890 段） | TC-QS-REACH 以此判斷可達性 |
 | 介面層（退役標籤） | `ui-retired-labels.json` | 改版刻意移除的導覽／篩選／展開控制項標籤，逐筆附理由 | `scripts/build-retired-labels.cjs` 產生並逐筆驗證 |

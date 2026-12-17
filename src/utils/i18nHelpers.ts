@@ -1043,15 +1043,15 @@ export const getClauseAcceptanceCriteria = (clause: any, isEn: boolean): string[
   const id = clause.id || '';
   if (id === 'iso7-6.1' || id === '6.1') {
     return [
-      'Hydraulic method (6.1.3): No falling drop of water formed or released over (30 to 35) s at (300 to 330) kPa.',
+      'Hydraulic method (6.1.3): No leakage sufficient to form a falling drop of water over (30 to 35) s at (300 to 330) kPa (visual check per ISO 80369-20 C.4 f)).',
       `Pneumatic pressure decay (6.1.2): Maximum leakage rate shall not exceed ${fmt('leakRateLimit', { prefix: '' })} over (15 to 20) s at (300 to 330) kPa.`,
-      'Either hydraulic or pneumatic method may be used; passing either satisfies ISO 80369-7 6.1.1 requirements.'
+      'A greater applied pressure may be used with either method (6.1.2, 6.1.3); passing either method satisfies 6.1.1. Pressure, hold time and acceptance values are set by ISO 80369-7 6.1.2 / 6.1.3, not by an ISO 80369-20 annex.'
     ];
   }
   if (id === 'iso7-6.2' || id === '6.2') {
     return [
       `Vacuum decay method (Annex D): Maximum leakage rate shall not exceed ${fmt('leakRateLimit', { prefix: '' })} over (15 to 20) s at (80.0 to 88.0) kPa negative pressure.`,
-      'A greater applied sub-atmospheric pressure may be used. (ISO 80369-20 Annex K is not cited by ISO 80369-7:2021 and cannot replace this test.)'
+      'A greater applied sub-atmospheric pressure may be used. ISO 80369-20 Annex K is not cited by ISO 80369-7:2021.'
     ];
   }
   if (id === 'iso7-6.3' || id === '6.3') {
@@ -1061,25 +1061,25 @@ export const getClauseAcceptanceCriteria = (clause: any, isEn: boolean): string[
   }
   if (id === 'iso7-6.4' || id === '6.4') {
     return [
-      'Slip connectors: Shall not separate from Figure C.5 (male) / Figure C.2 (female) reference connector under 23 N to 25 N axial force for (10 to 15) s.',
-      'Lock connectors: Shall not separate from Figure C.3 (male) / Figure C.6 (female) reference connector under 32 N to 35 N axial force for (10 to 15) s.'
+      'Slip connectors: Shall not separate from the reference connector (Figure C.5, female reference for male connectors under test; Figure C.2, male reference for female connectors under test) under 23 N to 25 N axial force for (10 to 15) s.',
+      'Lock connectors: Shall not separate from the reference connector (Figure C.3, female reference for male connectors under test; Figure C.6, male reference for female connectors under test) under 32 N to 35 N axial force for (10 to 15) s.'
     ];
   }
   if (id === 'iso7-6.5' || id === '6.5') {
     return [
-      'Shall remain fully engaged without unscrewing or separating under (0.018 to 0.020) N·m reverse torque for (10 to 15) s.'
+      'Luer lock connectors shall not separate from the reference connector under (0.018 to 0.020) N·m unscrewing torque for (10 to 15) s.'
     ];
   }
   if (id === 'iso7-6.6' || id === '6.6') {
     return [
-      'Threads and lugs shall not override the threads or lugs of the Figure C.3 (male) / Figure C.6 (female) reference connector under (0.15 to 0.17) N·m torque for (5 to 10) s.',
-      'No cocking of the connector relative to reference connector shall occur (ISO 80369-20 Annex H.4 d).'
+      'Luer lock connectors shall not override the threads or lugs of the reference connector (Figure C.3, female reference for male connectors under test; Figure C.6, male reference for female connectors under test) under (0.15 to 0.17) N·m torque for (5 to 10) s.',
+      'ISO 80369-20:2024 H.4 d) additionally requires confirming there is no cocking and that the connectors stay axially aligned; ISO 80369-7:2021 6.6 itself does not state this.'
     ];
   }
   if (id === 'iso7-clause-5' || id === 'iso7-clause-5.1') {
     return [
-      'Dimensions shall conform fully to ISO 80369-7 Annex B engineering drawings (Figures B.1 through B.8).',
-      'Conical fitting shall have a nominal 6% (1:16.667) taper (auxiliary taper angle (3.44°) as listed in Tables B.1 and B.2).'
+      'Dimensions and tolerances shall conform to ISO 80369-7 Figures and Tables B.1 through B.8 (Clause 5); the standard sets no sample size or statistical rule.',
+      'The conical mating surface has a nominal 6 % (Luer) taper (auxiliary taper angle (3.44°), see Tables B.1 and B.2).'
     ];
   }
 

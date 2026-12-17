@@ -95,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({ activeTab, setActiveTab }) => {
               <h1 className="text-[14px] font-semibold text-white tracking-tight truncate">
                 {t.app.title}
               </h1>
-              <p className="text-[13px] text-slate-400 mt-0.5 hidden sm:block truncate">
+              <p className="text-[13px] text-slate-300 mt-0.5 hidden sm:block truncate">
                 ISO 80369-7:2021 · ISO 80369-20:2024
               </p>
             </div>

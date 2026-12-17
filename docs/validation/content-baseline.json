@@ -1,6 +1,6 @@
 {
-  "appVersion": "8.45.1",
-  "unitCount": 681,
+  "appVersion": "8.45.2",
+  "unitCount": 709,
   "countsByKind": {
     "topic": 13,
     "clause-detail": 39,
@@ -11,7 +11,7 @@
     "report-count": 9,
     "quant-source": 78,
     "reference-note": 3,
-    "i18n-key": 183,
+    "i18n-key": 211,
     "i18n-mirror": 276,
     "slide": 12,
     "static-page": 1
@@ -471,6 +471,9 @@
       "facts": [
         "1",
         "2021",
+        "4",
+        "4.2",
+        "5",
         "510",
         "6",
         "7",
@@ -530,10 +533,10 @@
       "kind": "clause-detail",
       "facts": [
         "1",
-        "100",
         "2",
         "2021",
         "3",
+        "5",
         "6",
         "7",
         "8",
@@ -777,6 +780,8 @@
         "18250",
         "20",
         "2024",
+        "6",
+        "7",
         "80369"
       ]
     },
@@ -1116,6 +1121,7 @@
         "2.71",
         "20",
         "2021",
+        "2024",
         "26.5",
         "27.5",
         "3",
@@ -1454,7 +1460,6 @@
       "kind": "clause-detail",
       "facts": [
         "1",
-        "100",
         "16.667",
         "2",
         "2.5",
@@ -2207,9 +2212,10 @@
       "kind": "matrix-row",
       "facts": [
         "1",
-        "100",
         "16.667",
+        "2",
         "2.5",
+        "3.44",
         "5",
         "6",
         "7",
@@ -2217,6 +2223,7 @@
         "8",
         "80369",
         "B.1",
+        "B.2",
         "B.8"
       ]
     },
@@ -4792,6 +4799,160 @@
       "id": "i18n-key:visualMap.waterHoldTime",
       "kind": "i18n-key",
       "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.backToOverview",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.catAll",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.catAssembly",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.catDimensional",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.catDurability",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.catGeneral",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.catLeakage",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.catMechanical",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.categoryLabel",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.facetClause",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.facetFixture",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.facetLabel",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.facetTopic",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.figs",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.groupAll",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.groupAnnexA",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.groupAnnexB",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.groupAnnexC",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.groupCommercial",
+      "kind": "i18n-key",
+      "facts": [
+        "7",
+        "80369"
+      ]
+    },
+    {
+      "id": "i18n-key:workspace.groupIso20",
+      "kind": "i18n-key",
+      "facts": [
+        "20",
+        "80369"
+      ]
+    },
+    {
+      "id": "i18n-key:workspace.groupIso7",
+      "kind": "i18n-key",
+      "facts": [
+        "7",
+        "80369"
+      ]
+    },
+    {
+      "id": "i18n-key:workspace.groupLabel",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.noResults",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.overview",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.resources",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.results",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.searchLabel",
+      "kind": "i18n-key",
+      "facts": []
+    },
+    {
+      "id": "i18n-key:workspace.searchPlaceholder",
+      "kind": "i18n-key",
+      "facts": [
+        "300",
+        "6",
+        "6.6",
+        "C.6"
+      ]
     },
     {
       "id": "i18n-mirror:topics.fluid-leakage",

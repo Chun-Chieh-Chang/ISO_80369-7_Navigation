@@ -1,5 +1,7 @@
 import { STANDARD_CLAUSE_DETAILS } from '../data/isoTopicsData';
 import { QUANTITATIVE_SOURCES, QuantSourceKind } from '../data/quantitativeSources';
+import { CRITERION_SOURCES, CriterionKind } from '../data/criterionSources';
+import { getClauseAcceptanceCriteria } from './i18nHelpers';
 import { APP_VERSION, DATA_VERIFIED_ON } from '../data/appMeta';
 
 /**
@@ -24,6 +26,20 @@ const VERIFIED_BY: Record<QuantSourceKind, string> = {
   'not-specified': 'TC-QS-NOTSPEC（畫面標示未規定）'
 };
 
+const CRITERION_KIND_LABEL: Record<CriterionKind, string> = {
+  requirement: '標準要求',
+  informative: '資訊性 / 註記',
+  'report-item': '報告記載項（非判定值）',
+  'not-applicable': '不適用（不設判定值）'
+};
+
+const CRITERION_VERIFIED_BY: Record<CriterionKind, string> = {
+  requirement: 'TC-CS-CITE（條次與來源一致）',
+  informative: 'TC-CS-SOURCE（來源存在）',
+  'report-item': 'TC-CS-REPORT（畫面標示非判定值）',
+  'not-applicable': 'TC-CS-NA（畫面標示不適用）'
+};
+
 const cell = (text: string) => text.replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
 /**
@@ -43,6 +59,16 @@ export const buildTraceabilityMatrix = (): string => {
     .map(k => `${KIND_LABEL[k]} ${Object.values(QUANTITATIVE_SOURCES).flatMap(f => Object.values(f)).filter(s => s.kind === k).length}`)
     .join('、');
 
+  const criterionRows = Object.entries(CRITERION_SOURCES).flatMap(([id, list]) => {
+    const card = STANDARD_CLAUSE_DETAILS[id];
+    const shown = getClauseAcceptanceCriteria(card, false);
+    return list.map((src, i) =>
+      `| ${card.standard} ${card.clauseNumber} | ${i + 1} | ${cell(shown[i] ?? '')} | ${cell(src.ref)} | ${CRITERION_KIND_LABEL[src.kind]} | ${CRITERION_VERIFIED_BY[src.kind]} |`);
+  });
+  const criterionCounts = (['requirement', 'informative', 'report-item', 'not-applicable'] as const)
+    .map(k => `${CRITERION_KIND_LABEL[k]} ${Object.values(CRITERION_SOURCES).flat().filter(s => s.kind === k).length}`)
+    .join('、');
+
   return [
     '# 03 追溯矩陣 (Traceability Matrix)',
     '',
@@ -56,6 +82,15 @@ export const buildTraceabilityMatrix = (): string => {
     '| 卡片 | 欄位 | 畫面顯示值 | 來源條次 | 類別 | 自動驗證 |',
     '|---|---|---|---|---|---|',
     ...rows,
+    '',
+    '## 判據追溯（畫面「法定允收標準」每一條）',
+    '',
+    `- 判據共 ${criterionRows.length} 條（${criterionCounts}）`,
+    '- 判據增減或改序而未更新 `criterionSources.ts` 時，TC-CS-SOURCE 失敗。',
+    '',
+    '| 卡片 | 序 | 畫面顯示判據（中文） | 來源條次 | 類別 | 自動驗證 |',
+    '|---|---|---|---|---|---|',
+    ...criterionRows,
     ''
   ].join('\n');
 };
