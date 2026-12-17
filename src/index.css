@@ -120,6 +120,18 @@
 }
 
 /* Inset tray — sunken container for groups or tabs */
+/* macOS-style inset group: lighter surface, hairline, rows separated by hairlines */
+.mac-box,
+.mac-group {
+  background-color: var(--neo-pill);
+  border: 1px solid var(--neo-hairline);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.mac-group > * + * {
+  border-top: 1px solid var(--neo-hairline);
+}
+
 .neo-tray {
   background-color: var(--neo-inset);
   box-shadow: inset 0 0 0 1px var(--neo-hairline);
