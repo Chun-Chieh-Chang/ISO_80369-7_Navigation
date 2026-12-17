@@ -1,6 +1,23 @@
 # 開發日誌 (DEV_LOG)
 
 ---
+## 後續：v8.45.2 之後的 UI 調整與交接 (2026-12-17)
+
+### 已完成（commit 4645f6f、76fc95c，未 push）
+- 條文抽屜 Mac 風版面試作：工具列式標題、分段控制的連動條文、`.mac-group`（清單，列間細線）與 `.mac-box`（單一面板）取代藍／綠／紅色底方塊；列內文字 13px。只動 `ClauseDetailDrawer.tsx` 與 `index.css`，內容文字未改。
+- 整體質感選「再平一點、更像 Apple」：卡片單層極淡陰影、懸停不浮起、托盤與輸入框無內陰影、圓角統一（卡片 14px、托盤 10px）。圓角以 CSS 設在 `.neo-card` / `.neo-tray`，會蓋過元件上的 `rounded-*`。
+- 全域安裝 apple-design skill 至 `~/.claude/skills/apple-design`（未執行其腳本）。
+- 驗證：tsc 0 errors；vitest 364/364；build 成功；瀏覽器看過 6.1 內嵌抽屜（1440 寬）。
+
+### 交接
+- **本機只做 UI**：ISO 條文內容與原文核對在另一台電腦處理；此處勿動 `isoTopicsData.ts`、`criterionSources.ts`、`docs/validation` 之內容。
+- 彈出式抽屜（`TopicClauseExplorer`）目前沒有任何畫面引用，其 Mac 風改動未實際看過。
+- 未做：階段方塊內每個數值小格仍帶舊的淡綠 Requirement 標籤色；其他畫面尚未套用 Mac 風版面；深色模式、44px 點擊區、esbuild 警告依使用者決定暫不處理。
+- 舊 v2.0 SVG 差異清單已標註「已被取代」（圖面現為官方圖面影像）。
+- 注意：`npm run content:baseline` 會把 `content-known-gaps.json` 覆寫成約 98 筆，執行後須 `git checkout -- docs/validation/content-known-gaps.json`（正確值為 `[]`）。
+- 本專案沒有獨立的 handoff 檔，交接以此 DEV_LOG 為準。
+
+---
 ## 版本：v8.45.2 判據對應條次與桌面版 Apple 質感第一輪 (2026-12-17)
 
 ### 需求來源
